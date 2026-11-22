@@ -30,7 +30,7 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({
       zipCode: '226030',
       country: 'India',
       email: 'support@kdadks.com',
-      phone: '+91 7982303199',
+      phone: '+353-871673225',
       website: 'https://itwala.academy',
       GSTIN: '09AALCK6836C1ZB',
       logo: ''

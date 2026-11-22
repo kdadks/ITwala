@@ -27,7 +27,7 @@ const AdminSettings: NextPage = () => {
   const [settings, setSettings] = useState<SiteSettings>({
     siteName: 'ITwala Academy',
     contactEmail: 'support@it-wala.com',
-    supportPhone: '+91 7982303199',
+    supportPhone: '+353-871673225',
     maintenanceMode: false,
     enrollmentsEnabled: true
   });

@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 
 const WhatsAppButton: React.FC<{ positionClass?: string }> = ({ positionClass }) => {
-  const phoneNumber = '917982303199';
+  const phoneNumber = '353871673225';
   const message = encodeURIComponent('Hi, I am interested in IT-Wala Academy courses.');
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
 

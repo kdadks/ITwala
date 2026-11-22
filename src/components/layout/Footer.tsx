@@ -9,7 +9,7 @@ const DEFAULT_FOOTER_CMS = {
   footer: {
     aboutText: 'Empowering professionals with cutting-edge AI and technology skills through comprehensive courses and expert consulting.',
     contactEmail: 'contact@it-wala.com',
-    contactPhone: '+91 98765 43210',
+    contactPhone: '',
     address: 'Varanasi, Eastern UP, India',
     copyrightText: '© 2026 ITwala. All rights reserved.',
     linkedinUrl: 'https://linkedin.com',
@@ -71,7 +71,7 @@ const Footer = () => {
                 <p className="text-sm text-white font-medium">IT- It&apos;s Simple</p>
               </div>
             </Link>
-            
+
             <p className="text-white text-sm max-w-md">
               {footerCms.aboutText}
             </p>
@@ -88,13 +88,7 @@ const Footer = () => {
                 <span>{footerCms.contactEmail || 'contact@it-wala.com'}</span>
               </a>
 
-              <a
-                href={`tel:${footerCms.contactPhone || '+91 98765 43210'}`}
-                className="flex items-center space-x-2 text-white hover:text-white transition-colors duration-200"
-              >
-                <FaPhone className="w-4 h-4" />
-                <span>{footerCms.contactPhone || '+91 98765 43210'}</span>
-              </a>
+
             </div>
 
             <a

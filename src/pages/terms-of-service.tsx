@@ -107,7 +107,7 @@ const TermsOfService: NextPage = () => {
                     <p className="text-secondary-700">
                       For questions about these Terms:<br />
                       Email: support@it-wala.com<br />
-                      Phone: +91 7982303199<br />
+                      Phone: +353-871673225<br />
                       Address: ITwala Academy, Lucknow, Uttar Pradesh, India
                     </p>
                   </div>

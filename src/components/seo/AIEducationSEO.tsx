@@ -118,7 +118,7 @@ const AIEducationSEO: React.FC<AIEducationSEOProps> = ({
     },
     "contactPoint": {
       "@type": "ContactPoint",
-      "telephone": "+91-7982303199",
+      "telephone": "+353-871673225",
       "contactType": "customer service",
       "email": "support@it-wala.com"
     }

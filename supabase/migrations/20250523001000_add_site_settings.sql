@@ -6,7 +6,7 @@ CREATE TABLE IF NOT EXISTS public.site_settings (
     id uuid DEFAULT extensions.uuid_generate_v4() PRIMARY KEY,
     site_name text NOT NULL DEFAULT 'ITwala Academy',
     contact_email text NOT NULL DEFAULT 'sales@it-wala.com',
-    support_phone text NOT NULL DEFAULT '+91 7982303199',
+    support_phone text NOT NULL DEFAULT '+353-871673225',
     maintenance_mode boolean NOT NULL DEFAULT false,
     enrollments_enabled boolean NOT NULL DEFAULT true,
     created_at timestamptz DEFAULT timezone('utc'::text, now()) NOT NULL,
@@ -56,7 +56,7 @@ CREATE OR REPLACE TRIGGER update_site_settings_updated_at
 
 -- Insert default settings if none exist
 INSERT INTO public.site_settings (site_name, contact_email, support_phone, maintenance_mode, enrollments_enabled)
-SELECT 'ITwala Academy', 'sales@it-wala.com', '+91 7982303199', false, true
+SELECT 'ITwala Academy', 'sales@it-wala.com', '+353-871673225', false, true
 WHERE NOT EXISTS (SELECT 1 FROM public.site_settings);
 
 -- Grant appropriate permissions

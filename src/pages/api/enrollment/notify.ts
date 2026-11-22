@@ -81,7 +81,7 @@ export default async function handler(
         <p>Thank you for enrolling in <strong>${safeCourseTitle}</strong>.</p>
         <p>${safeCourseDescription}</p>
         <p>Our team will contact you shortly with further details about the course schedule and payment options.</p>
-        <p>If you have any questions, please contact us at support@it-wala.com or call +91 7982303199.</p>
+        <p>If you have any questions, please contact us at support@it-wala.com or call +353-871673225.</p>
         <p>Best regards,<br>ITwala Academy Team</p>
       `,
     });

@@ -224,7 +224,7 @@ export default async function handler(
             </ul>
           ` : ''}
 
-          <p>If you have any questions, please contact us at support@it-wala.com or call +91 7982303199.</p>
+          <p>If you have any questions, please contact us at support@it-wala.com or call +353-871673225.</p>
 
           <p>Best regards,<br>ITwala Academy Team</p>
         `,

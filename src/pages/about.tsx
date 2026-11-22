@@ -239,7 +239,7 @@ const About: NextPage = () => {
                     <span className="font-medium">Email:</span> {cmsData.global_presence?.contactInfo?.email || "support@it-wala.com"}
                   </p>
                   <p className="text-gray-600">
-                    <span className="font-medium">Phone:</span> {cmsData.global_presence?.contactInfo?.phone || "+91 7982303199"}
+                    <span className="font-medium">Phone:</span> {cmsData.global_presence?.contactInfo?.phone || "+353-871673225"}
                   </p>
                   <p className="text-gray-600">
                     <span className="font-medium">Office Hours:</span> {cmsData.global_presence?.contactInfo?.officeHours || "Monday - Friday: 9 AM - 5 PM"}

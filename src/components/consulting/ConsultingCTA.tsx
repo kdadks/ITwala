@@ -53,7 +53,7 @@ const ConsultingCTA: React.FC<ConsultingCTAProps> = ({ ctaData }) => {
   const bullets = ctaData?.bulletPoints && ctaData.bulletPoints.length > 0 ? ctaData.bulletPoints : defaultBulletPoints;
   const buttonText = ctaData?.ctaText || 'Get Started Today';
   const buttonLink = ctaData?.ctaLink || '/contact';
-  const phone = ctaData?.contact?.phone || '+91 7982303199';
+  const phone = ctaData?.contact?.phone || '+353-871673225';
   const email = ctaData?.contact?.email || 'sales@it-wala.com';
   const responseTime = ctaData?.contact?.responseTime || 'We typically respond within 2 hours during business hours.';
   const faqsList = ctaData?.faqs && ctaData.faqs.length > 0 ? ctaData.faqs : defaultFaqs;

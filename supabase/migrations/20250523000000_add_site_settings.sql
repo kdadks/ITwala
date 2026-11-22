@@ -3,7 +3,7 @@ create table if not exists site_settings (
   id uuid default extensions.uuid_generate_v4() primary key,
   site_name text not null default 'ITwala Academy',
   contact_email text not null default 'sales@it-wala.com',
-  support_phone text not null default '+91 7982303199',
+  support_phone text not null default '+353-871673225',
   maintenance_mode boolean not null default false,
   enrollments_enabled boolean not null default true,
   created_at timestamp with time zone default timezone('utc'::text, now()) not null,
@@ -12,7 +12,7 @@ create table if not exists site_settings (
 
 -- Insert default settings if not exists
 insert into site_settings (site_name, contact_email, support_phone)
-values ('ITwala Academy', 'sales@it-wala.com', '+91 7982303199')
+values ('ITwala Academy', 'sales@it-wala.com', '+353-871673225')
 on conflict do nothing;
 
 -- Enable RLS

@@ -124,7 +124,7 @@ export async function seedSiteSettingsIfEmpty(): Promise<void> {
       {
         site_name: 'ITwala Academy',
         contact_email: 'support@it-wala.com',
-        support_phone: '+91 7982303199',
+        support_phone: '+353-871673225',
         maintenance_mode: false,
         enrollments_enabled: true,
       },
