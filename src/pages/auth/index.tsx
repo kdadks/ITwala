@@ -8,6 +8,7 @@ import { useSupabaseClient, useUser } from '@supabase/auth-helpers-react';
 import { useForm } from 'react-hook-form';
 import { motion, AnimatePresence } from 'framer-motion';
 import toast from 'react-hot-toast';
+import { Eye, EyeOff } from 'lucide-react';
 import UnifiedHero from '@/components/home/UnifiedHero';
 import ServiceShowcase from '@/components/home/ServiceShowcase';
 import Stats from '@/components/home/Stats';
@@ -32,6 +33,9 @@ const AuthPage: NextPage = () => {
   const [activeTab, setActiveTab] = useState<'login' | 'register'>('login');
   const [isLoading, setIsLoading] = useState(false);
   const [isCheckingAuth, setIsCheckingAuth] = useState(true);
+  const [showLoginPassword, setShowLoginPassword] = useState(false);
+  const [showRegisterPassword, setShowRegisterPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   // Login form
   const {
@@ -418,16 +422,26 @@ const AuthPage: NextPage = () => {
                         <label htmlFor="login-password" className="block text-sm font-medium text-gray-700 mb-1.5">
                           Password
                         </label>
-                        <input
-                          id="login-password"
-                          type="password"
-                          autoComplete="current-password"
-                          className={`w-full px-4 py-3 bg-white border ${
-                            loginErrors.password ? 'border-red-400' : 'border-gray-300'
-                          } text-gray-900 placeholder-gray-400 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200`}
-                          placeholder="••••••••"
-                          {...registerLogin('password', { required: 'Password is required' })}
-                        />
+                        <div className="relative">
+                          <input
+                            id="login-password"
+                            type={showLoginPassword ? 'text' : 'password'}
+                            autoComplete="current-password"
+                            className={`w-full px-4 py-3 pr-12 bg-white border ${
+                              loginErrors.password ? 'border-red-400' : 'border-gray-300'
+                            } text-gray-900 placeholder-gray-400 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200`}
+                            placeholder="••••••••"
+                            {...registerLogin('password', { required: 'Password is required' })}
+                          />
+                          <button
+                            type="button"
+                            onClick={() => setShowLoginPassword((prev) => !prev)}
+                            className="absolute inset-y-0 right-0 flex items-center pr-3.5 text-gray-400 hover:text-gray-600 focus:outline-none"
+                            aria-label={showLoginPassword ? 'Hide password' : 'Show password'}
+                          >
+                            {showLoginPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                          </button>
+                        </div>
                         {loginErrors.password && <p className="mt-1.5 text-sm text-red-500">{loginErrors.password.message}</p>}
                       </div>
                     </div>
@@ -516,22 +530,32 @@ const AuthPage: NextPage = () => {
                         <label htmlFor="register-password" className="block text-sm font-medium text-gray-700 mb-1.5">
                           Password
                         </label>
-                        <input
-                          id="register-password"
-                          type="password"
-                          autoComplete="new-password"
-                          className={`w-full px-4 py-3 bg-white border ${
-                            registerErrors.password ? 'border-red-400' : 'border-gray-300'
-                          } text-gray-900 placeholder-gray-400 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200`}
-                          placeholder="••••••••"
-                          {...registerSignup('password', {
-                            required: 'Password is required',
-                            minLength: {
-                              value: 8,
-                              message: 'Password must be at least 8 characters',
-                            },
-                          })}
-                        />
+                        <div className="relative">
+                          <input
+                            id="register-password"
+                            type={showRegisterPassword ? 'text' : 'password'}
+                            autoComplete="new-password"
+                            className={`w-full px-4 py-3 pr-12 bg-white border ${
+                              registerErrors.password ? 'border-red-400' : 'border-gray-300'
+                            } text-gray-900 placeholder-gray-400 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200`}
+                            placeholder="••••••••"
+                            {...registerSignup('password', {
+                              required: 'Password is required',
+                              minLength: {
+                                value: 8,
+                                message: 'Password must be at least 8 characters',
+                              },
+                            })}
+                          />
+                          <button
+                            type="button"
+                            onClick={() => setShowRegisterPassword((prev) => !prev)}
+                            className="absolute inset-y-0 right-0 flex items-center pr-3.5 text-gray-400 hover:text-gray-600 focus:outline-none"
+                            aria-label={showRegisterPassword ? 'Hide password' : 'Show password'}
+                          >
+                            {showRegisterPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                          </button>
+                        </div>
                         {registerErrors.password && <p className="mt-1.5 text-sm text-red-500">{registerErrors.password.message}</p>}
                       </div>
 
@@ -539,19 +563,29 @@ const AuthPage: NextPage = () => {
                         <label htmlFor="register-confirm-password" className="block text-sm font-medium text-gray-700 mb-1.5">
                           Confirm Password
                         </label>
-                        <input
-                          id="register-confirm-password"
-                          type="password"
-                          autoComplete="new-password"
-                          className={`w-full px-4 py-3 bg-white border ${
-                            registerErrors.confirmPassword ? 'border-red-400' : 'border-gray-300'
-                          } text-gray-900 placeholder-gray-400 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200`}
-                          placeholder="••••••••"
-                          {...registerSignup('confirmPassword', {
-                            required: 'Please confirm your password',
-                            validate: value => value === password || 'The passwords do not match',
-                          })}
-                        />
+                        <div className="relative">
+                          <input
+                            id="register-confirm-password"
+                            type={showConfirmPassword ? 'text' : 'password'}
+                            autoComplete="new-password"
+                            className={`w-full px-4 py-3 pr-12 bg-white border ${
+                              registerErrors.confirmPassword ? 'border-red-400' : 'border-gray-300'
+                            } text-gray-900 placeholder-gray-400 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200`}
+                            placeholder="••••••••"
+                            {...registerSignup('confirmPassword', {
+                              required: 'Please confirm your password',
+                              validate: value => value === password || 'The passwords do not match',
+                            })}
+                          />
+                          <button
+                            type="button"
+                            onClick={() => setShowConfirmPassword((prev) => !prev)}
+                            className="absolute inset-y-0 right-0 flex items-center pr-3.5 text-gray-400 hover:text-gray-600 focus:outline-none"
+                            aria-label={showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'}
+                          >
+                            {showConfirmPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                          </button>
+                        </div>
                         {registerErrors.confirmPassword && <p className="mt-1.5 text-sm text-red-500">{registerErrors.confirmPassword.message}</p>}
                       </div>
                     </div>

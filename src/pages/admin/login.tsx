@@ -8,6 +8,7 @@ import { useForm } from 'react-hook-form';
 import { motion } from 'framer-motion';
 import toast from 'react-hot-toast';
 import Image from 'next/image';
+import { Eye, EyeOff } from 'lucide-react';
 
 interface AdminLoginFormData {
   email: string;
@@ -19,6 +20,7 @@ const AdminLogin: NextPage = () => {
   const router = useRouter();
   const user = useUser();
   const [isLoading, setIsLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const { register, handleSubmit, formState: { errors } } = useForm<AdminLoginFormData>();
 
   // Redirect if already logged in as admin
@@ -212,16 +214,26 @@ const AdminLogin: NextPage = () => {
                 <label htmlFor="admin-password" className="block text-sm font-medium text-gray-700 mb-1">
                   Password
                 </label>
-                <input
-                  id="admin-password"
-                  type="password"
-                  autoComplete="current-password"
-                  className={`appearance-none relative block w-full px-4 py-3 border ${
-                    errors.password ? 'border-red-500' : 'border-gray-300'
-                  } placeholder-gray-400 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200`}
-                  placeholder="Enter your password"
-                  {...register('password', { required: 'Password is required' })}
-                />
+                <div className="relative">
+                  <input
+                    id="admin-password"
+                    type={showPassword ? 'text' : 'password'}
+                    autoComplete="current-password"
+                    className={`appearance-none relative block w-full px-4 py-3 pr-12 border ${
+                      errors.password ? 'border-red-500' : 'border-gray-300'
+                    } placeholder-gray-400 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200`}
+                    placeholder="Enter your password"
+                    {...register('password', { required: 'Password is required' })}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    className="absolute inset-y-0 right-0 flex items-center pr-3.5 text-gray-400 hover:text-gray-600 focus:outline-none z-10"
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  >
+                    {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                  </button>
+                </div>
                 {errors.password && (
                   <p className="mt-1 text-sm text-red-500">{errors.password.message}</p>
                 )}

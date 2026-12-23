@@ -3,8 +3,8 @@ import Head from 'next/head';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, ArrowUpRight, Sparkles, Filter, TrendingUp, Users, Award } from 'lucide-react';
-import { useState } from 'react';
+import { ExternalLink, ArrowUpRight, Sparkles, Filter, TrendingUp, Users, Award, ChevronLeft, ChevronRight } from 'lucide-react';
+import { useState, useRef } from 'react';
 import { PortfolioItem } from '@/types/portfolio';
 import { createClient } from '@supabase/supabase-js';
 import SEOHead from '@/components/seo/SEOHead';
@@ -45,14 +45,18 @@ interface PortfolioProps {
   initialSettings: typeof defaultSettings | null;
 }
 
+const ITEMS_PER_PAGE = 6;
+
 const Portfolio: NextPage<PortfolioProps> = ({ initialProjects, initialSettings }) => {
   const { cmsData } = useCMSData('portfolio', DEFAULT_PORTFOLIO_CMS);
   const seo = cmsData.seo || DEFAULT_PORTFOLIO_CMS.seo;
 
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [currentPage, setCurrentPage] = useState<number>(1);
   const [hoveredProject, setHoveredProject] = useState<number | null>(null);
   const [projects] = useState<PortfolioItem[]>(initialProjects);
   const [settings] = useState({ ...defaultSettings, ...(initialSettings || {}) });
+  const projectsSectionRef = useRef<HTMLElement | null>(null);
 
   // Legacy hardcoded projects as fallback (will be removed after migration)
   const fallbackProjects = [
@@ -235,6 +239,22 @@ const Portfolio: NextPage<PortfolioProps> = ({ initialProjects, initialSettings 
   const filteredProjects = selectedCategory === 'All' 
     ? displayProjects 
     : displayProjects.filter(p => p.category === selectedCategory);
+
+  const totalPages = Math.ceil(filteredProjects.length / ITEMS_PER_PAGE);
+  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+  const paginatedProjects = filteredProjects.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+
+  const handleCategoryChange = (category: string) => {
+    setSelectedCategory(category);
+    setCurrentPage(1);
+  };
+
+  const handlePageChange = (page: number) => {
+    if (page < 1 || page > totalPages || page === currentPage) return;
+    setCurrentPage(page);
+    setHoveredProject(null);
+    projectsSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   return (
     <>
@@ -612,7 +632,7 @@ const Portfolio: NextPage<PortfolioProps> = ({ initialProjects, initialSettings 
         </section>
 
         {/* Projects Section */}
-        <section className="py-10 md:py-14 relative bg-gradient-to-b from-gray-50 via-white to-gray-50">
+        <section ref={projectsSectionRef} className="py-10 md:py-14 relative bg-gradient-to-b from-gray-50 via-white to-gray-50 scroll-mt-20">
           <div className="container mx-auto px-4">
             {/* Section Header with Filters */}
             <motion.div
@@ -638,7 +658,7 @@ const Portfolio: NextPage<PortfolioProps> = ({ initialProjects, initialSettings 
                   {categories.map((category) => (
                     <button
                       key={category}
-                      onClick={() => setSelectedCategory(category)}
+                      onClick={() => handleCategoryChange(category)}
                       className={`px-5 py-2.5 rounded-full font-medium text-sm transition-all duration-300 ${
                         selectedCategory === category
                           ? 'bg-gradient-to-r from-primary-600 to-secondary-600 text-white shadow-lg shadow-primary-500/30'
@@ -655,14 +675,14 @@ const Portfolio: NextPage<PortfolioProps> = ({ initialProjects, initialSettings 
             {/* Projects Grid */}
             <AnimatePresence mode="wait">
               <motion.div
-                key={selectedCategory}
+                key={`${selectedCategory}-${currentPage}`}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.5 }}
                 className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
               >
-                {filteredProjects.map((project, index) => {
+                {paginatedProjects.map((project, index) => {
                   const colors = getColorClasses(project.color);
                   
                   return (
@@ -796,6 +816,59 @@ const Portfolio: NextPage<PortfolioProps> = ({ initialProjects, initialSettings 
                 })}
               </motion.div>
             </AnimatePresence>
+
+            {/* Pagination Controls */}
+            {totalPages > 1 && (
+              <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p className="text-sm text-gray-600">
+                  Showing <span className="font-semibold text-gray-900">{startIndex + 1}</span>
+                  {' '}–{' '}
+                  <span className="font-semibold text-gray-900">{Math.min(startIndex + ITEMS_PER_PAGE, filteredProjects.length)}</span>
+                  {' '}of{' '}
+                  <span className="font-semibold text-gray-900">{filteredProjects.length}</span> projects
+                </p>
+
+                <nav aria-label="Portfolio pagination" className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handlePageChange(currentPage - 1)}
+                    disabled={currentPage === 1}
+                    className="inline-flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium border border-gray-300 bg-white text-gray-700 hover:border-primary-400 hover:text-primary-600 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                    aria-label="Previous page"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                    <span className="hidden sm:inline">Previous</span>
+                  </button>
+
+                  {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                    <button
+                      key={page}
+                      type="button"
+                      onClick={() => handlePageChange(page)}
+                      aria-current={page === currentPage ? 'page' : undefined}
+                      className={`w-10 h-10 rounded-lg text-sm font-semibold transition-all duration-200 ${
+                        page === currentPage
+                          ? 'bg-gradient-to-r from-primary-600 to-secondary-600 text-white shadow-md shadow-primary-500/25'
+                          : 'bg-white text-gray-700 border border-gray-300 hover:border-primary-400 hover:text-primary-600'
+                      }`}
+                    >
+                      {page}
+                    </button>
+                  ))}
+
+                  <button
+                    type="button"
+                    onClick={() => handlePageChange(currentPage + 1)}
+                    disabled={currentPage === totalPages}
+                    className="inline-flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium border border-gray-300 bg-white text-gray-700 hover:border-primary-400 hover:text-primary-600 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                    aria-label="Next page"
+                  >
+                    <span className="hidden sm:inline">Next</span>
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </nav>
+              </div>
+            )}
 
             {/* Empty state */}
             {filteredProjects.length === 0 && (

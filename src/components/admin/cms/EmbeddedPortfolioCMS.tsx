@@ -7,6 +7,7 @@ import {
   Save, X, Sparkles
 } from 'lucide-react';
 import { PortfolioItem } from '@/types/portfolio';
+import { MediaPicker } from '@/components/admin/media/MediaPicker';
 
 export const EmbeddedPortfolioCMS: React.FC = () => {
   const [portfolioItems, setPortfolioItems] = useState<PortfolioItem[]>([]);
@@ -333,8 +334,13 @@ export const EmbeddedPortfolioCMS: React.FC = () => {
                   type="text"
                   value={editingItem.logo || ''}
                   onChange={(e) => setEditingItem({ ...editingItem, logo: e.target.value })}
-                  className="w-full px-3 py-2 border rounded-lg text-sm"
+                  className="w-full px-3 py-2 border rounded-lg text-sm mb-2"
                   placeholder="/images/logo.png"
+                />
+                <MediaPicker
+                  value={editingItem.logo || ''}
+                  onChange={(url) => setEditingItem({ ...editingItem, logo: url })}
+                  accept="image"
                 />
               </div>
 

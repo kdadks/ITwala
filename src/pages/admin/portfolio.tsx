@@ -12,6 +12,7 @@ import {
   ExternalLink, ArrowUpRight, Sparkles, Filter, ChevronDown, ChevronUp, Settings, AlertTriangle
 } from 'lucide-react';
 import { PortfolioItem, PortfolioMetric } from '@/types/portfolio';
+import { MediaPicker } from '@/components/admin/media/MediaPicker';
 
 const PortfolioCMS: NextPage = () => {
   const supabaseClient = useSupabaseClient();
@@ -928,7 +929,7 @@ const PortfolioModal: React.FC<PortfolioModalProps> = ({ isOpen, item, onClose, 
                     />
                   </div>
 
-                  <div>
+                  <div className="md:col-span-2">
                     <label className="block text-sm font-medium text-gray-700 mb-2">Logo Path *</label>
                     <input
                       type="text"
@@ -938,9 +939,14 @@ const PortfolioModal: React.FC<PortfolioModalProps> = ({ isOpen, item, onClose, 
                       placeholder="/images/logo.png or https://example.com/logo.png"
                       pattern="^(/|https?://).*"
                       title="Must start with / or be a full URL (http:// or https://)"
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent mb-2"
                     />
-                    <p className="text-xs text-gray-500 mt-1">Must start with "/" (e.g., /images/logo.png) or be a full URL</p>
+                    <MediaPicker
+                      value={formData.logo}
+                      onChange={(url) => updateField('logo', url)}
+                      accept="image"
+                    />
+                    <p className="text-xs text-gray-500 mt-1">Pick from Media Library, upload a new image, or enter a path starting with "/" or http(s)://</p>
                   </div>
 
                   <div>

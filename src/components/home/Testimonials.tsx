@@ -1,6 +1,6 @@
 import Image from 'next/image';
 
-interface Testimonial {
+export interface Testimonial {
 	id: number;
 	name: string;
 	role: string;
@@ -11,7 +11,7 @@ interface Testimonial {
 	metricLabel: string;
 }
 
-const testimonials: Testimonial[] = [
+export const DEFAULT_TESTIMONIALS: Testimonial[] = [
 	{
 		id: 1,
 		name: 'RaahiRides',
@@ -194,14 +194,20 @@ const TestimonialCard = ({ t }: { t: Testimonial }) => (
 
 			{/* Author row */}
 			<div className="flex items-center gap-3 pt-4 border-t border-gray-100">
-				<div className="relative w-10 h-10 rounded-full overflow-hidden border-2 border-primary-100 flex-shrink-0 bg-gray-100">
-					<Image
-						src={t.image}
-						alt={t.name}
-						fill
-						sizes="40px"
-						className="object-cover"
-					/>
+				<div className="relative w-10 h-10 rounded-full overflow-hidden border-2 border-primary-100 flex-shrink-0 bg-primary-50 flex items-center justify-center">
+					{t.image && (t.image.startsWith('/') || t.image.startsWith('http')) ? (
+						<Image
+							src={t.image}
+							alt={t.name}
+							fill
+							sizes="40px"
+							className="object-cover"
+						/>
+					) : (
+						<span className="text-sm font-bold text-primary-600">
+							{t.name ? t.name.charAt(0).toUpperCase() : '?'}
+						</span>
+					)}
 				</div>
 				<div>
 					<div className="font-semibold text-gray-900 text-sm leading-tight">{t.name}</div>
@@ -219,8 +225,8 @@ interface TestimonialsProps {
 const Testimonials: React.FC<TestimonialsProps> = ({ testimonialsData }) => {
 	const rawList = Array.isArray(testimonialsData) 
 		? testimonialsData 
-		: (testimonialsData?.items || testimonials);
-	const list = rawList && rawList.length > 0 ? rawList : testimonials;
+		: (testimonialsData?.items || DEFAULT_TESTIMONIALS);
+	const list = rawList && rawList.length > 0 ? rawList : DEFAULT_TESTIMONIALS;
 
 	const headerBadge = testimonialsData?.badge || 'Client Success Stories';
 	const headerTitle = testimonialsData?.title || 'What Our Clients & Students Say';

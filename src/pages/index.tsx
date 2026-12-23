@@ -2,6 +2,7 @@ import { NextPage } from 'next';
 import Head from 'next/head';
 import { GetServerSideProps } from 'next';
 import UnifiedHero from '@/components/home/UnifiedHero';
+import ClientLogosMarquee from '@/components/home/ClientLogosMarquee';
 import ServiceShowcase from '@/components/home/ServiceShowcase';
 import Stats from '@/components/home/Stats';
 import FeaturedCourses from '@/components/academy/FeaturedCourses';
@@ -108,6 +109,8 @@ const Home: NextPage<HomeProps> = ({ initialCountry }) => {
 
       <main>
         <UnifiedHero />
+
+        <ClientLogosMarquee />
         
         <motion.div
           initial={{ opacity: 0, y: 20 }}
