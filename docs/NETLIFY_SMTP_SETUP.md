@@ -23,7 +23,7 @@ You need to add **6 SMTP variables**:
 | `SMTP_PORT` | `465` |
 | `SMTP_SECURE` | `true` |
 | `SMTP_USER` | `sales@it-wala.com` |
-| `SMTP_PASS` | `Chu@P+#LuD0` *(or try: Nokia@@@3315 if current doesn't work)* |
+| `SMTP_PASS` | `<YOUR_SMTP_PASSWORD>` |
 | `SMTP_FROM` | `sales@it-wala.com` |
 
 ### 3. How to Add Each Variable
@@ -85,18 +85,14 @@ If emails still don't work:
 
 | Error in Logs | Solution |
 |--------------|----------|
-| `EAUTH - Authentication failed` | Wrong password - try the alternate: `Nokia@@@3315` |
+| `EAUTH - Authentication failed` | Wrong password - verify `SMTP_PASS` in your mail provider |
 | `ESOCKET - Socket error` | Verify SMTP_HOST is `smtp.hostinger.com` |
 | `EENVELOPE - Envelope error` | Verify SMTP_FROM is `sales@it-wala.com` |
 | No error logs | Variables may not be loaded - try another redeploy |
 
 ## Password Note
 
-Your documentation shows two passwords:
-- **Current:** `Chu@P+#LuD0` (you provided this)
-- **Previous:** `Nokia@@@3315` (in PRODUCTION_DEPLOYMENT_GUIDE.md)
-
-**Try the current one first.** If authentication fails in the logs, update `SMTP_PASS` to `Nokia@@@3315` and redeploy.
+Set `SMTP_PASS` only in the Netlify Dashboard (**Site Settings → Environment Variables**) and local `.env.local`. Never commit SMTP passwords to documentation or source files.
 
 ## Verification Checklist
 
@@ -115,7 +111,7 @@ SMTP_HOST=smtp.hostinger.com
 SMTP_PORT=465
 SMTP_SECURE=true
 SMTP_USER=sales@it-wala.com
-SMTP_PASS=Chu@P+#LuD0
+SMTP_PASS=<YOUR_SMTP_PASSWORD>
 SMTP_FROM=sales@it-wala.com
 ```
 

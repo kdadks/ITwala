@@ -155,7 +155,7 @@ if (user_id !== session.user.id) {
 
 **Description:**  
 The `.env` file contains plaintext secrets that are tracked in git:
-- SMTP password: `Nokia@@@3315`
+- SMTP password: `<REDACTED>`
 - Supabase anon key
 - Supabase service role key
 
