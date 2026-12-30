@@ -37,17 +37,17 @@ The project is already configured for Netlify deployment with `netlify.toml`.
 **Netlify Environment Variables Setup:**
 ```bash
 # In Netlify Dashboard > Site Settings > Environment Variables
-NEXT_PUBLIC_SUPABASE_URL=https://lyywvmoxtlovvxknpkpw.supabase.co
+NEXT_PUBLIC_SUPABASE_URL=your supabase url
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
 SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
 NODE_ENV=production
-NEXT_PUBLIC_SITE_URL=https://it-wala.com
-SMTP_HOST=smtp.hostinger.com
-SMTP_PORT=465
+NEXT_PUBLIC_SITE_URL=your website url
+SMTP_HOST=your smtp host
+SMTP_PORT=your smtp port
 SMTP_SECURE=true
-SMTP_USER=sales@it-wala.com
-SMTP_PASS=Nokia@@@3315
-SMTP_FROM=sales@it-wala.com
+SMTP_USER=your email address
+SMTP_PASS=your email password
+SMTP_FROM=your email address
 ```
 
 ### Option 2: Vercel
