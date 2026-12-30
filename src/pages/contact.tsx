@@ -1,5 +1,6 @@
 import { NextPage } from 'next';
 import Head from 'next/head';
+import { useRouter } from 'next/router';
 import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { motion } from 'framer-motion';
@@ -44,6 +45,7 @@ const DEFAULT_CONTACT_CMS = {
 };
 
 const Contact: NextPage = () => {
+  const router = useRouter();
   const { cmsData } = useCMSData('contact', DEFAULT_CONTACT_CMS);
   const hero = cmsData.hero || DEFAULT_CONTACT_CMS.hero;
   const seo = cmsData.seo || DEFAULT_CONTACT_CMS.seo;
@@ -51,8 +53,34 @@ const Contact: NextPage = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [selectedService, setSelectedService] = useState('');
   const [courseOptions, setCourseOptions] = useState<string[]>([]);
-  const { register, handleSubmit, reset, formState: { errors }, watch } = useForm<ContactFormData>();
+  const { register, handleSubmit, reset, setValue, formState: { errors }, watch } = useForm<ContactFormData>();
   const watchService = watch('service', selectedService);
+
+  useEffect(() => {
+    if (!router.isReady) return;
+    const { service, subject, message } = router.query;
+    if (typeof service === 'string' && service) {
+      setSelectedService(service);
+      setValue('service', service, { shouldValidate: false, shouldDirty: true });
+    }
+    if (typeof subject === 'string' && subject) {
+      setValue('subject', subject, { shouldValidate: false, shouldDirty: true });
+    }
+    if (typeof message === 'string' && message) {
+      setValue('message', message, { shouldValidate: false, shouldDirty: true });
+    }
+  }, [router.isReady, router.query, setValue]);
+
+  useEffect(() => {
+    if (!router.isReady) return;
+    const { consultingType, courseName } = router.query;
+    if (watchService === 'Consulting' && typeof consultingType === 'string' && consultingType) {
+      setValue('consultingType', consultingType, { shouldValidate: false, shouldDirty: true });
+    }
+    if (watchService === 'Academy' && typeof courseName === 'string' && courseName) {
+      setValue('courseName', courseName, { shouldValidate: false, shouldDirty: true });
+    }
+  }, [router.isReady, router.query, watchService, courseOptions, setValue]);
 
   useEffect(() => {
     const fetchCourses = async () => {

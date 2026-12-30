@@ -35,7 +35,7 @@ const defaultFaqs: FaqItem[] = [
   {
     id: 5,
     question: "Do you offer corporate training programs?",
-    answer: "Yes, we offer customized corporate training programs for teams and organizations. Please contact our sales team at sales@it-wala.com for more information about corporate packages and custom curriculum."
+    answer: "Yes, we offer customized corporate training programs for teams and organizations. Please contact our sales team at contact@it-wala.com for more information about corporate packages and custom curriculum."
   },
   {
     id: 6,
@@ -114,7 +114,7 @@ const Faqs: React.FC<FaqsProps> = ({ faqsData }) => {
           <div className="mt-12 text-center">
             <p className="text-gray-600 mb-4">Still have questions?</p>
             <a
-              href="mailto:sales@it-wala.com"
+              href="mailto:contact@it-wala.com"
               className="inline-flex items-center text-primary-600 hover:text-primary-700 font-medium"
             >
               Contact our support team

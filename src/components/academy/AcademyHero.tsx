@@ -170,14 +170,14 @@ const AcademyHero: React.FC<AcademyHeroProps> = ({ heroData, heroStats }) => {
   const showEvents = !webinarsLoading && webinars.length > 0;
   const showSkeleton = webinarsLoading;
 
-  const badgeText = heroData?.badge || "AI & Web Technology · Education & Consulting";
-  const mainTitle = heroData?.title || "Transform Your Future with IT Excellence";
-  const subTitle = heroData?.subtitle || "IT — It's Simple · Let us shape your career & business";
-  const descText = heroData?.description || "Master cutting-edge technologies with industry experts and hands-on projects. Accelerate your business with our proven consulting solutions.";
-  const primaryCtaText = heroData?.primaryCtaText || "Get Started";
+  const badgeText = heroData?.badge || "ITWala Academy · Official Learning Home";
+  const mainTitle = heroData?.title || "Welcome to ITWala Academy";
+  const subTitle = heroData?.subtitle || "Practical AI education, crash courses, internships, and live workshops.";
+  const descText = heroData?.description || "Build job-ready expertise in AI, Machine Learning, Agentic AI, Prompt Engineering, Product Management, and Software Development through hands-on projects and expert mentorship.";
+  const primaryCtaText = heroData?.primaryCtaText || "Browse Courses";
   const primaryCtaLink = heroData?.primaryCtaLink || "/courses";
-  const secondaryCtaText = heroData?.secondaryCtaText || "Explore Courses →";
-  const secondaryCtaLink = heroData?.secondaryCtaLink || "/courses";
+  const secondaryCtaText = heroData?.secondaryCtaText || "Free Resources";
+  const secondaryCtaLink = heroData?.secondaryCtaLink || "/resources";
 
   const renderStats = heroStats && heroStats.length > 0 ? heroStats : [...stats, { value: courseCount, label: 'Specialized Courses' }];
 
@@ -189,7 +189,7 @@ const AcademyHero: React.FC<AcademyHeroProps> = ({ heroData, heroStats }) => {
       {/* Vertical accent rule (desktop) */}
       <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-gradient-to-b from-transparent via-primary-500/40 to-transparent hidden lg:block" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-11 pb-12 lg:pt-14 lg:pb-14 w-full">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10 lg:pt-10 lg:pb-12 w-full">
         <div className="grid lg:grid-cols-[1.15fr_1fr] gap-10 lg:gap-16 items-center">
 
           {/* ── Left: Content ── */}

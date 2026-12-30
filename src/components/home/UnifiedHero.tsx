@@ -1,37 +1,64 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
+import { ArrowRight, GraduationCap } from 'lucide-react';
 import { useCMSData } from '@/lib/cms';
 
 const DEFAULT_HOME_CMS = {
   hero: {
-    badge: 'Education & Consulting · IT Excellence',
-    title: 'Your Complete IT Partner',
-    subtitle: 'Empowering individuals through world-class education and transforming businesses with expert consulting solutions. Your journey to IT excellence starts here.',
-    subTagline: "IT — It's Simple · Let us shape your career & business",
-    primaryCtaText: 'Get Free Consultation',
-    primaryCtaLink: '/contact',
-    secondaryCtaText: 'Learn About Us →',
-    secondaryCtaLink: '/about',
+    badge: 'Ireland, UK & India · Three Integrated Business Arms',
+    title: 'Technology Leadership, Digital Innovation & AI Education Under One Roof.',
+    subtitle:
+      'ITWala helps businesses make smarter technology decisions, build scalable digital products and transform operations, while empowering the next generation of professionals through practical AI education.',
+    subTagline: "IT, It's Simple · Consulting, Product Delivery & AI Academy",
+    primaryCtaText: 'Explore Business Services',
+    primaryCtaLink: '/services',
+    secondaryCtaText: 'Explore ITWala Academy',
+    secondaryCtaLink: '/academy',
     bgImage: '',
-    // Academy card
-    academyTitle: 'ITWala Academy',
-    academyDescription: 'Master cutting-edge technologies with industry experts and hands-on projects. Build your career with our comprehensive courses.',
-    academyTags: ['500+ Students', '8+ Courses', '80% Job Placement', '20+ Tracks'],
-    academyCtaText: 'Explore Academy',
-    academyCtaLink: '/academy',
-    // Consulting card
-    consultingTitle: 'ITWala Consulting',
-    consultingDescription: 'Transform your business with expert IT solutions. From strategy to implementation, we deliver results that drive growth.',
-    consultingTags: ['20+ Projects', '50+ Consultants', '24/7 Support', '98% Satisfaction'],
-    consultingCtaText: 'Explore Consulting',
-    consultingCtaLink: '/consulting',
   },
   seo: {
-    metaTitle: 'ITWala - Web Development & AI Academy',
-    metaDescription: 'Complete IT training and consulting platform.',
+    metaTitle: 'ITWala - Technology Consulting, Product Development & AI Academy',
+    metaDescription:
+      'Technology leadership, digital transformation, custom software development, and practical AI education across Ireland, UK, and India.',
   },
 };
+
+const PILLARS = [
+  {
+    image: '/images/Professional Team Brainstorming Session.jpeg',
+    imageAlt: 'Executive technology consulting session',
+    title: 'Technology Consulting',
+    description:
+      'Fractional CTO leadership, digital transformation, strategy, and programme recovery governance.',
+    cta: 'Explore Consulting',
+    href: '/fractional-cto-ireland',
+    accentText: 'text-primary-600',
+    accentBorder: 'hover:border-primary-300',
+  },
+  {
+    image: '/images/Tech-Savvy Professional in a Multiscreen Workspace.jpeg',
+    imageAlt: 'Software engineering and product development workspace',
+    title: 'Project & Product Development',
+    description:
+      'Custom software, web and mobile apps, MVPs, AI workflow automation, and managed support.',
+    cta: 'Explore Development',
+    href: '/services/custom-software-development',
+    accentText: 'text-secondary-600',
+    accentBorder: 'hover:border-secondary-300',
+  },
+  {
+    image: '/images/itwala-academy-hero.jpg',
+    imageAlt: 'ITWala Academy AI education programme',
+    title: 'ITWala Academy',
+    description:
+      'Practical AI education, crash courses, internships, workshops, and career-focused learning.',
+    cta: 'Explore Academy',
+    href: '/academy',
+    accentText: 'text-accent-600',
+    accentBorder: 'hover:border-accent-300',
+  },
+];
 
 const UnifiedHero = () => {
   const { cmsData } = useCMSData('home', DEFAULT_HOME_CMS);
@@ -46,24 +73,9 @@ const UnifiedHero = () => {
   const secondaryCtaText = hero.secondaryCtaText || DEFAULT_HOME_CMS.hero.secondaryCtaText;
   const secondaryCtaLink = hero.secondaryCtaLink || DEFAULT_HOME_CMS.hero.secondaryCtaLink;
 
-  const academyTitle = hero.academyTitle || DEFAULT_HOME_CMS.hero.academyTitle;
-  const academyDescription = hero.academyDescription || DEFAULT_HOME_CMS.hero.academyDescription;
-  const academyTags: string[] = Array.isArray(hero.academyTags) && hero.academyTags.length > 0 ? hero.academyTags : DEFAULT_HOME_CMS.hero.academyTags;
-  const academyCtaText = hero.academyCtaText || DEFAULT_HOME_CMS.hero.academyCtaText;
-  const academyCtaLink = hero.academyCtaLink || DEFAULT_HOME_CMS.hero.academyCtaLink;
-
-  const consultingTitle = hero.consultingTitle || DEFAULT_HOME_CMS.hero.consultingTitle;
-  const consultingDescription = hero.consultingDescription || DEFAULT_HOME_CMS.hero.consultingDescription;
-  const consultingTags: string[] = Array.isArray(hero.consultingTags) && hero.consultingTags.length > 0 ? hero.consultingTags : DEFAULT_HOME_CMS.hero.consultingTags;
-  const consultingCtaText = hero.consultingCtaText || DEFAULT_HOME_CMS.hero.consultingCtaText;
-  const consultingCtaLink = hero.consultingCtaLink || DEFAULT_HOME_CMS.hero.consultingCtaLink;
-
   return (
     <section className="relative overflow-hidden bg-white">
-      {/* Mesh gradient backdrop */}
       <div className="absolute inset-0 mesh-gradient opacity-50 pointer-events-none" />
-
-      {/* Vertical accent rule on left edge (desktop only) */}
       <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-gradient-to-b from-transparent via-primary-500/40 to-transparent hidden lg:block" />
 
       {hero.bgImage && (
@@ -73,136 +85,116 @@ const UnifiedHero = () => {
         </div>
       )}
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-11 pb-12 lg:pt-14 lg:pb-16 z-10">
-        <div className="grid lg:grid-cols-[1.1fr_1fr] gap-16 lg:gap-20 items-center">
-
-          {/* ── Left: content ── */}
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10 lg:pt-10 lg:pb-12 z-10">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* Left: Core Message */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
+            initial={{ opacity: 0, x: -18 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.55, ease: 'easeOut' }}
+            transition={{ duration: 0.5, ease: 'easeOut' }}
+            className="lg:col-span-7"
           >
-            {/* Logo + eyebrow */}
-            <div className="flex items-center gap-4 mb-8">
+            <div className="flex items-center gap-3.5 mb-5">
               <Image
                 src="/images/IT-WALA-logo-64x64.png"
                 alt="IT Wala Logo"
-                width={48}
-                height={48}
+                width={44}
+                height={44}
                 className="object-contain rounded-xl"
                 priority
               />
-              <div className="flex items-center gap-3">
-                <div className="h-px w-10 bg-primary-500 shrink-0" />
-                <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-primary-500">
+              <div className="flex items-center gap-2.5">
+                <div className="h-px w-8 bg-primary-500 shrink-0" />
+                <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-primary-600">
                   {badgeText}
                 </span>
               </div>
             </div>
 
-            {/* Headline */}
-            <h1 className="font-serif text-[2.6rem] sm:text-[3.2rem] lg:text-[3.8rem] leading-[1.06] text-gray-900 mb-5">
-              {title}
+            <h1 className="font-serif text-[1.9rem] sm:text-[2.25rem] lg:text-[2.45rem] xl:text-[2.65rem] leading-[1.12] text-gray-900 mb-5">
+              {title === DEFAULT_HOME_CMS.hero.title ? (
+                <>
+                  Technology Leadership, Innovation
+                  <br className="hidden sm:inline" />
+                  {' '}&amp; AI Education Under One Roof.
+                </>
+              ) : (
+                title
+              )}
             </h1>
 
-            {/* Sub-tagline */}
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-[3px] h-9 bg-accent-500 rounded-full shrink-0" />
-              <p className="text-[1.05rem] text-gray-600 font-medium leading-snug">
+            <div className="flex items-center gap-3 mb-5">
+              <div className="w-[3px] h-8 bg-accent-500 rounded-full shrink-0" />
+              <p className="text-[0.98rem] text-gray-700 font-medium leading-snug">
                 {subTagline}
               </p>
             </div>
 
-            <p className="text-[0.94rem] text-gray-500 leading-[1.85] max-w-[520px] mb-10">
+            <p className="text-[0.95rem] text-gray-600 leading-[1.75] max-w-[600px] mb-7">
               {subtitle}
             </p>
 
-            {/* CTA row */}
             <div className="flex flex-wrap items-center gap-3">
-              {primaryCtaText && (
-                <Link href={primaryCtaLink || '/contact'}>
-                  <span className="inline-flex items-center gap-2 bg-primary-500 hover:bg-primary-600 text-white h-12 px-7 rounded-lg font-semibold text-sm shadow-md shadow-primary-500/20 transition-all duration-200">
-                    {primaryCtaText}
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-                    </svg>
-                  </span>
-                </Link>
-              )}
-              {secondaryCtaText && (
-                <Link href={secondaryCtaLink || '/about'}>
-                  <span className="inline-flex items-center gap-1.5 h-12 px-5 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 text-sm font-medium transition-all duration-200">
-                    {secondaryCtaText}
-                  </span>
-                </Link>
-              )}
+              <Link
+                href={primaryCtaLink}
+                className="inline-flex items-center gap-2 bg-primary-600 hover:bg-primary-700 text-white h-12 px-6 rounded-xl font-semibold text-sm shadow-md shadow-primary-500/20 transition-all duration-200"
+              >
+                {primaryCtaText}
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href={secondaryCtaLink}
+                className="inline-flex items-center gap-2 h-12 px-6 rounded-xl border-2 border-accent-500 text-accent-700 hover:bg-accent-50 text-sm font-semibold transition-all duration-200"
+              >
+                <GraduationCap className="w-4 h-4" />
+                {secondaryCtaText}
+              </Link>
             </div>
           </motion.div>
 
-          {/* ── Right: service cards ── */}
+          {/* Right: Three Executive Pillar Cards with Real Photography */}
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
+            initial={{ opacity: 0, x: 18 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.18, ease: 'easeOut' }}
-            className="flex flex-col gap-4"
+            transition={{ duration: 0.5, delay: 0.1, ease: 'easeOut' }}
+            className="lg:col-span-5 flex flex-col gap-3"
           >
-            {/* Academy card */}
-            <div className="bg-white border border-gray-200 rounded-2xl p-6 hover:shadow-md hover:border-primary-200 transition-all duration-300">
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-xl bg-primary-50 flex items-center justify-center text-primary-500 shrink-0">
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                  </svg>
+            {PILLARS.map((pillar) => (
+              <Link
+                key={pillar.title}
+                href={pillar.href}
+                className={`group flex items-stretch overflow-hidden bg-white/95 backdrop-blur-sm border border-gray-200/90 ${pillar.accentBorder} rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300`}
+              >
+                <div className="relative w-28 sm:w-32 shrink-0 overflow-hidden bg-gray-100">
+                  <Image
+                    src={pillar.image}
+                    alt={pillar.imageAlt}
+                    fill
+                    sizes="128px"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent to-black/10 pointer-events-none" />
                 </div>
-                <h3 className="text-base font-semibold text-gray-900">{academyTitle}</h3>
-              </div>
-              <p className="text-sm text-gray-500 leading-relaxed mb-4">
-                {academyDescription}
-              </p>
-              <div className="flex flex-wrap gap-1.5 mb-4">
-                {academyTags.map((tag: string) => (
-                  <span key={tag} className="px-2.5 py-0.5 bg-primary-50 text-primary-600 rounded-full text-[11px] font-medium">{tag}</span>
-                ))}
-              </div>
-              <Link href={academyCtaLink}>
-                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary-500 hover:text-primary-600 transition-colors">
-                  {academyCtaText}
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                  </svg>
-                </span>
-              </Link>
-            </div>
 
-            {/* Consulting card */}
-            <div className="bg-white border border-gray-200 rounded-2xl p-6 hover:shadow-md hover:border-accent-300 transition-all duration-300">
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-xl bg-accent-50 flex items-center justify-center text-accent-500 shrink-0">
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-                  </svg>
+                <div className="p-4 flex flex-col justify-between min-w-0 flex-1">
+                  <div>
+                    <h2 className="text-[15px] font-bold text-gray-900 leading-snug mb-1 group-hover:text-primary-700 transition-colors">
+                      {pillar.title}
+                    </h2>
+                    <p className="text-xs text-gray-600 leading-relaxed line-clamp-2">
+                      {pillar.description}
+                    </p>
+                  </div>
+                  <span
+                    className={`inline-flex items-center gap-1 text-xs font-semibold mt-2.5 ${pillar.accentText}`}
+                  >
+                    {pillar.cta}
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                  </span>
                 </div>
-                <h3 className="text-base font-semibold text-gray-900">{consultingTitle}</h3>
-              </div>
-              <p className="text-sm text-gray-500 leading-relaxed mb-4">
-                {consultingDescription}
-              </p>
-              <div className="flex flex-wrap gap-1.5 mb-4">
-                {consultingTags.map((tag: string) => (
-                  <span key={tag} className="px-2.5 py-0.5 bg-accent-50 text-accent-600 rounded-full text-[11px] font-medium">{tag}</span>
-                ))}
-              </div>
-              <Link href={consultingCtaLink}>
-                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-500 hover:text-accent-600 transition-colors">
-                  {consultingCtaText}
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                  </svg>
-                </span>
               </Link>
-            </div>
+            ))}
           </motion.div>
-
         </div>
       </div>
     </section>

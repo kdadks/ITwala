@@ -1,38 +1,75 @@
 import { useState, useEffect } from 'react';
-import { getCountryFromCookie, detectCountryFromIP, SUPPORTED_COUNTRIES } from '@/utils/countryDetection';
+import {
+  getCountryFromCookie,
+  hasCountryCookie,
+  setCountryInCookie,
+  detectCountryFromIP,
+  validateCountry,
+  DEFAULT_COUNTRY,
+} from '@/utils/countryDetection';
 
-export function useUserCountry(initialCountry?: string) {
+export function useUserCountry(initialCountry?: string, initialCountryDetected?: boolean) {
   const [userCountry, setUserCountry] = useState<string>(() => {
-    // Server provides initialCountry on SSR/SSG.
-    // Client falls back to cookie on hydration / client-side nav.
-    if (initialCountry && SUPPORTED_COUNTRIES[initialCountry]) return initialCountry;
+    // Prefer server-provided initialCountry when explicitly supplied (SSR/SSG)
+    const validatedInitial = validateCountry(initialCountry);
+    if (validatedInitial) return validatedInitial;
     if (typeof window !== 'undefined') return getCountryFromCookie();
-    return 'IN';
+    return DEFAULT_COUNTRY;
   });
 
-  // Sync with cookie on mount / when initialCountry changes.
-  // Only sync from cookie when no server-provided initialCountry exists.
-  // When initialCountry is provided, server resolution is authoritative.
+  // Sync with cookie on mount, and when no cookie exists and the server did not
+  // positively detect a country (e.g. local dev or missing CDN geo headers),
+  // detect the visitor's country via IP and persist it to the user_country cookie.
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    if (initialCountry) return;
 
-    const cookieCountry = getCountryFromCookie();
-    if (SUPPORTED_COUNTRIES[cookieCountry]) {
-      setUserCountry(cookieCountry);
+    let cancelled = false;
+
+    if (hasCountryCookie()) {
+      // Cookie is authoritative on the client when no explicit server detection overrides it.
+      if (!initialCountryDetected) {
+        const cookieCountry = getCountryFromCookie();
+        if (!cancelled && cookieCountry !== userCountry) {
+          setUserCountry(cookieCountry);
+        }
+      }
+      return;
     }
-  }, [initialCountry]);
 
-  // Re-sync on focus (handles manual country selector changes in other tabs,
-  // or delayed cookie availability after navigation).
+    // If the server positively detected a country (e.g. from cf-ipcountry / x-nf-geo),
+    // persist that to the cookie if missing and avoid an extra IP lookup.
+    const validatedInitial = validateCountry(initialCountry);
+    if (initialCountryDetected && validatedInitial) {
+      setCountryInCookie(validatedInitial);
+      if (!cancelled && validatedInitial !== userCountry) {
+        setUserCountry(validatedInitial);
+      }
+      return;
+    }
+
+    // No cookie and no positive server detection — detect via IP once and persist.
+    detectCountryFromIP().then((detected) => {
+      if (cancelled || !detected) return;
+      setCountryInCookie(detected);
+      setUserCountry(detected);
+    });
+
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialCountry, initialCountryDetected]);
+
+  // Re-sync on focus (handles manual cookie updates or selector changes in other tabs).
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
     let cancelled = false;
 
     const handleFocus = () => {
+      if (!hasCountryCookie()) return;
       const cookieCountry = getCountryFromCookie();
-      if (!cancelled && cookieCountry !== userCountry && SUPPORTED_COUNTRIES[cookieCountry]) {
+      if (!cancelled && cookieCountry !== userCountry) {
         setUserCountry(cookieCountry);
       }
     };

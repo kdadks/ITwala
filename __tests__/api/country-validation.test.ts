@@ -79,13 +79,14 @@ describe('GET /api/courses — country validation', () => {
     expect(res.json).toHaveBeenCalled();
   });
 
-  it('accepts valid country query param when no cookie', async () => {
-    const req = createMockReq({ country: 'US' });
+  it('accepts valid non-India country query param when no cookie', async () => {
+    const req = createMockReq({ country: 'IE' });
     const res = createMockRes();
 
     await handler(req, res);
 
     expect(res.status).toHaveBeenCalledWith(200);
+    expect(res.setHeader).toHaveBeenCalledWith('Vary', 'Cookie');
     expect(res.json).toHaveBeenCalled();
   });
 });

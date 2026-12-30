@@ -18,7 +18,7 @@ export const DEFAULT_TESTIMONIALS: Testimonial[] = [
 		role: 'Travel & Ride-Sharing Platform',
 		image: '/images/raahi_rides_logo.png',
 		quote:
-			'ITWala transformed our vision of connecting travelers in Eastern UP into reality. Real-time GPS tracking, secure payments, and driver verification — delivered beyond expectations.',
+			'ITWala transformed our vision of connecting travelers in Eastern UP into reality. Real-time GPS tracking, secure payments, and driver verification, delivered beyond expectations.',
 		rating: 5,
 		metric: '10,000+',
 		metricLabel: 'Active Users',
@@ -40,7 +40,7 @@ export const DEFAULT_TESTIMONIALS: Testimonial[] = [
 		role: 'AI Tools Discovery Platform',
 		image: '/images/logo.png',
 		quote:
-			'ITWala built an incredible AI app finder and comparison platform. From cataloguing 1,000+ tools to workflow automation guides — the quality and speed of delivery was outstanding.',
+			'ITWala built an incredible AI app finder and comparison platform. From cataloguing 1,000+ tools to workflow automation guides, the quality and speed of delivery was outstanding.',
 		rating: 5,
 		metric: '5,000+',
 		metricLabel: 'Monthly Visitors',
@@ -106,7 +106,7 @@ export const DEFAULT_TESTIMONIALS: Testimonial[] = [
 		role: 'Digital Media & Local Platform',
 		image: '/images/adam.jpeg',
 		quote:
-			'A full-stack product built, hosted, and operated in-house by ITWala — end-to-end product ownership from development and SEO to content strategy. Now ranking Top 3 with 1,000+ monthly visitors.',
+			'A full-stack product built, hosted, and operated in-house by ITWala, end-to-end product ownership from development and SEO to content strategy. Now ranking Top 3 with 1,000+ monthly visitors.',
 		rating: 5,
 		metric: 'Top 3',
 		metricLabel: 'Search Rankings',
@@ -117,7 +117,7 @@ export const DEFAULT_TESTIMONIALS: Testimonial[] = [
 		role: 'Healthcare SEO, United Kingdom',
 		image: '/images/UK.jpg',
 		quote:
-			'ITWala delivered a comprehensive SEO program — technical audits, on-page optimisation, local SEO, and content strategy. Organic traffic jumped 60% and patient enquiries increased by 40%.',
+			'ITWala delivered a comprehensive SEO program, technical audits, on-page optimisation, local SEO, and content strategy. Organic traffic jumped 60% and patient enquiries increased by 40%.',
 		rating: 5,
 		metric: '+60%',
 		metricLabel: 'Organic Traffic',
@@ -128,7 +128,7 @@ export const DEFAULT_TESTIMONIALS: Testimonial[] = [
 		role: 'Software Developer, TechCorp',
 		image: 'https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&cs=tinysrgb&w=400',
 		quote:
-			'The Java Programming Masterclass gave me comprehensive knowledge and hands-on experience. The real-world projects made complex concepts easy to understand — helped me land a better role.',
+			'The Java Programming Masterclass gave me comprehensive knowledge and hands-on experience. The real-world projects made complex concepts easy to understand, helped me land a better role.',
 		rating: 5,
 		metric: '3x',
 		metricLabel: 'Salary Growth',
@@ -236,7 +236,7 @@ const Testimonials: React.FC<TestimonialsProps> = ({ testimonialsData }) => {
 	const doubled = [...list, ...list];
 
 	return (
-		<section className="relative pt-10 pb-11 md:pt-14 md:pb-16 overflow-hidden bg-gray-50">
+		<section className="relative py-10 md:py-12 overflow-hidden bg-gray-50">
 			<div className="absolute inset-x-0 top-0 h-px bg-gray-200" aria-hidden="true" />
 			<div className="absolute inset-x-0 bottom-0 h-px bg-gray-200" aria-hidden="true" />
 
@@ -289,7 +289,7 @@ const Testimonials: React.FC<TestimonialsProps> = ({ testimonialsData }) => {
 				</div>
 			</div>
 
-			{/* Marquee — full bleed outside container */}
+			{/* Marquee, full bleed outside container */}
 			<div className="relative">
 				{/* Left fade (desktop only) */}
 				<div

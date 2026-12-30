@@ -17,7 +17,7 @@ const locations: Location[] = [
     address: 'Lucknow, Uttar Pradesh 226016',
     mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3559.0695846299307!2d80.99421!3d26.8668!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399bfd991f32b16b%3A0x93ccba8909978be7!2sLucknow%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1684637298945!5m2!1sen!2sin",
     contactNumber: '+353-871673225',
-    email: 'sales@it-wala.com',
+    email: 'contact@it-wala.com',
     facilities: [
 
     ],

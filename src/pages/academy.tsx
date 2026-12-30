@@ -1,4 +1,4 @@
-import { NextPage } from 'next';
+import { NextPage, GetServerSideProps } from 'next';
 import Head from 'next/head';
 import AcademyHero from '@/components/academy/AcademyHero';
 import FeaturedCourses from '@/components/academy/FeaturedCourses';
@@ -9,26 +9,33 @@ import Locations from '@/components/about/Locations';
 import SEOHead from '@/components/seo/SEOHead';
 import { motion } from 'framer-motion';
 import { useCMSData } from '@/lib/cms';
+import { resolveCountryFromRequest, fromPagesReq } from '@/utils/countryDetection';
+
+interface AcademyProps {
+  initialCountry: string;
+  initialCountryDetected: boolean;
+}
 
 const DEFAULT_ACADEMY_CMS = {
   hero: {
-    badge: '🎓 ITWala AI Academy · Future-Proof Skills',
-    title: 'Master AI & Machine Learning',
-    subtitle: 'Learn artificial intelligence, data science, and modern software engineering with hands-on projects, expert mentorship, and industry certifications.',
+    badge: 'ITWala Academy · Official Learning Home',
+    title: 'Welcome to ITWala Academy',
+    subtitle: 'Practical AI education, crash courses, internships, and live workshops for students, young learners, and working professionals.',
+    description: 'Build job-ready expertise in AI, Machine Learning, Agentic AI, Prompt Engineering, Product Management, and Software Development through hands-on projects and expert mentorship.',
     primaryCtaText: 'Browse Courses',
     primaryCtaLink: '/courses',
     secondaryCtaText: 'Free Resources',
     secondaryCtaLink: '/resources',
   },
   seo: {
-    metaTitle: 'ITWala AI Academy - AI Education, Crash Courses & Training',
-    metaDescription: 'ITWala AI Academy - free AI education resources, an AI crash course, and full AI/ML programs for beginners and professionals.',
-    keywords: 'AI academy, AI crash course, free AI education, AI courses for beginners, AI courses for professionals',
+    metaTitle: 'ITWala Academy | AI Courses, Workshops & Career Learning',
+    metaDescription: 'Welcome to ITWala Academy: practical AI education, crash courses, Agentic AI programmes, internships, and workshops for beginners and professionals.',
+    keywords: 'ITWala Academy, AI academy, AI crash course, AI for Business, AI for Young Champs, Agentic AI learning',
     ogImage: '',
   },
 };
 
-const Academy: NextPage = () => {
+const Academy: NextPage<AcademyProps> = ({ initialCountry, initialCountryDetected }) => {
   const { cmsData } = useCMSData('academy', DEFAULT_ACADEMY_CMS);
   const seo = cmsData?.seo || DEFAULT_ACADEMY_CMS.seo;
 
@@ -60,7 +67,10 @@ const Academy: NextPage = () => {
           viewport={{ once: true }}
           transition={{ delay: 0.3, duration: 0.5 }}
         >
-          <FeaturedCourses />
+          <FeaturedCourses
+            initialCountry={initialCountry}
+            initialCountryDetected={initialCountryDetected}
+          />
         </motion.div>
 
         <motion.div
@@ -95,3 +105,13 @@ const Academy: NextPage = () => {
 };
 
 export default Academy;
+
+export const getServerSideProps: GetServerSideProps<AcademyProps> = async (ctx) => {
+  const resolution = resolveCountryFromRequest(fromPagesReq(ctx.req));
+  return {
+    props: {
+      initialCountry: resolution.country,
+      initialCountryDetected: resolution.detected,
+    },
+  };
+};

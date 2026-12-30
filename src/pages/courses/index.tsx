@@ -21,6 +21,7 @@ interface CoursePricing {
 
 interface CoursesPageProps {
   initialCountry: string;
+  initialCountryDetected: boolean;
 }
 
 import SEOHead from '@/components/seo/SEOHead';
@@ -40,7 +41,7 @@ const DEFAULT_COURSES_CMS = {
   },
 };
 
-const CoursesPage: NextPage<CoursesPageProps> = ({ initialCountry }) => {
+const CoursesPage: NextPage<CoursesPageProps> = ({ initialCountry, initialCountryDetected }) => {
   const { cmsData } = useCMSData('courses', DEFAULT_COURSES_CMS);
   const hero = cmsData.hero || DEFAULT_COURSES_CMS.hero;
   const seo = cmsData.seo || DEFAULT_COURSES_CMS.seo;
@@ -65,7 +66,7 @@ const CoursesPage: NextPage<CoursesPageProps> = ({ initialCountry }) => {
 
   const [suggestions, setSuggestions] = useState<Course[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
-  const { userCountry } = useUserCountry(initialCountry);
+  const { userCountry } = useUserCountry(initialCountry, initialCountryDetected);
   const [suggestionPricing, setSuggestionPricing] = useState<Record<string, CoursePricing>>({});
 
   // Country is resolved server-side by getServerSideProps and synced client-side by useUserCountry.
@@ -424,6 +425,7 @@ export const getServerSideProps: GetServerSideProps<CoursesPageProps> = async (c
   return {
     props: {
       initialCountry: resolution.country,
+      initialCountryDetected: resolution.detected,
     },
   };
 };

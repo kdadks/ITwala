@@ -33,7 +33,7 @@ export async function setupSiteSettings() {
         .from('site_settings')
         .insert([{
           site_name: 'ITwala Academy',
-          contact_email: 'support@it-wala.com',
+          contact_email: 'contact@it-wala.com',
           support_phone: '+353-871673225',
           maintenance_mode: false,
           enrollments_enabled: true

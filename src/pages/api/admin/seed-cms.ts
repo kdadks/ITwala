@@ -340,7 +340,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       ctaLink: '/contact',
       contact: {
         phone: '+353-871673225',
-        email: 'sales@it-wala.com',
+        email: 'contact@it-wala.com',
         responseTime: 'We typically respond within 2 hours during business hours.',
       },
       faqs: [
@@ -430,7 +430,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         { country: 'India', city: 'Lucknow' },
       ],
       contactInfo: {
-        email: 'support@it-wala.com',
+        email: 'contact@it-wala.com',
         phone: '+353-871673225',
         officeHours: 'Monday - Friday: 9 AM - 5 PM',
       },
@@ -463,7 +463,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   sections.push({
     name: 'page_contact_info',
     content: {
-      email: { address: 'support@it-wala.com', note: 'For general inquiries and support' },
+      email: { address: 'contact@it-wala.com', note: 'For general inquiries and support' },
       phone: { number: '+353-871673225', note: 'Monday to Friday, 9AM to 5PM' },
       locations: [
         'Ireland - Dublin',
@@ -489,7 +489,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       { id: 2, question: 'What payment methods do you accept?', answer: 'We accept all major credit and debit cards, UPI payments, and net banking for Indian students. For corporate training, we also offer invoice-based payments and purchase orders.' },
       { id: 3, question: 'Do you offer any refunds?', answer: "Yes, we have a 30-day money-back guarantee for most courses. If you're unsatisfied with your purchase, you can request a refund within 30 days of enrollment, provided you haven't completed more than 25% of the course." },
       { id: 4, question: 'How long do I have access to a course after enrolling?', answer: 'Once enrolled, you have lifetime access to the course materials. You can learn at your own pace and revisit the content whenever you need to refresh your knowledge.' },
-      { id: 5, question: 'Do you offer corporate training programs?', answer: 'Yes, we offer customized corporate training programs for teams and organizations. Please contact our sales team at sales@it-wala.com for more information about corporate packages and custom curriculum.' },
+      { id: 5, question: 'Do you offer corporate training programs?', answer: 'Yes, we offer customized corporate training programs for teams and organizations. Please contact our sales team at contact@it-wala.com for more information about corporate packages and custom curriculum.' },
       { id: 6, question: 'Will I receive a certificate after completing a course?', answer: 'Yes, you will receive a certificate of completion once you finish all the required lessons and assignments in a course. Certificates can be downloaded digitally and shared on platforms like LinkedIn.' },
     ],
   });
@@ -609,7 +609,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
           address: 'Lucknow, Uttar Pradesh 226016',
           mapUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3559.0695846299307!2d80.99421!3d26.8668!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399bfd991f32b16b%3A0x93ccba8909978be7!2sLucknow%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1684637298945!5m2!1sen!2sin',
           contactNumber: '+353-871673225',
-          email: 'sales@it-wala.com',
+          email: 'contact@it-wala.com',
           timings: 'Mon-Sat: 9:00 AM - 6:00 PM',
           facilities: [],
         },

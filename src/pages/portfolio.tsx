@@ -200,13 +200,13 @@ const Portfolio: NextPage<PortfolioProps> = ({ initialProjects, initialSettings 
       href: "https://www.adamstown.info",
       logo: "/images/adam.jpeg",
       title: "Adamstown.info",
-      description: "Built-and-owned digital property by ITWala — a full-stack informational platform covering the Adamstown area. Demonstrates end-to-end product ownership from development and hosting to SEO and content strategy.",
+      description: "Built-and-owned digital property by ITWala, a full-stack informational platform covering the Adamstown area. Demonstrates end-to-end product ownership from development and hosting to SEO and content strategy.",
       industry: "Digital Media",
       category: "Web Platform",
       color: "indigo",
       features: ["Built & owned by ITWala", "SEO optimised", "Content strategy", "Performance first"],
       technologies: ["Next.js", "Tailwind CSS", "Vercel", "Google Analytics"],
-      impact: "ITWala-owned product — built, hosted and operated in-house",
+      impact: "ITWala-owned product, built, hosted and operated in-house",
       metrics: [
         { label: "Monthly Visitors", value: "1000+" },
         { label: "Ranking", value: "Top 3" },
@@ -632,7 +632,7 @@ const Portfolio: NextPage<PortfolioProps> = ({ initialProjects, initialSettings 
         </section>
 
         {/* Projects Section */}
-        <section ref={projectsSectionRef} className="py-10 md:py-14 relative bg-gradient-to-b from-gray-50 via-white to-gray-50 scroll-mt-20">
+        <section ref={projectsSectionRef} className="py-10 md:py-10 md:py-12 relative bg-gradient-to-b from-gray-50 via-white to-gray-50 scroll-mt-20">
           <div className="container mx-auto px-4">
             {/* Section Header with Filters */}
             <motion.div
@@ -954,7 +954,7 @@ const Portfolio: NextPage<PortfolioProps> = ({ initialProjects, initialSettings 
         </section>
 
         {/* CTA Section - Minimalistic Design */}
-        <section className="py-16 bg-gray-50">
+        <section className="py-10 md:py-12 bg-gray-50">
           <div className="container mx-auto px-4">
             <motion.div
               initial={{ opacity: 0, y: 20 }}

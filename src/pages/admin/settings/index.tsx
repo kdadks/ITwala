@@ -26,7 +26,7 @@ const AdminSettings: NextPage = () => {
   const [isUpdatingPassword, setIsUpdatingPassword] = useState(false);
   const [settings, setSettings] = useState<SiteSettings>({
     siteName: 'ITwala Academy',
-    contactEmail: 'support@it-wala.com',
+    contactEmail: 'contact@it-wala.com',
     supportPhone: '+353-871673225',
     maintenanceMode: false,
     enrollmentsEnabled: true

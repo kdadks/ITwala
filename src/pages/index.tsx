@@ -3,6 +3,11 @@ import Head from 'next/head';
 import { GetServerSideProps } from 'next';
 import UnifiedHero from '@/components/home/UnifiedHero';
 import ClientLogosMarquee from '@/components/home/ClientLogosMarquee';
+import {
+  BusinessChallengesSection,
+  IndustriesAndDeliverySection,
+  AcademySpotlightAndInsights,
+} from '@/components/home/HomeModernSections';
 import ServiceShowcase from '@/components/home/ServiceShowcase';
 import Stats from '@/components/home/Stats';
 import FeaturedCourses from '@/components/academy/FeaturedCourses';
@@ -20,9 +25,9 @@ interface HomeProps {
 const DEFAULT_SEO = {
   hero: { title: '', subtitle: '' },
   seo: {
-    metaTitle: 'ITWala - Web Development, AI Academy & IT Consulting Globally',
-    metaDescription: '#1 Web development company & AI Academy. Free AI education resources plus AI crash courses and full programs for beginners and professionals.',
-    keywords: 'web development company, AI education platform, AI academy, coding bootcamp',
+    metaTitle: 'ITWala | Technology Consulting, Product Development & AI Academy',
+    metaDescription: 'Technology leadership, Fractional CTO advisory, digital transformation, custom software development, and practical AI education across Ireland, UK, and India.',
+    keywords: 'Fractional CTO Ireland, digital transformation consulting, custom software development, AI academy, AI courses',
     ogImage: 'https://it-wala.com/images/IT - WALA_logo (1).png',
   },
 };
@@ -111,6 +116,10 @@ const Home: NextPage<HomeProps> = ({ initialCountry }) => {
         <UnifiedHero />
 
         <ClientLogosMarquee />
+
+        <BusinessChallengesSection />
+
+        <IndustriesAndDeliverySection />
         
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -130,15 +139,6 @@ const Home: NextPage<HomeProps> = ({ initialCountry }) => {
           <FeaturedCourses initialCountry={initialCountry} />
         </motion.div>
         
-        {/* <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3, duration: 0.5 }}
-        >
-          <Stats />
-        </motion.div> */}
-        
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -147,6 +147,8 @@ const Home: NextPage<HomeProps> = ({ initialCountry }) => {
         >
           <Testimonials testimonialsData={cmsData.testimonials} />
         </motion.div>
+
+        <AcademySpotlightAndInsights />
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}

@@ -123,7 +123,7 @@ export async function seedSiteSettingsIfEmpty(): Promise<void> {
     const result = await supabase.from(SITE_SETTINGS_TABLE).insert([
       {
         site_name: 'ITwala Academy',
-        contact_email: 'support@it-wala.com',
+        contact_email: 'contact@it-wala.com',
         support_phone: '+353-871673225',
         maintenance_mode: false,
         enrollments_enabled: true,

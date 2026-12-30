@@ -200,7 +200,7 @@ export default async function handler(
       const safeStudentId = studentId ? sanitizeText(studentId) : '';
 
       await transporter.sendMail({
-        from: process.env.SMTP_FROM || 'support@it-wala.com',
+        from: process.env.SMTP_FROM || 'contact@it-wala.com',
         to: email,
         subject: 'Welcome to ITwala Academy - Your Account Details',
         html: `
@@ -224,7 +224,7 @@ export default async function handler(
             </ul>
           ` : ''}
 
-          <p>If you have any questions, please contact us at support@it-wala.com or call +353-871673225.</p>
+          <p>If you have any questions, please contact us at contact@it-wala.com or call +353-871673225.</p>
 
           <p>Best regards,<br>ITwala Academy Team</p>
         `,
@@ -232,8 +232,8 @@ export default async function handler(
 
       // Send notification to admin
       await transporter.sendMail({
-        from: process.env.SMTP_FROM || 'support@it-wala.com',
-        to: 'support@it-wala.com',
+        from: process.env.SMTP_FROM || 'contact@it-wala.com',
+        to: 'contact@it-wala.com',
         subject: `New Student Created: ${safeFullName}`,
         html: `
           <h2>New Student Account Created</h2>

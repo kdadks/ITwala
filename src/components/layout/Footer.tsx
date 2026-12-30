@@ -117,26 +117,23 @@ const Footer = () => {
               <Link href="/courses" className="block text-white hover:text-white transition-colors text-sm">
                 All Courses
               </Link>
-              <Link href="/ai-education-guide" className="block text-white hover:text-white transition-colors text-sm">
-                AI Education Guide
+              <Link href="/case-studies" className="block text-white hover:text-white transition-colors text-sm">
+                Case Studies
+              </Link>
+              <Link href="/portfolio" className="block text-white hover:text-white transition-colors text-sm">
+                Portfolio
+              </Link>
+              <Link href="/industries" className="block text-white hover:text-white transition-colors text-sm">
+                Industries
+              </Link>
+              <Link href="/insights" className="block text-white hover:text-white transition-colors text-sm">
+                Insights
               </Link>
               <Link href="/resources" className="block text-white hover:text-white transition-colors text-sm font-medium text-amber-300">
                 Resources Hub
               </Link>
-              <Link href="/resources/what-is-agentic-ai" className="block text-white/90 hover:text-white transition-colors text-xs pl-2 border-l border-white/20">
-                • Agentic AI Guide
-              </Link>
-              <Link href="/resources/ai-agents-vs-chatbots" className="block text-white/90 hover:text-white transition-colors text-xs pl-2 border-l border-white/20">
-                • AI vs Chatbots
-              </Link>
-              <Link href="/resources/what-is-mcp-model-context-protocol-explained" className="block text-white/90 hover:text-white transition-colors text-xs pl-2 border-l border-white/20">
-                • What is MCP Protocol?
-              </Link>
-              <Link href="/resources/how-to-become-an-ai-engineer-complete-roadmap" className="block text-white/90 hover:text-white transition-colors text-xs pl-2 border-l border-white/20">
-                • AI Engineer Roadmap
-              </Link>
               <Link href="/about" className="block text-white hover:text-white transition-colors text-sm">
-                About Us
+                About
               </Link>
             </nav>
           </div>
@@ -171,20 +168,26 @@ const Footer = () => {
               Services
             </h3>
             <nav className="space-y-2">
-              <Link href="/consulting" className="block text-white hover:text-white transition-colors text-sm">
-                Consulting
+              <Link href="/fractional-cto-ireland" className="block text-white hover:text-white transition-colors text-sm">
+                Fractional CTO
               </Link>
-              <Link href="/services/ai-solutions" className="block text-white hover:text-white transition-colors text-sm">
-                AI Solutions
+              <Link href="/digital-transformation-consulting" className="block text-white hover:text-white transition-colors text-sm">
+                Digital Transformation
               </Link>
-              <Link href="/services/digital-transformation" className="block text-white hover:text-white transition-colors text-sm">
-                Digital Transform
+              <Link href="/technology-health-check" className="block text-white hover:text-white transition-colors text-sm">
+                Technology Health Check
               </Link>
-              <Link href="/services/technical-consulting" className="block text-white hover:text-white transition-colors text-sm">
-                Tech Consulting
+              <Link href="/services/custom-software-development" className="block text-white hover:text-white transition-colors text-sm">
+                Custom Software
               </Link>
-              <Link href="/services/training-development" className="block text-white hover:text-white transition-colors text-sm">
-                Corporate Training
+              <Link href="/services/product-development" className="block text-white hover:text-white transition-colors text-sm">
+                Product &amp; MVP
+              </Link>
+              <Link href="/services/ai-automation" className="block text-white hover:text-white transition-colors text-sm">
+                AI &amp; Automation
+              </Link>
+              <Link href="/book-consultation" className="block text-amber-300 hover:text-white transition-colors text-sm font-medium">
+                Book a Consultation
               </Link>
             </nav>
           </div>

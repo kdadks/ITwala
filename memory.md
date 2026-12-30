@@ -273,8 +273,8 @@ graph LR
 - **Dashboard pages** use a separate dashboard layout with its own navigation.
 - **Pillar Domain Component Organization**:
   - `src/components/academy/`: Academy pillar components (`AcademyHero.tsx`, `FeaturedCourses.tsx`, `Categories.tsx`, `SpecialEvents.tsx`).
-  - `src/components/consulting/`: Consulting pillar components (`ConsultingHero.tsx`, `ServicesGrid.tsx`, `ConsultingStats.tsx`, `ConsultingCTA.tsx`, `ProcessSection.tsx`, `WhyChooseUs.tsx`).
-  - `src/components/home/`: Umbrella home portal components (`UnifiedHero.tsx`, `ServiceShowcase.tsx`, `Stats.tsx`, `Testimonials.tsx`, `CtaSection.tsx`).
+  - `src/components/consulting/`: Consulting pillar components (`ConsultingHero.tsx`, `ServicesGrid.tsx`, `ConsultingStats.tsx`, `ConsultingCTA.tsx`, `ProcessSection.tsx`, `WhyChooseUs.tsx`, `Transform360.tsx`, `BusinessReviewForm.tsx`, `ServiceLandingTemplate.tsx`).
+  - `src/components/home/`: Umbrella home portal components (`UnifiedHero.tsx`, `ClientLogosMarquee.tsx`, `HomeModernSections.tsx`, `ServiceShowcase.tsx`, `Stats.tsx`, `Testimonials.tsx`, `CtaSection.tsx`).
   - `src/components/courses/`: Course discovery and detail primitives (`CourseGrid`, `CourseBanner`, `CourseFAQ`, `CourseFilter`, `CourseReviews`, `EnrollmentModal`).
   - `src/components/shared/`: Generic shared layouts (`PageHero.tsx`).
   - `src/components/seo/`: Unified SEO components (`SEOHead.tsx` for canonical URL resolution, dynamic OpenGraph, and CMS SEO overrides; `BacklinkingHub.tsx`).
@@ -427,7 +427,17 @@ graph LR
 | `/services` | Services | Service offerings |
 | `/consulting` | Consulting | Consulting services |
 | `/contact` | Contact | Contact form |
-| `/portfolio` | Portfolio | Project portfolio |
+| `/book-consultation` | Book Consultation | Business Technology Review enquiry page (`BusinessReviewForm`) with unique enquiry ID |
+| `/fractional-cto-ireland` | Fractional CTO | Flagship Fractional CTO service page, packages, 90-day plan & FAQs |
+| `/digital-transformation-consulting` | Digital Transformation | Transformation consulting page featuring ITWala Transform360™ methodology |
+| `/technology-health-check` | Technology Health Check | 1–2 week diagnostic review landing page |
+| `/technology-strategy-programme-recovery` | Strategy & Recovery | Architecture strategy and programme recovery service page |
+| `/services/*` | Service Pages | Dedicated pages for Consulting and Project & Product Development services |
+| `/industries` | Industries Hub | Sector index covering Healthcare, Manufacturing, Professional Services, Construction & Startups |
+| `/industries/[slug]` | Industry Detail | SSG sector landing page with challenges, solutions & related case studies |
+| `/case-studies` | Case Studies | Filterable client case studies with challenge, solution, approach & verified outcomes |
+| `/insights` | Insights Hub | Business technology & AI insights linking to `/resources/[slug]` |
+| `/portfolio` | Portfolio | Paginated project portfolio |
 | `/resources` | Resources Hub | Category-filtered, searchable AI & business resources directory |
 | `/resources/[slug]` | Resource Article Guide | SSG AEO-optimized article page with quick answers, schemas, and CTAs |
 | `/privacy-policy` | Privacy Policy | Legal page |
@@ -470,7 +480,10 @@ graph LR
 | `/admin/revenue` | admin | Revenue analytics |
 | `/admin/invoices` | admin | Invoice management |
 | `/admin/media` | admin | Media library |
-| `/admin/portfolio` | admin | Portfolio management |
+| `/admin/portfolio` | admin | Portfolio management (with Media Library picker) |
+| `/admin/case-studies` | admin | Case Studies CRUD management synced with `page_case_studies_catalog` and Media Library |
+| `/admin/services` | admin | Services CRUD management synced with `page_services_catalog` |
+| `/admin/testimonials` | admin | Testimonials management synced with Home `page_home_testimonials` |
 | `/admin/analytics` | admin | Analytics dashboard |
 | `/admin/settings` | admin | Site settings |
 | `/admin/webinars` | admin | Webinar management |

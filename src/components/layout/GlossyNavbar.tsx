@@ -3,10 +3,29 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, User, LogOut, Settings, BookOpen, Home, GraduationCap, Phone, Info, Briefcase, Folder, ChevronDown } from 'lucide-react';
+import {
+  Menu,
+  X,
+  User,
+  LogOut,
+  Settings,
+  BookOpen,
+  ChevronDown,
+  ArrowRight,
+  GraduationCap,
+  Briefcase,
+  Code2,
+  Building2,
+  Calendar,
+} from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
-
 import { useCMSData } from '@/lib/cms';
+import {
+  CONSULTING_MENU_ITEMS,
+  DEVELOPMENT_MENU_ITEMS,
+  INDUSTRIES_DATA,
+  ACADEMY_MENU_ITEMS,
+} from '@/data/consultingData';
 
 const DEFAULT_HEADER_CMS = {
   header: {
@@ -17,10 +36,12 @@ const DEFAULT_HEADER_CMS = {
     brandName: 'ITwala',
     brandTagline: "IT - It's Simple",
     phoneHotline: '+91 98765 43210',
-    primaryCtaText: 'Contact Us',
-    primaryCtaLink: '/contact',
+    primaryCtaText: 'Book a Consultation',
+    primaryCtaLink: '/book-consultation',
   },
 };
+
+type DropdownKey = 'services' | 'industries' | 'academy' | null;
 
 const GlossyNavbar = () => {
   const { cmsData } = useCMSData('global_header_footer', DEFAULT_HEADER_CMS);
@@ -31,19 +52,15 @@ const GlossyNavbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
-  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+  const [activeDropdown, setActiveDropdown] = useState<DropdownKey>(null);
+  const [mobileExpanded, setMobileExpanded] = useState<DropdownKey>(null);
 
-  // Handle scroll effect for glassmorphic background
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 20);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-
-  // Close dropdowns when clicking outside
   useEffect(() => {
     const handleClickOutside = () => {
       setIsUserMenuOpen(false);
@@ -53,45 +70,67 @@ const GlossyNavbar = () => {
     return () => document.removeEventListener('click', handleClickOutside);
   }, []);
 
-
-  // Navigation items with icons and submenus
-  const navItems = [
-    { label: 'Home', href: '/', icon: Home },
-    {
-      label: 'Academy',
-      href: '/academy',
-      icon: GraduationCap,
-      submenu: [
-        { label: 'Courses', href: '/courses', icon: BookOpen }
-      ]
-    },
-    { label: 'Portfolio', href: '/portfolio', icon: Folder },
-    { label: 'Product & Consulting', href: '/consulting', icon: Briefcase },
-    { label: 'About', href: '/about', icon: Info },
-    { label: 'Contact', href: '/contact', icon: Phone }
-  ];
-
-  // Admin users see only Admin Panel, students see student portal features
-  const userMenuItems = user ? (
-    isAdmin ? [
-      { label: 'Admin Panel', href: '/admin', icon: Settings }
-    ] : [
-      { label: 'Dashboard', href: '/dashboard', icon: User },
-      { label: 'My Courses', href: '/dashboard/courses', icon: BookOpen },
-      { label: 'Settings', href: '/dashboard/settings', icon: Settings }
-    ]
-  ) : [];
-
-  // Close menu on Escape
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setIsMenuOpen(false);
+        setActiveDropdown(null);
+        setIsUserMenuOpen(false);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
+
+  useEffect(() => {
+    setIsMenuOpen(false);
+    setActiveDropdown(null);
+    setMobileExpanded(null);
+  }, [router.pathname]);
+
+  const userMenuItems = user
+    ? isAdmin
+      ? [{ label: 'Admin Panel', href: '/admin', icon: Settings }]
+      : [
+          { label: 'Dashboard', href: '/dashboard', icon: User },
+          { label: 'My Courses', href: '/dashboard/courses', icon: BookOpen },
+          { label: 'Settings', href: '/dashboard/settings', icon: Settings },
+        ]
+    : [];
+
+  const isServicesActive =
+    router.pathname.startsWith('/services') ||
+    router.pathname === '/consulting' ||
+    router.pathname === '/fractional-cto-ireland' ||
+    router.pathname === '/digital-transformation-consulting' ||
+    router.pathname === '/technology-health-check' ||
+    router.pathname === '/technology-strategy-programme-recovery';
+
+  const isIndustriesActive = router.pathname.startsWith('/industries');
+  const isAcademyActive =
+    router.pathname === '/academy' ||
+    router.pathname.startsWith('/courses') ||
+    router.pathname === '/ai-education-guide';
+  const isCaseStudiesActive =
+    router.pathname === '/case-studies' || router.pathname === '/portfolio';
+  const isInsightsActive =
+    router.pathname === '/insights' || router.pathname.startsWith('/resources');
+
+  const navLinkClass = (active: boolean) =>
+    `relative px-2.5 xl:px-3 py-2 text-[13px] font-semibold rounded-full transition-all duration-200 whitespace-nowrap flex items-center gap-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${
+      active
+        ? 'bg-gradient-to-r from-primary-600 to-secondary-600 text-white shadow-sm'
+        : 'text-gray-700 hover:text-primary-700 hover:bg-white/70'
+    }`;
+
+  const ctaText =
+    headerCms?.primaryCtaText && headerCms.primaryCtaText !== 'Contact Us'
+      ? headerCms.primaryCtaText
+      : 'Book a Consultation';
+  const ctaLink =
+    headerCms?.primaryCtaLink && headerCms.primaryCtaLink !== '/contact'
+      ? headerCms.primaryCtaLink
+      : '/book-consultation';
 
   return (
     <>
@@ -99,590 +138,671 @@ const GlossyNavbar = () => {
         <div className="bg-gradient-to-r from-accent-600 via-accent-500 to-amber-500 text-white text-xs font-semibold py-2 px-4 text-center z-50 relative flex items-center justify-center gap-2 shadow-sm">
           <span>{headerCms.announcementText}</span>
           {headerCms.announcementLink && (
-            <Link href={headerCms.announcementLink} className="underline hover:text-white/90 font-bold ml-1">
+            <Link
+              href={headerCms.announcementLink}
+              className="underline hover:text-white/90 font-bold ml-1"
+            >
               {headerCms.announcementCta || 'Learn More →'}
             </Link>
           )}
         </div>
       )}
-      {/* Stunning Rounded Centered Header */}
-      <motion.header
-        initial={{ y: -100, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-        className="fixed top-0 left-0 w-full z-50 px-4 pt-6 pb-4 transition-all duration-500 bg-gradient-to-br from-primary-700 via-primary-600 to-secondary-700"
-      >
-        {/* Centered Container with Rounded Glassmorphic Design */}
+
+      <header className="fixed top-0 left-0 w-full z-50 px-3 sm:px-4 pt-3 pb-3 transition-all duration-300 bg-gradient-to-br from-primary-700 via-primary-600 to-secondary-700 shadow-md">
         <div className="container mx-auto max-w-7xl">
           <div
-            className={`relative rounded-3xl transition-all duration-500 ${
-              isScrolled
-                ? 'bg-white/70 shadow-2xl shadow-primary-500/20'
-                : 'bg-white/50 shadow-xl'
+            className={`relative rounded-2xl lg:rounded-3xl transition-all duration-300 ${
+              isScrolled ? 'shadow-2xl shadow-primary-900/20' : 'shadow-xl'
             }`}
             style={{
               background: isScrolled
-                ? 'linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(249,250,251,0.90) 50%, rgba(255,255,255,0.95) 100%)'
-                : 'linear-gradient(135deg, rgba(255,255,255,0.75) 0%, rgba(249,250,251,0.70) 50%, rgba(255,255,255,0.75) 100%)',
-              backdropFilter: 'blur(24px)',
-              WebkitBackdropFilter: 'blur(24px)',
-              border: '1px solid rgba(255, 255, 255, 0.5)',
-              boxShadow: isScrolled
-                ? '0 20px 60px rgba(0, 0, 0, 0.12), 0 8px 32px rgba(59, 130, 246, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -1px 0 rgba(0, 0, 0, 0.05)'
-                : '0 12px 40px rgba(0, 0, 0, 0.08), 0 4px 16px rgba(59, 130, 246, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.6)'
+                ? 'linear-gradient(135deg, rgba(255,255,255,0.97) 0%, rgba(249,250,251,0.94) 100%)'
+                : 'linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(249,250,251,0.88) 100%)',
+              backdropFilter: 'blur(20px)',
+              WebkitBackdropFilter: 'blur(20px)',
+              border: '1px solid rgba(255, 255, 255, 0.65)',
             }}
           >
-            {/* Gradient Border Effect */}
-            <div className="absolute inset-0 rounded-3xl bg-gradient-to-r from-primary-400/20 via-secondary-500/20 to-accent-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10" />
-
-            {/* Shimmer Effect Overlay */}
-            <motion.div
-              className="absolute inset-0 rounded-3xl bg-gradient-to-r from-transparent via-white/40 to-transparent opacity-0"
-              animate={{
-                x: ['-200%', '200%'],
-                opacity: [0, 0.3, 0]
-              }}
-              transition={{
-                duration: 3,
-                repeat: Infinity,
-                repeatDelay: 5,
-                ease: "linear"
-              }}
-            />
-
-            <div className="flex justify-between items-center px-6 lg:px-8 h-20 md:h-24">
-            
-            {/* Left - Stunning Logo with 3D Effect */}
-            <motion.div
-              whileHover={{ scale: 1.05, rotateY: 5 }}
-              transition={{ duration: 0.3, type: "spring", stiffness: 200 }}
-              className="flex items-center relative"
-              style={{ perspective: '1000px' }}
-            >
-              <Link href="/">
-                <div className="flex items-center space-x-3 group cursor-pointer">
-                  <div className="relative transform-gpu">
-                    {/* Glowing backdrop */}
-                    <motion.div
-                      className="absolute inset-0 bg-gradient-to-br from-primary-400 via-secondary-500 to-accent-500 rounded-2xl blur-lg"
-                      animate={{
-                        scale: [1, 1.1, 1],
-                        opacity: [0.6, 0.8, 0.6]
-                      }}
-                      transition={{
-                        duration: 3,
-                        repeat: Infinity,
-                        ease: "easeInOut"
-                      }}
-                    />
-
-                    {/* Logo container with depth */}
-                    <div className="relative rounded-2xl border border-white/60 shadow-xl">
-                      <Image
-                        src="/images/IT-WALA-logo-64x64.png"
-                        alt="ITwala Logo"
-                        width={64}
-                        height={64}
-                        className="h-16 w-16 object-contain relative z-10 drop-shadow-lg rounded-lg"
-                        priority
-                        quality={100}
-                      />
-
-                      {/* Holographic shine overlay */}
-                      <motion.div
-                        className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl"
-                        animate={{
-                          backgroundPosition: ['0% 0%', '100% 100%']
-                        }}
-                        transition={{
-                          duration: 2,
-                          repeat: Infinity,
-                          repeatType: "reverse"
-                        }}
-                      />
-
-                      {/* Inner glow */}
-                      <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary-200/30 via-transparent to-accent-200/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                    </div>
-                  </div>
-
-                  {/* Brand text with gradient animation */}
-                  <div className="relative block">
-                    <motion.div
-                      className="relative"
-                      whileHover={{ x: 2 }}
-                      transition={{ duration: 0.2 }}
-                    >
-                      <span className="text-2xl md:text-3xl font-extrabold bg-gradient-to-r from-primary-600 via-primary-500 to-secondary-600 bg-clip-text text-transparent drop-shadow-sm">
-                        ITwala
-                      </span>
-                      <div className="text-xs md:text-sm font-semibold text-gray-600 mt-0.5 tracking-wide">
-                        IT- It&apos;s Simple
-                      </div>
-                    </motion.div>
-
-                    {/* Animated shine effect */}
-                    <motion.div
-                      className="absolute inset-0 bg-gradient-to-r from-transparent via-white/60 to-transparent opacity-0 group-hover:opacity-100"
-                      initial={{ x: '-100%' }}
-                      whileHover={{ x: '200%' }}
-                      transition={{ duration: 0.8, ease: "easeInOut" }}
-                    />
-                  </div>
+            <div className="flex justify-between items-center px-4 sm:px-6 h-16 md:h-20">
+              {/* Brand Logo */}
+              <Link
+                href="/"
+                className="flex items-center space-x-2.5 shrink-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-xl"
+                aria-label="ITwala Home"
+              >
+                <div className="relative rounded-xl border border-white/60 shadow-md overflow-hidden bg-white">
+                  <Image
+                    src="/images/IT-WALA-logo-64x64.png"
+                    alt="ITwala Logo"
+                    width={48}
+                    height={48}
+                    className="h-10 w-10 md:h-11 md:w-11 object-contain"
+                    priority
+                  />
+                </div>
+                <div className="leading-tight">
+                  <span className="text-xl md:text-2xl font-extrabold bg-gradient-to-r from-primary-600 to-secondary-600 bg-clip-text text-transparent block">
+                    {headerCms?.brandName || 'ITwala'}
+                  </span>
+                  <span className="text-[10px] md:text-[11px] font-semibold text-gray-600 tracking-wide block">
+                    {headerCms?.brandTagline || "IT - It's Simple"}
+                  </span>
                 </div>
               </Link>
-            </motion.div>
 
-            {/* Center - Stunning Navigation Pill Design */}
-            <nav className="hidden lg:flex items-center justify-center absolute left-1/2 transform -translate-x-1/2">
-              <div className="flex items-center space-x-1 bg-white/40 backdrop-blur-md px-3 py-2 rounded-full border border-white/60 shadow-lg">
-                {navItems.map((item, index) => (
-                  <motion.div
-                    key={item.href}
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: index * 0.08, duration: 0.4, type: "spring" }}
-                    className="relative"
+              {/* Desktop Navigation */}
+              <nav
+                aria-label="Primary navigation"
+                className="hidden lg:flex items-center gap-0.5 xl:gap-1 bg-gray-100/80 border border-gray-200/70 rounded-full px-2 py-1.5"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <Link href="/" className={navLinkClass(router.pathname === '/')}>
+                  Home
+                </Link>
+
+                {/* Services Mega Menu */}
+                <div
+                  className="relative"
+                  onMouseEnter={() => setActiveDropdown('services')}
+                  onMouseLeave={() => setActiveDropdown(null)}
+                >
+                  <button
+                    type="button"
+                    aria-expanded={activeDropdown === 'services'}
+                    aria-haspopup="true"
+                    onClick={() =>
+                      setActiveDropdown(activeDropdown === 'services' ? null : 'services')
+                    }
+                    className={navLinkClass(isServicesActive)}
                   >
-                    {item.submenu ? (
-                      // Item with dropdown
-                      <div
-                        onMouseEnter={(e) => {
-                          e.stopPropagation();
-                          setActiveDropdown(item.label);
-                        }}
-                        onMouseLeave={(e) => {
-                          e.stopPropagation();
-                          setActiveDropdown(null);
-                        }}
-                        className="relative"
-                      >
-                        <Link href={item.href}>
-                          <motion.div
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.95 }}
-                            className={`relative px-5 py-2.5 text-sm font-semibold rounded-full transition-all duration-300 cursor-pointer flex items-center gap-1 whitespace-nowrap ${
-                              router.pathname === item.href || router.pathname.startsWith('/courses')
-                                ? 'text-white'
-                                : 'text-gray-700 hover:text-gray-900'
-                            }`}
-                          >
-                            {/* Active state background with gradient */}
-                            {(router.pathname === item.href || router.pathname.startsWith('/courses')) && (
-                              <motion.div
-                                layoutId="activeTab"
-                                className="absolute inset-0 rounded-full bg-gradient-to-r from-primary-500 via-primary-600 to-secondary-600 shadow-lg"
-                                transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                                style={{
-                                  boxShadow: '0 4px 16px rgba(59, 130, 246, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3)'
-                                }}
-                              >
-                                <motion.div
-                                  className="absolute inset-0 rounded-full bg-gradient-to-r from-transparent via-white/30 to-transparent"
-                                  animate={{ x: ['-100%', '100%'] }}
-                                  transition={{
-                                    duration: 2,
-                                    repeat: Infinity,
-                                    ease: "linear"
-                                  }}
-                                />
-                              </motion.div>
-                            )}
-
-                            {/* Hover state background */}
-                            {!(router.pathname === item.href || router.pathname.startsWith('/courses')) && (
-                              <div className="absolute inset-0 rounded-full bg-white/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                            )}
-
-                            <span className="relative z-10">{item.label}</span>
-                            <ChevronDown className="w-4 h-4 relative z-10" />
-
-                            {/* Glow effect on hover for inactive tabs */}
-                            {!(router.pathname === item.href || router.pathname.startsWith('/courses')) && (
-                              <motion.div
-                                className="absolute inset-0 rounded-full bg-gradient-to-r from-primary-400/0 via-primary-400/20 to-primary-400/0 opacity-0"
-                                whileHover={{ opacity: 1 }}
-                                transition={{ duration: 0.3 }}
-                              />
-                            )}
-                          </motion.div>
-                        </Link>
-
-                        {/* Dropdown Menu */}
-                        <AnimatePresence>
-                          {activeDropdown === item.label && (
-                            <motion.div
-                              initial={{ opacity: 0, y: -10, scale: 0.95 }}
-                              animate={{ opacity: 1, y: 0, scale: 1 }}
-                              exit={{ opacity: 0, y: -10, scale: 0.95 }}
-                              transition={{ duration: 0.2 }}
-                              className="absolute top-full mt-2 left-0 w-48 bg-white/90 backdrop-blur-2xl rounded-2xl shadow-2xl border border-white/50 py-2 z-50"
-                              style={{
-                                background: 'linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.85) 100%)',
-                              }}
-                            >
-                              {item.submenu.map((subItem) => {
-                                const SubIcon = subItem.icon;
-                                return (
-                                  <Link key={subItem.href} href={subItem.href}>
-                                    <div className="flex items-center space-x-3 px-4 py-3 text-sm text-gray-800 hover:bg-primary-50 transition-colors duration-200 mx-1 rounded-xl">
-                                      <SubIcon className="w-4 h-4" />
-                                      <span>{subItem.label}</span>
-                                    </div>
-                                  </Link>
-                                );
-                              })}
-                            </motion.div>
-                          )}
-                        </AnimatePresence>
-                      </div>
-                    ) : (
-                      // Regular menu item
-                      <Link href={item.href}>
-                        <motion.div
-                          whileHover={{ scale: 1.05 }}
-                          whileTap={{ scale: 0.95 }}
-                          className={`relative px-5 py-2.5 text-sm font-semibold rounded-full transition-all duration-300 cursor-pointer whitespace-nowrap ${
-                            router.pathname === item.href
-                              ? 'text-white'
-                              : 'text-gray-700 hover:text-gray-900'
-                          }`}
-                        >
-                          {/* Active state background with gradient */}
-                          {router.pathname === item.href && (
-                            <motion.div
-                              layoutId="activeTab"
-                              className="absolute inset-0 rounded-full bg-gradient-to-r from-primary-500 via-primary-600 to-secondary-600 shadow-lg"
-                              transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                              style={{
-                                boxShadow: '0 4px 16px rgba(59, 130, 246, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3)'
-                              }}
-                            >
-                              <motion.div
-                                className="absolute inset-0 rounded-full bg-gradient-to-r from-transparent via-white/30 to-transparent"
-                                animate={{ x: ['-100%', '100%'] }}
-                                transition={{
-                                  duration: 2,
-                                  repeat: Infinity,
-                                  ease: "linear"
-                                }}
-                              />
-                            </motion.div>
-                          )}
-
-                          {/* Hover state background */}
-                          {router.pathname !== item.href && (
-                            <div className="absolute inset-0 rounded-full bg-white/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                          )}
-
-                          <span className="relative z-10">{item.label}</span>
-
-                          {/* Glow effect on hover for inactive tabs */}
-                          {router.pathname !== item.href && (
-                            <motion.div
-                              className="absolute inset-0 rounded-full bg-gradient-to-r from-primary-400/0 via-primary-400/20 to-primary-400/0 opacity-0"
-                              whileHover={{ opacity: 1 }}
-                              transition={{ duration: 0.3 }}
-                            />
-                          )}
-                        </motion.div>
-                      </Link>
-                    )}
-                  </motion.div>
-                ))}
-              </div>
-            </nav>
-
-            {/* Right - Stunning Action Buttons */}
-            <div className="flex items-center space-x-3">
-
-              {user ? (
-                /* User Menu */
-                <div className="relative hidden lg:block">
-                  <motion.button
-                    whileHover={{ scale: 1.05 }}
-                    className="flex items-center space-x-2 text-sm font-medium text-gray-800 hover:text-primary-600 transition-colors duration-300 p-2 rounded-xl bg-white/30 backdrop-blur-sm border border-white/40 shadow-lg"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setIsUserMenuOpen(!isUserMenuOpen);
-                    }}
-                  >
-                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-primary-400 to-secondary-600 flex items-center justify-center text-white font-semibold">
-                      {profile?.full_name?.[0] || user.email?.[0]?.toUpperCase()}
-                    </div>
-                    <span className="hidden xl:block">{profile?.full_name || 'User'}</span>
-                  </motion.button>
+                    Services
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                        activeDropdown === 'services' ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
 
                   <AnimatePresence>
-                    {isUserMenuOpen && (
+                    {activeDropdown === 'services' && (
                       <motion.div
-                        initial={{ opacity: 0, y: -10, scale: 0.95 }}
+                        initial={{ opacity: 0, y: 8, scale: 0.98 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: -10, scale: 0.95 }}
-                        transition={{ duration: 0.2 }}
-                        className="absolute right-0 mt-2 w-56 bg-white/80 backdrop-blur-2xl rounded-2xl shadow-2xl border border-white/50 py-2 z-10"
-                        style={{
-                          background: 'linear-gradient(135deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.75) 100%)',
-                        }}
+                        exit={{ opacity: 0, y: 8, scale: 0.98 }}
+                        transition={{ duration: 0.18 }}
+                        className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[680px] z-50"
                       >
-                        {userMenuItems.map((item) => {
-                          const IconComponent = item.icon;
-                          return (
-                            <Link key={item.href} href={item.href}>
-                              <div className="flex items-center space-x-3 px-4 py-3 text-sm text-gray-800 hover:bg-white/30 transition-colors duration-200 mx-1 rounded-xl">
-                                <IconComponent className="w-4 h-4" />
-                                <span>{item.label}</span>
+                        <div className="bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden">
+                          <div className="grid grid-cols-2 divide-x divide-gray-100 p-5 gap-4">
+                            {/* Column 1: Technology Consulting */}
+                            <div>
+                              <div className="flex items-center gap-2 px-3 pb-3 mb-2 border-b border-gray-100">
+                                <span className="w-7 h-7 rounded-lg bg-primary-50 text-primary-600 flex items-center justify-center">
+                                  <Briefcase className="w-4 h-4" />
+                                </span>
+                                <span className="text-xs font-bold uppercase tracking-wider text-gray-900">
+                                  Technology Consulting
+                                </span>
                               </div>
+                              <ul className="space-y-1">
+                                {CONSULTING_MENU_ITEMS.map((item) => (
+                                  <li key={item.href}>
+                                    <Link
+                                      href={item.href}
+                                      className="block rounded-xl px-3 py-2 hover:bg-primary-50 transition-colors group"
+                                    >
+                                      <div className="text-sm font-semibold text-gray-900 group-hover:text-primary-700 leading-snug">
+                                        {item.label}
+                                      </div>
+                                      <div className="text-xs text-gray-500 mt-0.5 leading-snug">
+                                        {item.description}
+                                      </div>
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+
+                            {/* Column 2: Project & Product Development */}
+                            <div className="pl-4">
+                              <div className="flex items-center gap-2 px-3 pb-3 mb-2 border-b border-gray-100">
+                                <span className="w-7 h-7 rounded-lg bg-secondary-50 text-secondary-600 flex items-center justify-center">
+                                  <Code2 className="w-4 h-4" />
+                                </span>
+                                <span className="text-xs font-bold uppercase tracking-wider text-gray-900">
+                                  Project &amp; Product Development
+                                </span>
+                              </div>
+                              <ul className="space-y-1">
+                                {DEVELOPMENT_MENU_ITEMS.map((item) => (
+                                  <li key={item.href}>
+                                    <Link
+                                      href={item.href}
+                                      className="block rounded-xl px-3 py-2 hover:bg-secondary-50 transition-colors group"
+                                    >
+                                      <div className="text-sm font-semibold text-gray-900 group-hover:text-secondary-700 leading-snug">
+                                        {item.label}
+                                      </div>
+                                      <div className="text-xs text-gray-500 mt-0.5 leading-snug">
+                                        {item.description}
+                                      </div>
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          </div>
+
+                          <div className="bg-gray-50 px-6 py-3 border-t border-gray-100 flex items-center justify-between text-xs">
+                            <Link
+                              href="/services"
+                              className="font-semibold text-primary-600 hover:text-primary-700 inline-flex items-center gap-1"
+                            >
+                              View All Services <ArrowRight className="w-3.5 h-3.5" />
                             </Link>
-                          );
-                        })}
-                        <div className="border-t border-white/40 mt-2 pt-2 mx-1">
-                          <button
-                            onClick={signOut}
-                            className="flex items-center space-x-3 w-full px-4 py-3 text-sm text-red-600 hover:bg-red-50/80 transition-colors duration-200 rounded-xl"
-                          >
-                            <LogOut className="w-4 h-4" />
-                            <span>Sign out</span>
-                          </button>
+                            <Link
+                              href="/book-consultation"
+                              className="font-semibold text-gray-700 hover:text-primary-700 inline-flex items-center gap-1"
+                            >
+                              <Calendar className="w-3.5 h-3.5" />
+                              Book a Business Technology Review
+                            </Link>
+                          </div>
                         </div>
                       </motion.div>
                     )}
                   </AnimatePresence>
                 </div>
-              ) : (
-                /* Premium Get Started Button */
-                <div className="hidden lg:flex items-center">
-                  <Link href="/auth">
-                    <motion.div
-                      whileHover={{
-                        scale: 1.05,
-                        y: -2,
-                        boxShadow: "0 8px 24px rgba(43, 116, 179, 0.4)"
-                      }}
-                      whileTap={{ scale: 0.95 }}
-                      className="relative px-6 py-2.5 text-sm font-semibold text-white cursor-pointer group overflow-hidden rounded-full"
-                      style={{
-                        background: 'linear-gradient(135deg, #2b74b3 0%, #1e5a90 50%, #154270 100%)',
-                        boxShadow: '0 6px 20px rgba(43, 116, 179, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.3)'
-                      }}
-                    >
-                      <span className="relative z-10 flex items-center space-x-2">
-                        <span>Get Started</span>
-                        <motion.span
-                          animate={{ x: [0, 3, 0] }}
-                          transition={{ duration: 1.5, repeat: Infinity }}
-                        >
-                          →
-                        </motion.span>
-                      </span>
 
-                      {/* Glossy overlay */}
-                      <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-full"></div>
-
-                      {/* Animated shine */}
-                      <motion.div
-                        className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent"
-                        animate={{ x: ['-200%', '200%'] }}
-                        transition={{
-                          duration: 2,
-                          repeat: Infinity,
-                          repeatDelay: 1,
-                          ease: "linear"
-                        }}
-                      />
-
-                      {/* Outer glow pulse */}
-                      <motion.div
-                        className="absolute inset-0 rounded-full bg-blue-400 opacity-30 blur-md -z-10"
-                        animate={{
-                          scale: [1, 1.15, 1],
-                          opacity: [0.3, 0.5, 0.3]
-                        }}
-                        transition={{
-                          duration: 2,
-                          repeat: Infinity,
-                          ease: "easeInOut"
-                        }}
-                      />
-                    </motion.div>
-                  </Link>
-                </div>
-              )}
-
-              {/* Premium Mobile Menu Button */}
-              <motion.button
-                whileHover={{ scale: 1.1, rotate: 90 }}
-                whileTap={{ scale: 0.9 }}
-                className="lg:hidden p-3 text-primary-700 hover:text-primary-800 transition-all duration-300 relative group bg-white/90 backdrop-blur-md rounded-full border border-white/70 shadow-lg"
-                onClick={() => setIsMenuOpen(!isMenuOpen)}
-                style={{
-                  boxShadow: '0 4px 12px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.7)'
-                }}
-              >
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={isMenuOpen ? 'close' : 'menu'}
-                    initial={{ rotate: -90, opacity: 0 }}
-                    animate={{ rotate: 0, opacity: 1 }}
-                    exit={{ rotate: 90, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
+                {/* Industries Dropdown */}
+                <div
+                  className="relative"
+                  onMouseEnter={() => setActiveDropdown('industries')}
+                  onMouseLeave={() => setActiveDropdown(null)}
+                >
+                  <button
+                    type="button"
+                    aria-expanded={activeDropdown === 'industries'}
+                    aria-haspopup="true"
+                    onClick={() =>
+                      setActiveDropdown(activeDropdown === 'industries' ? null : 'industries')
+                    }
+                    className={navLinkClass(isIndustriesActive)}
                   >
-                    {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-                  </motion.div>
-                </AnimatePresence>
+                    Industries
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                        activeDropdown === 'industries' ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
 
-                {/* Glow effect on hover */}
-                <motion.div
-                  className="absolute inset-0 rounded-full bg-gradient-to-r from-primary-400 via-secondary-500 to-accent-500 opacity-0 blur-md"
-                  whileHover={{ opacity: 0.5, scale: 1.2 }}
-                  transition={{ duration: 0.3 }}
-                />
-              </motion.button>
+                  <AnimatePresence>
+                    {activeDropdown === 'industries' && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 8, scale: 0.98 }}
+                        transition={{ duration: 0.18 }}
+                        className="absolute left-0 top-full pt-3 w-80 z-50"
+                      >
+                        <div className="bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden p-3">
+                          <div className="flex items-center gap-2 px-3 pb-2 mb-1 border-b border-gray-100">
+                            <Building2 className="w-4 h-4 text-primary-600" />
+                            <span className="text-xs font-bold uppercase tracking-wider text-gray-900">
+                              Industries We Serve
+                            </span>
+                          </div>
+                          <ul className="space-y-0.5">
+                            {INDUSTRIES_DATA.map((industry) => (
+                              <li key={industry.slug}>
+                                <Link
+                                  href={`/industries/${industry.slug}`}
+                                  className="block rounded-xl px-3 py-2 hover:bg-primary-50 transition-colors group"
+                                >
+                                  <div className="text-sm font-semibold text-gray-900 group-hover:text-primary-700">
+                                    {industry.name}
+                                  </div>
+                                  <div className="text-xs text-gray-500 mt-0.5 line-clamp-1">
+                                    {industry.tagline}
+                                  </div>
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                          <div className="mt-2 pt-2 border-t border-gray-100 px-3">
+                            <Link
+                              href="/industries"
+                              className="text-xs font-semibold text-primary-600 hover:text-primary-700 inline-flex items-center gap-1"
+                            >
+                              Explore All Industries <ArrowRight className="w-3.5 h-3.5" />
+                            </Link>
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+
+                <Link href="/case-studies" className={navLinkClass(isCaseStudiesActive)}>
+                  Case Studies
+                </Link>
+
+                {/* Academy — prominent top-level pillar */}
+                <div
+                  className="relative"
+                  onMouseEnter={() => setActiveDropdown('academy')}
+                  onMouseLeave={() => setActiveDropdown(null)}
+                >
+                  <button
+                    type="button"
+                    aria-expanded={activeDropdown === 'academy'}
+                    aria-haspopup="true"
+                    onClick={() =>
+                      setActiveDropdown(activeDropdown === 'academy' ? null : 'academy')
+                    }
+                    className={navLinkClass(isAcademyActive)}
+                  >
+                    <GraduationCap className="w-3.5 h-3.5" />
+                    Academy
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                        activeDropdown === 'academy' ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+
+                  <AnimatePresence>
+                    {activeDropdown === 'academy' && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 8, scale: 0.98 }}
+                        transition={{ duration: 0.18 }}
+                        className="absolute right-0 top-full pt-3 w-72 z-50"
+                      >
+                        <div className="bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden p-3">
+                          <div className="flex items-center gap-2 px-3 pb-2 mb-1 border-b border-gray-100">
+                            <GraduationCap className="w-4 h-4 text-accent-600" />
+                            <span className="text-xs font-bold uppercase tracking-wider text-gray-900">
+                              ITWala Academy
+                            </span>
+                          </div>
+                          <ul className="space-y-0.5">
+                            {ACADEMY_MENU_ITEMS.map((item) => (
+                              <li key={item.href}>
+                                <Link
+                                  href={item.href}
+                                  className="block rounded-xl px-3 py-2 hover:bg-accent-50 transition-colors group"
+                                >
+                                  <div className="text-sm font-semibold text-gray-900 group-hover:text-accent-700">
+                                    {item.label}
+                                  </div>
+                                  <div className="text-xs text-gray-500 mt-0.5">
+                                    {item.description}
+                                  </div>
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+
+                <Link href="/about" className={navLinkClass(router.pathname === '/about')}>
+                  About
+                </Link>
+
+                <Link href="/insights" className={navLinkClass(isInsightsActive)}>
+                  Insights
+                </Link>
+
+                <Link href="/contact" className={navLinkClass(router.pathname === '/contact')}>
+                  Contact
+                </Link>
+              </nav>
+
+              {/* Right Side: CTA / User Menu + Mobile Toggle */}
+              <div className="flex items-center gap-2 shrink-0" onClick={(e) => e.stopPropagation()}>
+                {user ? (
+                  <div className="relative hidden lg:flex items-center gap-2">
+                    <Link
+                      href={ctaLink}
+                      className="px-3.5 py-2 text-xs font-semibold text-white bg-gradient-to-r from-primary-600 to-secondary-600 hover:from-primary-700 hover:to-secondary-700 rounded-full shadow-sm transition-all whitespace-nowrap"
+                    >
+                      Book Call
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
+                      className="flex items-center gap-2 text-sm font-medium text-gray-800 hover:text-primary-600 p-1.5 rounded-full bg-white border border-gray-200 shadow-sm transition-colors"
+                      aria-label="Open account menu"
+                    >
+                      <div className="w-8 h-8 rounded-full bg-gradient-to-br from-primary-500 to-secondary-600 flex items-center justify-center text-white font-semibold text-xs">
+                        {profile?.full_name?.[0] || user.email?.[0]?.toUpperCase()}
+                      </div>
+                    </button>
+
+                    <AnimatePresence>
+                      {isUserMenuOpen && (
+                        <motion.div
+                          initial={{ opacity: 0, y: -6, scale: 0.96 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={{ opacity: 0, y: -6, scale: 0.96 }}
+                          transition={{ duration: 0.15 }}
+                          className="absolute right-0 top-full mt-2 w-56 bg-white rounded-2xl shadow-2xl border border-gray-200 py-2 z-50"
+                        >
+                          {userMenuItems.map((item) => {
+                            const IconComponent = item.icon;
+                            return (
+                              <Link
+                                key={item.href}
+                                href={item.href}
+                                className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-800 hover:bg-primary-50 mx-1 rounded-xl transition-colors"
+                              >
+                                <IconComponent className="w-4 h-4 text-gray-500" />
+                                <span>{item.label}</span>
+                              </Link>
+                            );
+                          })}
+                          <div className="border-t border-gray-100 mt-1 pt-1 mx-1">
+                            <button
+                              type="button"
+                              onClick={signOut}
+                              className="flex items-center gap-3 w-full px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 rounded-xl transition-colors"
+                            >
+                              <LogOut className="w-4 h-4" />
+                              <span>Sign out</span>
+                            </button>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                ) : (
+                  <div className="hidden lg:flex items-center gap-2">
+                    <Link
+                      href="/auth"
+                      className="px-3 py-2 text-xs font-semibold text-gray-700 hover:text-primary-700 transition-colors whitespace-nowrap"
+                    >
+                      Sign In
+                    </Link>
+                    <Link
+                      href={ctaLink}
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-white rounded-full bg-gradient-to-r from-primary-600 to-secondary-600 hover:from-primary-700 hover:to-secondary-700 shadow-md shadow-primary-500/25 transition-all whitespace-nowrap"
+                    >
+                      <span>{ctaText}</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                )}
+
+                {/* Mobile Menu Button */}
+                <button
+                  type="button"
+                  aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                  aria-expanded={isMenuOpen}
+                  className="lg:hidden p-2.5 text-primary-700 hover:text-primary-800 bg-white rounded-full border border-gray-200 shadow-sm transition-colors"
+                  onClick={() => setIsMenuOpen(!isMenuOpen)}
+                >
+                  {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+                </button>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-        {/* Mobile Menu with slide-down animation */}
+        {/* Mobile Menu */}
         <AnimatePresence>
           {isMenuOpen && (
             <motion.div
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.3, ease: "easeInOut" }}
-              className="lg:hidden overflow-hidden bg-white/95 backdrop-blur-xl border-t border-gray-200 shadow-lg"
+              transition={{ duration: 0.25, ease: 'easeInOut' }}
+              className="lg:hidden overflow-hidden mt-2 mx-auto max-w-7xl rounded-2xl bg-white shadow-2xl border border-gray-200"
             >
-              <div className="container mx-auto px-4 py-6 space-y-4">
+              <nav
+                aria-label="Mobile navigation"
+                className="max-h-[calc(100vh-110px)] overflow-y-auto px-4 py-5 space-y-2"
+              >
+                <Link
+                  href="/"
+                  className={`block px-4 py-2.5 text-sm font-semibold rounded-xl ${
+                    router.pathname === '/'
+                      ? 'bg-primary-600 text-white'
+                      : 'text-gray-800 hover:bg-primary-50'
+                  }`}
+                >
+                  Home
+                </Link>
 
-                {/* Mobile Navigation Links */}
-                <div className="space-y-2">
-                  {navItems.map((item, index) => {
-                    const IconComponent = item.icon;
-                    const isActive = router.pathname === item.href || (item.submenu && item.submenu.some(sub => router.pathname === sub.href));
-                    return (
-                      <motion.div
-                        key={item.href}
-                        initial={{ opacity: 0, x: -20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: index * 0.1, duration: 0.3 }}
-                      >
-                        <Link href={item.href}>
-                          <div
-                            className={`flex items-center space-x-3 px-4 py-3 text-base font-medium rounded-xl transition-all duration-300 ${
-                              isActive
-                                ? 'text-white bg-primary-600 shadow-md'
-                                : 'text-gray-800 hover:text-primary-600 hover:bg-primary-50'
-                            }`}
-                            onClick={() => setIsMenuOpen(false)}
+                {/* Mobile Services Accordion */}
+                <div>
+                  <button
+                    type="button"
+                    aria-expanded={mobileExpanded === 'services'}
+                    onClick={() =>
+                      setMobileExpanded(mobileExpanded === 'services' ? null : 'services')
+                    }
+                    className={`w-full flex items-center justify-between px-4 py-2.5 text-sm font-semibold rounded-xl ${
+                      isServicesActive
+                        ? 'bg-primary-50 text-primary-700'
+                        : 'text-gray-800 hover:bg-gray-50'
+                    }`}
+                  >
+                    <span>Services</span>
+                    <ChevronDown
+                      className={`w-4 h-4 transition-transform ${
+                        mobileExpanded === 'services' ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                  {mobileExpanded === 'services' && (
+                    <div className="mt-1 ml-3 pl-3 border-l-2 border-primary-100 space-y-3 py-2">
+                      <div>
+                        <div className="text-[11px] font-bold uppercase tracking-wider text-primary-600 px-2 mb-1">
+                          Technology Consulting
+                        </div>
+                        {CONSULTING_MENU_ITEMS.map((item) => (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            className="block px-2 py-1.5 text-sm text-gray-700 hover:text-primary-600 rounded-lg"
                           >
-                            <IconComponent className="w-5 h-5" />
-                            <span>{item.label}</span>
-                          </div>
-                        </Link>
-
-                        {/* Mobile Submenu */}
-                        {item.submenu && (
-                          <div className="ml-8 mt-2 space-y-1">
-                            {item.submenu.map((subItem) => {
-                              const SubIcon = subItem.icon;
-                              return (
-                                <Link key={subItem.href} href={subItem.href}>
-                                  <div
-                                    className={`flex items-center space-x-3 px-4 py-2 text-sm font-medium rounded-lg transition-all duration-300 ${
-                                      router.pathname === subItem.href
-                                        ? 'text-primary-600 bg-primary-50'
-                                        : 'text-gray-700 hover:text-primary-600 hover:bg-gray-50'
-                                    }`}
-                                    onClick={() => setIsMenuOpen(false)}
-                                  >
-                                    <SubIcon className="w-4 h-4" />
-                                    <span>{subItem.label}</span>
-                                  </div>
-                                </Link>
-                              );
-                            })}
-                          </div>
-                        )}
-                      </motion.div>
-                    );
-                  })}
-                </div>
-                
-                {user ? (
-                  /* Mobile User Menu */
-                  <div className="border-t border-gray-200 pt-4 space-y-2">
-                    <div className="flex items-center space-x-3 px-4 py-2">
-                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary-400 to-secondary-600 flex items-center justify-center text-white font-semibold">
-                        {profile?.full_name?.[0] || user.email?.[0]?.toUpperCase()}
+                            {item.label}
+                          </Link>
+                        ))}
                       </div>
                       <div>
-                        <div className="text-sm font-medium text-gray-900">{profile?.full_name || 'User'}</div>
-                        <div className="text-xs text-gray-600">{user.email}</div>
+                        <div className="text-[11px] font-bold uppercase tracking-wider text-secondary-600 px-2 mb-1">
+                          Project &amp; Product Development
+                        </div>
+                        {DEVELOPMENT_MENU_ITEMS.map((item) => (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            className="block px-2 py-1.5 text-sm text-gray-700 hover:text-secondary-600 rounded-lg"
+                          >
+                            {item.label}
+                          </Link>
+                        ))}
                       </div>
                     </div>
+                  )}
+                </div>
 
-                    {userMenuItems.map((item, index) => {
-                      const IconComponent = item.icon;
-                      return (
-                        <motion.div
-                          key={item.href}
-                          initial={{ opacity: 0, x: -20 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{ delay: (index + navItems.length) * 0.1, duration: 0.3 }}
+                {/* Mobile Industries Accordion */}
+                <div>
+                  <button
+                    type="button"
+                    aria-expanded={mobileExpanded === 'industries'}
+                    onClick={() =>
+                      setMobileExpanded(mobileExpanded === 'industries' ? null : 'industries')
+                    }
+                    className={`w-full flex items-center justify-between px-4 py-2.5 text-sm font-semibold rounded-xl ${
+                      isIndustriesActive
+                        ? 'bg-primary-50 text-primary-700'
+                        : 'text-gray-800 hover:bg-gray-50'
+                    }`}
+                  >
+                    <span>Industries</span>
+                    <ChevronDown
+                      className={`w-4 h-4 transition-transform ${
+                        mobileExpanded === 'industries' ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                  {mobileExpanded === 'industries' && (
+                    <div className="mt-1 ml-3 pl-3 border-l-2 border-primary-100 space-y-1 py-1.5">
+                      {INDUSTRIES_DATA.map((industry) => (
+                        <Link
+                          key={industry.slug}
+                          href={`/industries/${industry.slug}`}
+                          className="block px-2 py-1.5 text-sm text-gray-700 hover:text-primary-600 rounded-lg"
                         >
-                          <Link href={item.href}>
-                            <div
-                              className="flex items-center space-x-3 px-4 py-3 text-base font-medium text-gray-800 hover:text-primary-600 hover:bg-primary-50 rounded-xl transition-all duration-300"
-                              onClick={() => setIsMenuOpen(false)}
-                            >
-                              <IconComponent className="w-5 h-5" />
-                              <span>{item.label}</span>
-                            </div>
-                          </Link>
-                        </motion.div>
-                      );
-                    })}
+                          {industry.name}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
 
-                    <motion.button
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: (userMenuItems.length + navItems.length) * 0.1, duration: 0.3 }}
-                      onClick={() => {
-                        signOut();
-                        setIsMenuOpen(false);
-                      }}
-                      className="flex items-center space-x-3 w-full px-4 py-3 text-base font-medium text-red-600 hover:bg-red-50 rounded-xl transition-all duration-300"
-                    >
-                      <LogOut className="w-5 h-5" />
-                      <span>Sign out</span>
-                    </motion.button>
-                  </div>
-                ) : (
-                  /* Mobile Get Started Button */
-                  <div className="border-t border-gray-200 pt-4">
-                    <Link href="/auth" className="block">
-                      <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: navItems.length * 0.1, duration: 0.3 }}
-                        className="w-full px-4 py-3 text-center text-base font-medium text-white rounded-xl transition-all duration-300 relative overflow-hidden group"
-                        style={{
-                          background: 'linear-gradient(135deg, #2b74b3 0%, #1e5a90 50%, #154270 100%)',
+                <Link
+                  href="/case-studies"
+                  className={`block px-4 py-2.5 text-sm font-semibold rounded-xl ${
+                    isCaseStudiesActive
+                      ? 'bg-primary-600 text-white'
+                      : 'text-gray-800 hover:bg-primary-50'
+                  }`}
+                >
+                  Case Studies
+                </Link>
+
+                {/* Mobile Academy Accordion — clearly highlighted */}
+                <div>
+                  <button
+                    type="button"
+                    aria-expanded={mobileExpanded === 'academy'}
+                    onClick={() =>
+                      setMobileExpanded(mobileExpanded === 'academy' ? null : 'academy')
+                    }
+                    className={`w-full flex items-center justify-between px-4 py-2.5 text-sm font-semibold rounded-xl ${
+                      isAcademyActive
+                        ? 'bg-accent-50 text-accent-700'
+                        : 'text-gray-800 hover:bg-accent-50'
+                    }`}
+                  >
+                    <span className="flex items-center gap-2">
+                      <GraduationCap className="w-4 h-4 text-accent-600" />
+                      Academy
+                    </span>
+                    <ChevronDown
+                      className={`w-4 h-4 transition-transform ${
+                        mobileExpanded === 'academy' ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                  {mobileExpanded === 'academy' && (
+                    <div className="mt-1 ml-3 pl-3 border-l-2 border-accent-200 space-y-1 py-1.5">
+                      {ACADEMY_MENU_ITEMS.map((item) => (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          className="block px-2 py-1.5 text-sm text-gray-700 hover:text-accent-700 rounded-lg"
+                        >
+                          {item.label}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <Link
+                  href="/about"
+                  className={`block px-4 py-2.5 text-sm font-semibold rounded-xl ${
+                    router.pathname === '/about'
+                      ? 'bg-primary-600 text-white'
+                      : 'text-gray-800 hover:bg-primary-50'
+                  }`}
+                >
+                  About
+                </Link>
+
+                <Link
+                  href="/insights"
+                  className={`block px-4 py-2.5 text-sm font-semibold rounded-xl ${
+                    isInsightsActive
+                      ? 'bg-primary-600 text-white'
+                      : 'text-gray-800 hover:bg-primary-50'
+                  }`}
+                >
+                  Insights
+                </Link>
+
+                <Link
+                  href="/contact"
+                  className={`block px-4 py-2.5 text-sm font-semibold rounded-xl ${
+                    router.pathname === '/contact'
+                      ? 'bg-primary-600 text-white'
+                      : 'text-gray-800 hover:bg-primary-50'
+                  }`}
+                >
+                  Contact
+                </Link>
+
+                {/* Mobile Actions */}
+                <div className="pt-3 border-t border-gray-200 space-y-2">
+                  <Link
+                    href={ctaLink}
+                    className="block w-full px-4 py-3 text-center text-sm font-semibold text-white rounded-xl bg-gradient-to-r from-primary-600 to-secondary-600 shadow-sm"
+                  >
+                    {ctaText}
+                  </Link>
+
+                  {user ? (
+                    <div className="space-y-1 pt-2">
+                      {userMenuItems.map((item) => {
+                        const IconComponent = item.icon;
+                        return (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-gray-800 hover:bg-primary-50 rounded-xl"
+                          >
+                            <IconComponent className="w-4 h-4" />
+                            <span>{item.label}</span>
+                          </Link>
+                        );
+                      })}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          signOut();
+                          setIsMenuOpen(false);
                         }}
-                        onClick={() => setIsMenuOpen(false)}
+                        className="flex items-center gap-3 w-full px-4 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50 rounded-xl"
                       >
-                        <span className="relative z-10">Get Started</span>
-                        <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                      </motion.div>
+                        <LogOut className="w-4 h-4" />
+                        <span>Sign out</span>
+                      </button>
+                    </div>
+                  ) : (
+                    <Link
+                      href="/auth"
+                      className="block w-full px-4 py-2.5 text-center text-sm font-semibold text-gray-700 border border-gray-300 rounded-xl hover:bg-gray-50"
+                    >
+                      Sign In / Register
                     </Link>
-                  </div>
-                )}
-              </div>
+                  )}
+                </div>
+              </nav>
             </motion.div>
           )}
         </AnimatePresence>
-      </motion.header>
+      </header>
     </>
   );
 };

@@ -54,7 +54,7 @@ const ConsultingCTA: React.FC<ConsultingCTAProps> = ({ ctaData }) => {
   const buttonText = ctaData?.ctaText || 'Get Started Today';
   const buttonLink = ctaData?.ctaLink || '/contact';
   const phone = ctaData?.contact?.phone || '+353-871673225';
-  const email = ctaData?.contact?.email || 'sales@it-wala.com';
+  const email = ctaData?.contact?.email || 'contact@it-wala.com';
   const responseTime = ctaData?.contact?.responseTime || 'We typically respond within 2 hours during business hours.';
   const faqsList = ctaData?.faqs && ctaData.faqs.length > 0 ? ctaData.faqs : defaultFaqs;
   return (

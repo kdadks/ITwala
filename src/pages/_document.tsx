@@ -62,7 +62,7 @@ export default function Document() {
               "@type": "ContactPoint",
               "telephone": "+353-871673225",
               "contactType": "customer service",
-              "email": "sales@it-wala.com",
+              "email": "contact@it-wala.com",
               "availableLanguage": ["English", "Hindi"]
             },
             "aggregateRating": {

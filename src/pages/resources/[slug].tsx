@@ -200,6 +200,13 @@ const ResourceArticlePage: NextPage<ResourceArticlePageProps> = ({
                   {sec.content}
                 </p>
 
+                {/* Optional Code / Architecture Snippet Rendering */}
+                {sec.codeSnippet && (
+                  <pre className="bg-slate-900 text-slate-100 rounded-xl p-5 my-6 overflow-x-auto text-xs sm:text-sm leading-relaxed border border-slate-700 shadow-sm font-mono">
+                    <code>{sec.codeSnippet}</code>
+                  </pre>
+                )}
+
                 {/* Optional Table Rendering */}
                 {sec.table && (
                   <div className="overflow-x-auto my-6 border border-gray-200 rounded-xl shadow-sm">

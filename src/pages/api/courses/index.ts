@@ -1,6 +1,10 @@
 import { NextApiRequest, NextApiResponse } from 'next';
 import { supabase } from '@/lib/supabaseClient';
-import { validateCountry, SUPPORTED_COUNTRIES } from '@/utils/countryDetection';
+import {
+  validateCountry,
+  SUPPORTED_COUNTRIES,
+  buildFallbackPricing,
+} from '@/utils/countryDetection';
 
 function getCurrencySymbol(currency: string): string {
   const symbols: Record<string, string> = { USD: '$', GBP: '£', EUR: '€', INR: '₹' };
@@ -27,9 +31,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       country: rawCountry,
     } = req.query;
 
-    // Cookie is authoritative: it was set by middleware from trusted infra headers.
-    // Query param is only used when no cookie exists, and must be valid.
-    const cookieCountry = req.cookies.user_country;
+    // Cookie is authoritative: normalize 'IN' -> 'IN', all other valid countries -> 'EU' (EUR).
+    // Query param is only used when no valid cookie exists, and must be valid.
+    const cookieCountry = validateCountry(req.cookies.user_country);
     const validatedQuery = validateCountry(rawCountry as string | undefined);
     const hasQueryCountry = rawCountry !== undefined;
     const country = cookieCountry || validatedQuery || 'IN';
@@ -129,14 +133,21 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     const pricingMap: Record<string, { price: number; originalPrice?: number; currency: string; symbol: string }> = {};
     if (courseIds.length > 0) {
+      const countryCodesToQuery =
+        country !== 'IN' && country !== 'EU' ? [country, 'EU'] : [country];
+
       const { data: pricingRows } = await supabase
         .from('course_pricing')
-        .select('course_id, price, original_price, currency')
+        .select('course_id, country_code, price, original_price, currency')
         .in('course_id', courseIds)
-        .eq('country_code', country as string)
+        .in('country_code', countryCodesToQuery)
         .eq('is_active', true);
 
-      for (const row of pricingRows || []) {
+      // Prefer exact country row (e.g. US/GB configured in admin/courses); fall back to EU row
+      const exactRows = (pricingRows || []).filter(r => r.country_code === country);
+      const fallbackRows = (pricingRows || []).filter(r => r.country_code !== country);
+
+      for (const row of [...fallbackRows, ...exactRows]) {
         pricingMap[row.course_id] = {
           price: row.price,
           originalPrice: row.original_price ?? undefined,
@@ -147,12 +158,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     }
 
     const transformedCourses = (courses || []).map(course => {
-      const pricing = pricingMap[course.id] ?? {
-        price: course.price * 100,
-        originalPrice: course.original_price ? course.original_price * 100 : undefined,
-        currency: 'INR',
-        symbol: '₹',
-      };
+      const pricing =
+        pricingMap[course.id] ??
+        buildFallbackPricing(course.price, course.original_price, country);
       return {
         id: course.id,
         slug: course.slug,
@@ -178,8 +186,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     const hasMore = transformedCourses.length === pageLimit;
 
-    // Allow CDN/browser to cache filtered results briefly
-    res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=120');
+    // Vary by Cookie so CDN/proxies never serve one country's prices to another.
+    res.setHeader('Vary', 'Cookie');
+    res.setHeader('Cache-Control', 'private, max-age=0, must-revalidate');
     return res.status(200).json({ courses: transformedCourses, hasMore });
 
   } catch (error) {

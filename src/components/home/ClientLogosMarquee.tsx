@@ -65,7 +65,7 @@ const ClientLogosMarquee = () => {
   return (
     <section
       aria-label="Our Clients"
-      className="relative bg-white border-y border-gray-200/60 py-8 overflow-hidden"
+      className="relative bg-white border-y border-gray-200/60 py-6 md:py-7 overflow-hidden"
     >
       {/* Match hero section mesh gradient background */}
       <div className="absolute inset-0 mesh-gradient opacity-50 pointer-events-none" />

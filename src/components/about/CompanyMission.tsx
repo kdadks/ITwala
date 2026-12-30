@@ -19,19 +19,19 @@ interface CompanyMissionProps {
 const defaultMissionCards: MissionCard[] = [
   {
     title: "Our Mission",
-    description: "Driving innovation through education and consulting. At ITwala, we transform aspiring technologists into industry-ready professionals while delivering cutting-edge business solutions to organizations worldwide.",
+    description: "Driving innovation through enterprise consulting, software engineering, and practical AI education. We help organisations transform while preparing professionals for modern technology careers.",
     icon: "🎯",
     color: "from-primary-50 to-primary-100"
   },
   {
-    title: "Comprehensive Solutions",
-    description: "We offer a unique dual approach: world-class IT education through our Academy and professional consulting services including AI solutions, digital transformation, and product development for businesses of all sizes.",
+    title: "Three Integrated Arms",
+    description: "We unite Technology Consulting, Project and Product Development, and ITWala Academy to deliver senior leadership, scalable digital products, and hands-on learning.",
     icon: "🏢",
     color: "from-secondary-50 to-secondary-100"
   },
   {
-    title: "Real-World Integration",
-    description: "Our Academy students benefit from our active consulting projects, gaining hands-on experience with live business applications. Meanwhile, our consulting clients access top-tier talent and proven methodologies developed through years of industry experience.",
+    title: "Enterprise Rigour",
+    description: "Backed by approximately 100+ years of combined large enterprise-scale IT transformation experience across our leadership team, we bring governance and speed to every engagement.",
     icon: "🔗",
     color: "from-accent-50 to-accent-100"
   }
@@ -51,7 +51,7 @@ const CompanyMission: React.FC<CompanyMissionProps> = ({ missionData }) => {
     : defaultMissionCards;
 
   return (
-    <section className="py-6 bg-white relative overflow-hidden">
+    <section className="py-10 md:py-12 bg-white relative overflow-hidden">
       {/* Decorative background elements */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute top-0 left-0 w-96 h-96 bg-primary-200 rounded-full -translate-x-1/2 -translate-y-1/2 blur-3xl"></div>

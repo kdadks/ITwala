@@ -3,10 +3,21 @@ import { z } from 'zod';
 export const contactSchema = z.object({
   name: z.string().min(1, 'Name is required').max(100),
   email: z.string().email('Invalid email format'),
-  phone: z.string().max(20).optional(),
+  phone: z.string().max(30).optional(),
   subject: z.string().min(1, 'Subject is required').max(200),
   message: z.string().min(1, 'Message is required').max(5000),
-  toEmail: z.string().email('Invalid recipient email')
+  toEmail: z.string().email('Invalid recipient email').optional(),
+  service: z.string().max(100).optional(),
+  courseName: z.string().max(200).optional(),
+  consultingType: z.string().max(200).optional(),
+  companyName: z.string().max(150).optional(),
+  country: z.string().max(100).optional(),
+  jobTitle: z.string().max(100).optional(),
+  companySize: z.string().max(100).optional(),
+  preferredContact: z.string().max(100).optional(),
+  sourcePage: z.string().max(300).optional(),
+  utmSource: z.string().max(150).optional(),
+  utmCampaign: z.string().max(150).optional(),
 });
 
 export const enrollmentSchema = z.object({

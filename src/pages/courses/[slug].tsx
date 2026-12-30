@@ -17,14 +17,19 @@ import ErrorBoundary from '../../components/common/ErrorBoundary';
 import { getSiteSettings } from '@/utils/siteSettings';
 import { toast } from 'react-hot-toast';
 import { formatCurrency } from '@/utils/currency';
-import { resolveCountryFromRequest, fromPagesReq } from '@/utils/countryDetection';
+import {
+  resolveCountryFromRequest,
+  fromPagesReq,
+  buildFallbackPricing,
+} from '@/utils/countryDetection';
 import { useUserCountry } from '@/hooks/useUserCountry';
 
 interface CoursePageProps {
   initialCountry: string;
+  initialCountryDetected: boolean;
 }
 
-const CoursePage: NextPage<CoursePageProps> = ({ initialCountry }) => {
+const CoursePage: NextPage<CoursePageProps> = ({ initialCountry, initialCountryDetected }) => {
   const router = useRouter();
   const { slug } = router.query;
   const user = useUser();
@@ -44,7 +49,7 @@ const CoursePage: NextPage<CoursePageProps> = ({ initialCountry }) => {
   const [modulesLoading, setModulesLoading] = useState(false);
   const [faqsLoading, setFaqsLoading] = useState(false);
   const [reviewsLoading, setReviewsLoading] = useState(false);
-  const { userCountry } = useUserCountry(initialCountry);
+  const { userCountry } = useUserCountry(initialCountry, initialCountryDetected);
   const [pricing, setPricing] = useState<{
     price: number;
     originalPrice?: number;
@@ -141,23 +146,13 @@ const CoursePage: NextPage<CoursePageProps> = ({ initialCountry }) => {
           const data = await response.json();
           setPricing(data.pricing);
         } else {
-          // Fallback to default course pricing
-          setPricing({
-            price: course.price,
-            originalPrice: course.originalPrice,
-            currency: 'INR',
-            symbol: '₹'
-          });
+          // Fallback pricing: INR for India, EUR for all other countries
+          setPricing(buildFallbackPricing(course.price, course.originalPrice, userCountry));
         }
       } catch (error) {
         console.error('Error fetching pricing:', error);
-        // Fallback to default course pricing
-        setPricing({
-          price: course.price,
-          originalPrice: course.originalPrice,
-          currency: 'INR',
-          symbol: '₹'
-        });
+        // Fallback pricing: INR for India, EUR for all other countries
+        setPricing(buildFallbackPricing(course.price, course.originalPrice, userCountry));
       }
     };
 
@@ -294,8 +289,8 @@ const CoursePage: NextPage<CoursePageProps> = ({ initialCountry }) => {
               "offers": {
                 "@type": "Offer",
                 "category": "AI Education",
-                "price": pricing ? (pricing.price / 100) : course.price,
-                "priceCurrency": pricing ? pricing.currency : "INR",
+                "price": (pricing ?? buildFallbackPricing(course.price, course.originalPrice, userCountry)).price / 100,
+                "priceCurrency": (pricing ?? buildFallbackPricing(course.price, course.originalPrice, userCountry)).currency,
                 "availability": "InStock",
                 "validFrom": course.publishedDate || new Date().toISOString(),
                 "description": `Registration fee for ${course.title} course`
@@ -362,24 +357,22 @@ const CoursePage: NextPage<CoursePageProps> = ({ initialCountry }) => {
                   <p className="text-[10px] uppercase tracking-[0.15em] text-gray-400 mb-1">Registration Fee</p>
                   {course.feesDiscussedPostEnrollment ? (
                     <p className="text-sm font-semibold text-accent-500 mb-4">Discussed post enrollment</p>
-                  ) : (
-                    <div className="mb-4">
-                      <span className="text-[2rem] font-bold text-gray-900 leading-none">
-                        {pricing ? (
-                          <>{pricing.symbol}{(pricing.price / 100).toLocaleString()}</>
-                        ) : (
-                          formatCurrency(course.price, { decimals: 0 })
-                        )}
-                      </span>
-                      {(pricing?.originalPrice || course.originalPrice) && (
-                        <span className="text-sm text-gray-400 line-through ml-2">
-                          {pricing?.originalPrice
-                            ? `${pricing.symbol}${(pricing.originalPrice / 100).toLocaleString()}`
-                            : formatCurrency(course.originalPrice!, { decimals: 0 })}
+                  ) : (() => {
+                    const displayPricing =
+                      pricing ?? buildFallbackPricing(course.price, course.originalPrice, userCountry);
+                    return (
+                      <div className="mb-4">
+                        <span className="text-[2rem] font-bold text-gray-900 leading-none">
+                          {displayPricing.symbol}{(displayPricing.price / 100).toLocaleString()}
                         </span>
-                      )}
-                    </div>
-                  )}
+                        {displayPricing.originalPrice && (
+                          <span className="text-sm text-gray-400 line-through ml-2">
+                            {displayPricing.symbol}{(displayPricing.originalPrice / 100).toLocaleString()}
+                          </span>
+                        )}
+                      </div>
+                    );
+                  })()}
                   <button
                     onClick={handleEnrollClick}
                     disabled={!enrollmentsEnabled}
@@ -479,45 +472,33 @@ const CoursePage: NextPage<CoursePageProps> = ({ initialCountry }) => {
               
               <div className="space-y-8">
                 <div className="bg-white rounded-lg shadow-md p-6 sticky top-6">
-                  <div className="text-center mb-6">
-                    <div className="text-sm text-gray-600 mb-2">Registration Fee</div>
-                    <div className="text-3xl font-bold text-primary-600 mb-3">
-                      {pricing ? (
-                        <>
-                          {pricing.symbol}{(pricing.price / 100).toLocaleString()}
-                          {pricing.originalPrice && (
+                  {(() => {
+                    const displayPricing =
+                      pricing ?? buildFallbackPricing(course.price, course.originalPrice, userCountry);
+                    return (
+                      <div className="text-center mb-6">
+                        <div className="text-sm text-gray-600 mb-2">Registration Fee</div>
+                        <div className="text-3xl font-bold text-primary-600 mb-3">
+                          {displayPricing.symbol}{(displayPricing.price / 100).toLocaleString()}
+                          {displayPricing.originalPrice && (
                             <span className="text-lg text-gray-500 line-through ml-2">
-                              {pricing.symbol}{(pricing.originalPrice / 100).toLocaleString()}
+                              {displayPricing.symbol}{(displayPricing.originalPrice / 100).toLocaleString()}
                             </span>
                           )}
-                        </>
-                      ) : (
-                        <>
-                          {formatCurrency(course.price, { decimals: 0 })}
-                          {course.originalPrice && (
-                            <span className="text-lg text-gray-500 line-through ml-2">
-                              {formatCurrency(course.originalPrice, { decimals: 0 })}
-                            </span>
-                          )}
-                        </>
-                      )}
-                    </div>
-                    {course.feesDiscussedPostEnrollment && (
-                      <div className="text-sm text-yellow-600 bg-yellow-50 px-3 py-2 rounded-lg border border-yellow-200 mb-2">
-                        Tuition fees will be discussed post enrollment
+                        </div>
+                        {course.feesDiscussedPostEnrollment && (
+                          <div className="text-sm text-yellow-600 bg-yellow-50 px-3 py-2 rounded-lg border border-yellow-200 mb-2">
+                            Tuition fees will be discussed post enrollment
+                          </div>
+                        )}
+                        {displayPricing.originalPrice && (
+                          <div className="text-sm text-green-600 font-medium">
+                            Save {displayPricing.symbol}{((displayPricing.originalPrice - displayPricing.price) / 100).toLocaleString()}
+                          </div>
+                        )}
                       </div>
-                    )}
-                    {pricing && pricing.originalPrice && (
-                      <div className="text-sm text-green-600 font-medium">
-                        Save {pricing.symbol}{((pricing.originalPrice - pricing.price) / 100).toLocaleString()}
-                      </div>
-                    )}
-                    {!pricing && course.originalPrice && (
-                      <div className="text-sm text-green-600 font-medium">
-                        Save ₹{(course.originalPrice - course.price).toLocaleString()}
-                      </div>
-                    )}
-                  </div>
+                    );
+                  })()}
                   
                   <button
                     onClick={handleEnrollClick}
@@ -583,6 +564,7 @@ export const getServerSideProps: GetServerSideProps<CoursePageProps> = async (ct
   return {
     props: {
       initialCountry: resolution.country,
+      initialCountryDetected: resolution.detected,
     },
   };
 };

@@ -8,16 +8,17 @@ import { useUserCountry } from '@/hooks/useUserCountry';
 
 interface FeaturedCoursesProps {
   initialCountry?: string;
+  initialCountryDetected?: boolean;
 }
 
-const FeaturedCourses = ({ initialCountry }: FeaturedCoursesProps) => {
+const FeaturedCourses = ({ initialCountry, initialCountryDetected }: FeaturedCoursesProps) => {
   const sliderRef = useRef<HTMLDivElement>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [startX, setStartX] = useState(0);
   const [scrollLeft, setScrollLeft] = useState(0);
   const [featuredCourses, setFeaturedCourses] = useState<Course[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const { userCountry } = useUserCountry(initialCountry);
+  const { userCountry } = useUserCountry(initialCountry, initialCountryDetected);
 
   useEffect(() => {
     const fetchFeaturedCourses = async () => {

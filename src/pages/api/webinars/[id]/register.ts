@@ -73,7 +73,7 @@ function buildIcs(params: {
     `DTEND:${toIcsDate(end)}`,
     foldIcsLine(`SUMMARY:${esc(params.title)}`),
     foldIcsLine(`DESCRIPTION:${esc(params.description)}`),
-    'ORGANIZER;CN=ITWala Academy:mailto:support@it-wala.com',
+    'ORGANIZER;CN=ITWala Academy:mailto:contact@it-wala.com',
     'LOCATION:Online — join link will be sent before the event',
     'STATUS:CONFIRMED',
     'SEQUENCE:0',
@@ -177,7 +177,7 @@ function buildConfirmationEmail(params: {
                 We'll send you the session link and any final details closer to the date. Keep an eye on your inbox!
               </p>
               <p style="color:#6b7280;font-size:14px;margin:0 0 32px;">
-                Got questions? Reach us at <a href="mailto:support@it-wala.com" style="color:#1a56a0;text-decoration:none;font-weight:500;">support@it-wala.com</a>
+                Got questions? Reach us at <a href="mailto:contact@it-wala.com" style="color:#1a56a0;text-decoration:none;font-weight:500;">contact@it-wala.com</a>
               </p>
               <p style="color:#9ca3af;font-size:13px;margin:0;">
                 See you at the session,<br/>

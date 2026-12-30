@@ -106,7 +106,7 @@ const TermsOfService: NextPage = () => {
                   <div className="bg-secondary-50 rounded-lg p-6 mb-6">
                     <p className="text-secondary-700">
                       For questions about these Terms:<br />
-                      Email: support@it-wala.com<br />
+                      Email: contact@it-wala.com<br />
                       Phone: +353-871673225<br />
                       Address: ITwala Academy, Lucknow, Uttar Pradesh, India
                     </p>

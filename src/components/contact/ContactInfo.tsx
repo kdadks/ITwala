@@ -12,7 +12,7 @@ interface ContactInfoProps {
 }
 
 const ContactInfo: React.FC<ContactInfoProps> = ({ infoData }) => {
-  const emailAddr = infoData?.email?.address || 'support@it-wala.com';
+  const emailAddr = infoData?.email?.address || 'contact@it-wala.com';
   const emailNote = infoData?.email?.note || 'For general inquiries and support';
   const phoneNumber = infoData?.phone?.number || '+353-871673225';
   const phoneNote = infoData?.phone?.note || 'Monday to Friday, 9AM to 5PM';

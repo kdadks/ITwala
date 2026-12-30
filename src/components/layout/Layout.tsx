@@ -48,7 +48,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
     <div className="flex flex-col min-h-screen relative bg-bg">
 
       {!isAuthRoute && <GlossyNavbar />}
-      <div className={`flex-grow ${isAuthRoute ? '' : 'pt-32'} relative z-10`}>{children}</div>
+      <div className={`flex-grow ${isAuthRoute ? '' : 'pt-[88px] md:pt-[104px]'} relative z-10`}>{children}</div>
       {/* Move WhatsAppButton slightly higher to avoid scroll error overlap */}
       <WhatsAppButton positionClass="fixed bottom-20 right-4 sm:bottom-24 sm:right-6" />
       {!isAuthRoute && !isDashboardRoute && <Footer />}

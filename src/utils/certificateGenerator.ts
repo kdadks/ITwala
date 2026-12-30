@@ -241,7 +241,7 @@ function buildPDF(data: CertificateData, logoBase64?: string, kdadksBase64?: str
   doc.setFontSize(9.5);
   doc.setTextColor(...WHITE);
   doc.text(
-    'IT-WALA  |  www.it-wala.com  |  support@it-wala.com | www.kdadks.com',
+    'IT-WALA  |  www.it-wala.com  |  contact@it-wala.com | www.kdadks.com',
     CX,
     H - 8,
     { align: 'center' }

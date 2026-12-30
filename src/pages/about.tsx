@@ -1,28 +1,96 @@
 import { NextPage } from 'next';
-import Head from 'next/head';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
-import CompanyMission from '../components/about/CompanyMission';
 import Link from 'next/link';
-
+import { motion } from 'framer-motion';
+import {
+  ArrowRight,
+  Award,
+  Briefcase,
+  Code2,
+  Globe2,
+  GraduationCap,
+  MapPin,
+  ShieldCheck,
+} from 'lucide-react';
+import CompanyMission from '../components/about/CompanyMission';
 import SEOHead from '@/components/seo/SEOHead';
 import { useCMSData } from '@/lib/cms';
 
 const DEFAULT_ABOUT_CMS = {
   hero: {
-    badge: 'Our Story · Mission & Values',
-    title: 'About ITwala Academy & Consulting',
-    subtitle: 'Empowering businesses and individuals with comprehensive IT education & consulting solutions.',
+    badge: 'Our Story · Leadership & Mission',
+    title: 'About ITWala',
+    subtitle:
+      'Three integrated business arms spanning Technology Consulting, Project & Product Development, and ITWala Academy across Ireland, UK, and India.',
     primaryCtaText: 'Our Story',
     primaryCtaLink: '#our-story',
   },
   seo: {
-    metaTitle: 'About ITwala Academy - AI Academy & Web Development Experts',
-    metaDescription: 'Learn about ITwala Academy mission to provide world-class AI education, web development, and IT consulting services.',
-    keywords: 'ITwala Academy, AI academy, AI education, web development, IT consulting, about ITwala',
+    metaTitle: 'About ITWala | 100+ Years Enterprise IT Transformation Leadership',
+    metaDescription:
+      'ITWala combines approximately 100+ years of collective leadership experience in large enterprise-scale IT transformation across Technology Consulting, Product Development, and AI Academy.',
+    keywords:
+      'About ITWala, enterprise IT transformation leadership, Fractional CTO Ireland, product development, AI academy',
     ogImage: '',
   },
 };
+
+const BUSINESS_ARMS = [
+  {
+    icon: Briefcase,
+    title: 'Technology Consulting',
+    description:
+      'Fractional CTO leadership, digital transformation, technology strategy, health checks, and programme recovery backed by the ITWala Transform360™ framework.',
+    href: '/fractional-cto-ireland',
+    cta: 'Explore Consulting',
+    accentBg: 'bg-primary-50',
+    accentText: 'text-primary-600',
+  },
+  {
+    icon: Code2,
+    title: 'Project & Product Development',
+    description:
+      'Custom software engineering, web and mobile applications, MVP development, AI workflow automation, and managed application support.',
+    href: '/services/custom-software-development',
+    cta: 'Explore Development',
+    accentBg: 'bg-secondary-50',
+    accentText: 'text-secondary-600',
+  },
+  {
+    icon: GraduationCap,
+    title: 'ITWala Academy',
+    description:
+      'Practical AI education, crash courses, internships, workshops, and career programmes empowering students and working professionals.',
+    href: '/academy',
+    cta: 'Explore Academy',
+    accentBg: 'bg-accent-50',
+    accentText: 'text-accent-600',
+  },
+];
+
+const LEADERSHIP_STATS = [
+  { value: '100+ yrs', label: 'Combined Enterprise IT Transformation Experience' },
+  { value: '3 Arms', label: 'Consulting, Development & Academy' },
+  { value: '3 Markets', label: 'Ireland, United Kingdom & India' },
+  { value: 'Transform360™', label: 'Structured Delivery Framework' },
+];
+
+const TEAM_EXPERTISE = [
+  'AI Strategy',
+  'AI Transformation',
+  'Agentic Workflow Transformation',
+  'SaaS Implementation',
+  'Cyber Security',
+  'Data Modeling',
+  'Supply Chain',
+  'Retail',
+  'Healthcare',
+  'Banking',
+  'CRM',
+  'Digital Transformation',
+  'Enterprise Architecture',
+  'Programme Recovery',
+];
 
 const About: NextPage = () => {
   const { cmsData } = useCMSData('about', DEFAULT_ABOUT_CMS);
@@ -40,140 +108,192 @@ const About: NextPage = () => {
       />
 
       <main>
-        <section className="relative overflow-hidden bg-white">
+        {/* Hero */}
+        <section className="relative overflow-hidden bg-white border-b border-gray-100">
           <div className="absolute inset-0 mesh-gradient opacity-50 pointer-events-none" />
           <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-gradient-to-b from-transparent via-primary-500/40 to-transparent hidden lg:block" />
-          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-11 pb-12 lg:pt-12 lg:pb-14">
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10 lg:pt-10 lg:pb-12">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.45 }}
               className="max-w-3xl"
             >
-              <div className="flex items-center gap-3 mb-7">
+              <div className="flex items-center gap-3 mb-5">
                 <div className="h-px w-10 bg-primary-500 shrink-0" />
-                <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-primary-500">{hero.badge || 'Our Story · Mission & Values'}</span>
+                <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-primary-600">
+                  {hero.badge || DEFAULT_ABOUT_CMS.hero.badge}
+                </span>
               </div>
-              <h1 className="font-serif text-[2.4rem] sm:text-[3rem] lg:text-[3.6rem] leading-[1.06] text-gray-900 mb-5">
-                {hero.title}
+              <h1 className="font-serif text-[2.4rem] sm:text-[3rem] lg:text-[3.4rem] leading-[1.06] text-gray-900 mb-4">
+                {hero.title || DEFAULT_ABOUT_CMS.hero.title}
               </h1>
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-[3px] h-9 bg-accent-500 rounded-full shrink-0" />
-                <p className="text-[1.05rem] text-gray-600 font-medium leading-snug">
-                  {hero.subtitle}
+                <p className="text-[1.02rem] text-gray-600 font-medium leading-snug">
+                  {hero.subtitle || DEFAULT_ABOUT_CMS.hero.subtitle}
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-3">
-                <a href="#our-story" className="inline-flex items-center gap-2 bg-primary-500 hover:bg-primary-600 text-white h-12 px-7 rounded-lg font-semibold text-sm shadow-md shadow-primary-500/20 transition-all duration-200">
-                  Our Story
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                  </svg>
+                <a
+                  href="#our-story"
+                  className="inline-flex items-center gap-2 bg-primary-600 hover:bg-primary-700 text-white h-11 px-6 rounded-xl font-semibold text-sm shadow-sm transition-colors"
+                >
+                  Our Story &amp; Leadership
+                  <ArrowRight className="w-4 h-4" />
                 </a>
+                <Link
+                  href="/book-consultation"
+                  className="inline-flex items-center gap-2 h-11 px-6 rounded-xl border border-gray-300 bg-white text-gray-800 hover:border-primary-400 hover:text-primary-700 font-semibold text-sm transition-colors"
+                >
+                  Book a Consultation
+                </Link>
               </div>
             </motion.div>
           </div>
         </section>
 
-        <CompanyMission missionData={cmsData.mission_cards} />
-        
-        {/* Consulting Services Overview Section */}
-        <section className="py-6 bg-gradient-to-br from-primary-50 via-white to-secondary-50">
-          <div className="container mx-auto px-4">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="max-w-4xl mx-auto text-center mb-12"
-            >
-              <h2 className="text-3xl font-bold bg-gradient-to-r from-primary-600 to-secondary-600 bg-clip-text text-transparent mb-6">
-                {cmsData.consulting_services?.sectionTitle || "ITwala Consulting Services"}
-              </h2>
-              <p className="text-lg text-gray-600 mb-8">
-                {cmsData.consulting_services?.sectionSubtitle || "Beyond education, we provide comprehensive IT consulting services to help businesses transform and grow"}
-              </p>
-            </motion.div>
+        {/* Leadership Experience Highlight */}
+        <section className="py-10 md:py-12 bg-gray-50 border-b border-gray-100">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="bg-white rounded-3xl border border-primary-100 shadow-sm p-6 sm:p-8 lg:p-10">
+              <div className="grid lg:grid-cols-12 gap-8 items-center">
+                <div className="lg:col-span-7">
+                  <span className="inline-flex items-center gap-2 bg-primary-50 border border-primary-100 text-primary-700 text-[11px] font-bold tracking-[0.18em] uppercase px-3 py-1 rounded-full mb-4">
+                    <Award className="w-3.5 h-3.5" />
+                    Enterprise Leadership Pedigree
+                  </span>
+                  <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
+                    Approximately 100+ Years of Combined Large Enterprise IT Transformation Experience
+                  </h2>
+                  <p className="text-sm sm:text-base text-gray-600 leading-relaxed mb-4">
+                    ITWala&apos;s leadership team brings approximately 100+ years of combined experience leading complex, large enterprise-scale IT transformations, digital operating model changes, architecture governance, and mission-critical programme delivery across global organisations.
+                  </p>
+                  <p className="text-sm text-gray-600 leading-relaxed">
+                    Today, we bring that enterprise discipline directly to growing SMEs, startups, and institutions through accessible advisory, pragmatic engineering, and practical AI education.
+                  </p>
+                </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {(cmsData.consulting_services?.services || [
-                { title: 'Product Development', description: 'End-to-end product development from concept to deployment with market research and go-to-market strategy.' },
-                { title: 'AI Solutions', description: 'Cutting-edge AI and machine learning solutions including agentic AI, automation, and intelligent decision-making systems.' },
-                { title: 'Digital Transformation', description: 'Comprehensive digital transformation services including cloud migration, process automation, and modernization.' }
-              ]).map((service: any, idx: number) => (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: (idx + 1) * 0.1 }}
-                  className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1"
-                >
-                  <div className="text-primary-600 mb-4">
-                    <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-                    </svg>
-                  </div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-3">{service.title}</h3>
-                  <p className="text-gray-600">{service.description}</p>
-                </motion.div>
-              ))}
+                <div className="lg:col-span-5 grid grid-cols-2 gap-4">
+                  {LEADERSHIP_STATS.map((stat) => (
+                    <div
+                      key={stat.label}
+                      className="bg-gray-50 border border-gray-200 rounded-2xl p-4 flex flex-col justify-center"
+                    >
+                      <div className="text-xl sm:text-2xl font-extrabold text-primary-600 leading-tight">
+                        {stat.value}
+                      </div>
+                      <div className="text-xs text-gray-600 mt-1 leading-snug">{stat.label}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-8 pt-6 border-t border-gray-100">
+                <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-gray-500 mb-3">
+                  Core Team Expertise &amp; Domain Depth
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {TEAM_EXPERTISE.map((skill) => (
+                    <span
+                      key={skill}
+                      className="px-3.5 py-1.5 rounded-full bg-primary-50 border border-primary-100 text-primary-800 text-xs font-semibold"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.4 }}
-              className="text-center mt-12"
-            >
-              <Link href="/services" className="inline-flex items-center justify-center px-8 py-3 bg-primary-600 text-white font-semibold rounded-full hover:bg-primary-700 transition-colors duration-300 transform hover:scale-105">
-                {cmsData.consulting_services?.ctaText || "Explore All Services"}
-                <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                </svg>
-              </Link>
-            </motion.div>
           </div>
         </section>
-        
-        <section id="our-story" className="py-6 bg-gradient-to-br from-white via-secondary-50 to-primary-50 scroll-mt-32">
-          <div className="container mx-auto px-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+
+        {/* Mission Cards */}
+        <CompanyMission missionData={cmsData.mission_cards} />
+
+        {/* Three Business Arms */}
+        <section className="py-10 md:py-12 bg-gray-50 border-y border-gray-100">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl mx-auto text-center mb-8">
+              <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">
+                Three Integrated Business Arms
+              </h2>
+              <p className="text-sm sm:text-base text-gray-600">
+                Supporting business leaders, product teams, and future technologists under one unified platform.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {BUSINESS_ARMS.map((arm) => {
+                const Icon = arm.icon;
+                return (
+                  <div
+                    key={arm.title}
+                    className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm hover:shadow-md transition-all flex flex-col"
+                  >
+                    <div
+                      className={`w-11 h-11 rounded-xl ${arm.accentBg} ${arm.accentText} flex items-center justify-center mb-4`}
+                    >
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <h3 className="text-lg font-bold text-gray-900 mb-2">{arm.title}</h3>
+                    <p className="text-sm text-gray-600 leading-relaxed mb-5 flex-1">
+                      {arm.description}
+                    </p>
+                    <Link
+                      href={arm.href}
+                      className={`inline-flex items-center gap-1.5 text-sm font-semibold ${arm.accentText} hover:underline`}
+                    >
+                      {arm.cta}
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* Our Story */}
+        <section id="our-story" className="py-10 md:py-12 bg-white scroll-mt-28">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <motion.div
-                initial={{ opacity: 0, x: -30 }}
+                initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
+                transition={{ duration: 0.45 }}
+                className="lg:col-span-5"
               >
-                <div className="relative h-[400px] rounded-2xl overflow-hidden shadow-xl transform hover:scale-105 transition-transform duration-300">
+                <div className="relative h-[280px] sm:h-[340px] rounded-2xl overflow-hidden bg-gray-50 border border-gray-200 shadow-sm p-6">
                   <Image
-                    src={cmsData.our_story?.image || "/images/IT - WALA_logo (1).png"}
-                    alt="ITwala"
-                    layout="fill"
-                    objectFit="contain"
-                    className="rounded-2xl"
+                    src={cmsData.our_story?.image || '/images/IT - WALA_logo (1).png'}
+                    alt="ITWala"
+                    fill
+                    className="object-contain p-6"
                   />
                 </div>
               </motion.div>
 
               <motion.div
-                initial={{ opacity: 0, x: 30 }}
+                initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
-                className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg"
+                transition={{ duration: 0.45 }}
+                className="lg:col-span-7 bg-gray-50 border border-gray-200 rounded-2xl p-6 sm:p-8"
               >
-                <h2 className="text-3xl font-bold text-primary-700 mb-6">{cmsData.our_story?.title || "Our Story"}</h2>
-                <p className="text-primary-900 mb-4 font-medium">
-                  {cmsData.our_story?.motto || "Innovate today for better tomorrow"}
+                <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
+                  {cmsData.our_story?.title || 'Our Story'}
+                </h2>
+                <p className="text-primary-700 font-semibold text-sm mb-4">
+                  {cmsData.our_story?.motto || 'Innovate today for a better tomorrow.'}
                 </p>
                 {(cmsData.our_story?.paragraphs || [
-                  "ITwala is a comprehensive technology company offering both world-class IT education and professional consulting services. Our Academy division provides high-quality, industry-relevant training to empower individuals and professionals, while our Consulting division delivers cutting-edge solutions to businesses of all sizes.",
-                  "Through our Academy, we focus on hands-on experience and real-world applications to bridge the gap between education and employment. Our industry-expert instructors and practical learning approach ensure students gain the skills needed to succeed in today's competitive market.",
-                  "Our Consulting division leverages over 10 years of industry experience to provide comprehensive IT solutions including product development, AI-powered solutions, digital transformation, technical consulting, and IT staffing services. This unique combination allows our students to gain invaluable hands-on experience in a thriving technology environment while enabling businesses to access top-tier consulting expertise."
+                  'ITWala operates as an integrated technology company uniting senior enterprise consulting, custom product development, and practical AI education.',
+                  'Guided by leadership with approximately 100+ years of combined large enterprise-scale IT transformation experience, our Ireland-led engagement model delivers strategy, governance, and international execution across Ireland, the UK, and India.',
+                  'Through ITWala Academy, we bridge the gap between learning and real-world industry delivery with hands-on AI, software engineering, and product programmes alongside active client projects.',
                 ]).map((p: string, i: number) => (
-                  <p key={i} className="text-gray-700 mb-4">
+                  <p key={i} className="text-sm sm:text-base text-gray-700 leading-relaxed mb-3 last:mb-0">
                     {p}
                   </p>
                 ))}
@@ -181,75 +301,64 @@ const About: NextPage = () => {
             </div>
           </div>
         </section>
-        
-        {/* Locations Section */}
-        <section className="py-6 bg-gray-50">
-          <div className="container mx-auto px-4">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="text-center mb-12"
-            >
-              <h2 className="text-3xl font-bold text-gray-900 mb-4">{cmsData.global_presence?.sectionTitle || "Our Global Presence"}</h2>
-              <p className="text-lg text-gray-600">
-                {cmsData.global_presence?.sectionSubtitle || "We operate across multiple continents to serve our global community"}
-              </p>
-            </motion.div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* Global Presence */}
+        <section className="py-10 md:py-12 bg-gray-50 border-t border-gray-100">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-8">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.2em] uppercase text-primary-600 mb-2">
+                <Globe2 className="w-4 h-4" />
+                Ireland-Led, Internationally Delivered
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">
+                {cmsData.global_presence?.sectionTitle || 'Our Global Presence'}
+              </h2>
+              <p className="text-sm sm:text-base text-gray-600">
+                {cmsData.global_presence?.sectionSubtitle ||
+                  'Serving clients, partners, and learners across Ireland, the United Kingdom, and India.'}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
               {(cmsData.global_presence?.locations || [
                 { country: 'Ireland', city: 'Dublin' },
                 { country: 'United Kingdom', city: 'London' },
                 { country: 'India', city: 'Bengaluru' },
-                { country: 'India', city: 'Lucknow' }
+                { country: 'India', city: 'Lucknow' },
               ]).map((loc: any, i: number) => (
-                <motion.div
+                <div
                   key={i}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: (i + 1) * 0.1 }}
-                  className="bg-white rounded-lg p-6 shadow-lg text-center"
+                  className="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm text-center"
                 >
-                  <div className="text-primary-600 mb-4">
-                    <svg className="w-8 h-8 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                    </svg>
-                  </div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-2">{loc.country}</h3>
-                  <p className="text-gray-600">{loc.city}</p>
-                </motion.div>
+                  <MapPin className="w-6 h-6 text-primary-600 mx-auto mb-2.5" />
+                  <h3 className="text-base font-bold text-gray-900">{loc.country}</h3>
+                  <p className="text-sm text-gray-600">{loc.city}</p>
+                </div>
               ))}
             </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.5 }}
-              className="mt-12 text-center"
-            >
-              <div className="bg-white rounded-lg p-6 shadow-lg inline-block">
-                <h3 className="text-xl font-semibold text-gray-900 mb-4">Get In Touch</h3>
-                <div className="space-y-2">
-                  <p className="text-gray-600">
-                    <span className="font-medium">Email:</span> {cmsData.global_presence?.contactInfo?.email || "support@it-wala.com"}
-                  </p>
-                  <p className="text-gray-600">
-                    <span className="font-medium">Phone:</span> {cmsData.global_presence?.contactInfo?.phone || "+353-871673225"}
-                  </p>
-                  <p className="text-gray-600">
-                    <span className="font-medium">Office Hours:</span> {cmsData.global_presence?.contactInfo?.officeHours || "Monday - Friday: 9 AM - 5 PM"}
-                  </p>
-                </div>
+            <div className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm max-w-2xl mx-auto text-center">
+              <div className="flex items-center justify-center gap-2 text-primary-600 font-semibold text-sm mb-3">
+                <ShieldCheck className="w-4 h-4" />
+                Get In Touch
               </div>
-            </motion.div>
+              <div className="grid sm:grid-cols-3 gap-3 text-xs sm:text-sm text-gray-600">
+                <p>
+                  <span className="font-semibold text-gray-900 block">Email</span>
+                  {cmsData.global_presence?.contactInfo?.email || 'contact@it-wala.com'}
+                </p>
+                <p>
+                  <span className="font-semibold text-gray-900 block">Phone</span>
+                  {cmsData.global_presence?.contactInfo?.phone || '+353-871673225'}
+                </p>
+                <p>
+                  <span className="font-semibold text-gray-900 block">Office Hours</span>
+                  {cmsData.global_presence?.contactInfo?.officeHours || 'Mon to Fri: 9 AM to 5 PM'}
+                </p>
+              </div>
+            </div>
           </div>
         </section>
-        
       </main>
     </>
   );
