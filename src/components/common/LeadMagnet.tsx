@@ -167,13 +167,11 @@ const LeadMagnet: React.FC<LeadMagnetProps> = ({
       <form
         name="lead-magnet"
         method="POST"
-        data-netlify="true"
-        netlify-honeypot="website"
         onSubmit={handleSubmit(onSubmit)}
         className="space-y-4"
         noValidate
       >
-        {/* Netlify Forms & UTM attribution hidden fields */}
+        {/* Form identifier & UTM attribution hidden fields */}
         <input type="hidden" name="form-name" value="lead-magnet" />
         <input type="hidden" name="source_page" value={sourcePage || router.asPath || '/resources'} />
         <input type="hidden" name="utm_source" value={utmParams.utm_source || ''} />
