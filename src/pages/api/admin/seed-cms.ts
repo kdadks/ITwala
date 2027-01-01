@@ -40,14 +40,14 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       bgImage: '',
       // Academy card (right panel)
       academyTitle: 'ITWala Academy',
-      academyDescription: 'Master cutting-edge technologies with industry experts and hands-on projects. Build your career with our comprehensive courses.',
-      academyTags: ['500+ Students', '8+ Courses', '80% Job Placement', '20+ Tracks'],
+      academyDescription: 'ITWala Academy — practical AI education, workshops and internships.',
+      academyTags: ['Practical AI Education', 'Workshops', 'Internships'],
       academyCtaText: 'Explore Academy',
       academyCtaLink: '/academy',
       // Consulting card (right panel)
       consultingTitle: 'ITWala Consulting',
       consultingDescription: 'Transform your business with expert IT solutions. From strategy to implementation, we deliver results that drive growth.',
-      consultingTags: ['20+ Projects', '50+ Consultants', '24/7 Support', '98% Satisfaction'],
+      consultingTags: ['7 Named client organisations', '14 Projects & products delivered', '7 Industries served', '3 Markets: Ireland, UK & India'],
       consultingCtaText: 'Explore Consulting',
       consultingCtaLink: '/consulting',
     },
@@ -59,7 +59,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       metaTitle: 'ITWala - Web Development, AI Academy & IT Consulting Globally',
       metaDescription: '#1 Web development company & AI Academy. Free AI education resources plus AI crash courses and full programs for beginners and professionals.',
       keywords: 'web development company, AI education platform, AI academy, coding bootcamp',
-      ogImage: 'https://it-wala.com/images/IT - WALA_logo (1).png',
+      ogImage: 'https://it-wala.com/images/itwala-logo.png',
     },
   });
 
@@ -77,12 +77,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
           { icon: 'FaCode', title: 'Hands-On Projects', description: 'Build portfolio-worthy projects while learning' },
           { icon: 'FaUsers', title: 'Community Support', description: 'Join a thriving community of learners and mentors' },
         ],
-        stats: [
-          { value: '500+', label: 'Students' },
-          { value: '8+', label: 'Courses' },
-          { value: '20+', label: 'Learning Tracks' },
-          { value: '80%', label: 'Job Placement' },
-        ],
+        stats: [],
         ctaText: 'Explore Academy Courses',
         ctaLink: '/academy',
       },
@@ -96,9 +91,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
           { icon: 'FaCogs', title: 'Technical Consulting', description: 'Expert guidance for your technology stack and architecture' },
         ],
         stats: [
-          { value: '20+', label: 'Projects' },
-          { value: '50+', label: 'Consultants' },
-          { value: '98%', label: 'Customer Satisfaction' },
+          { value: '7', label: 'Named client organisations' },
+          { value: '14', label: 'Projects & products delivered' },
+          { value: '7', label: 'Industries served' },
+          { value: '3', label: 'Markets: Ireland, UK & India' },
         ],
         ctaText: 'Explore Consulting Services',
         ctaLink: '/consulting',
@@ -163,7 +159,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     name: 'page_academy_hero_stats',
     content: [
       { value: '500+', label: 'Students Enrolled' },
-      { value: '98%', label: 'Satisfaction Rate' },
       { value: '8+', label: 'Batches Delivered' },
     ],
   });
@@ -313,14 +308,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     name: 'page_consulting_stats',
     content: {
       sectionTitle: 'Proven Track Record',
-      sectionSubtitle: 'Our numbers speak for themselves - delivering exceptional results and building lasting partnerships worldwide',
+      sectionSubtitle: 'Client work and owned digital products across Ireland, the UK and India',
       stats: [
-        { icon: 'FaProjectDiagram', value: '20+', label: 'Projects Delivered', description: 'Successfully completed projects across various industries', color: 'text-blue-600', bgColor: 'bg-blue-100' },
-        { icon: 'FaUsers', value: '50+', label: 'Expert Consultants', description: 'Certified professionals with deep industry expertise', color: 'text-green-600', bgColor: 'bg-green-100' },
-        { icon: 'FaGlobe', value: '25+', label: 'Countries Served', description: 'Global reach with local expertise and understanding', color: 'text-purple-600', bgColor: 'bg-purple-100' },
-        { icon: 'FaTrophy', value: '98%', label: 'Client Satisfaction', description: 'Consistently high satisfaction rates from our clients', color: 'text-yellow-600', bgColor: 'bg-yellow-100' },
-        { icon: 'FaClock', value: '10+', label: 'Years Experience', description: 'Decade of proven track record in IT consulting', color: 'text-red-600', bgColor: 'bg-red-100' },
-        { icon: 'FaHandshake', value: '95%', label: 'Client Retention', description: 'Long-term partnerships built on trust and results', color: 'text-indigo-600', bgColor: 'bg-indigo-100' },
+        { icon: 'FaHandshake', value: '7', label: 'Named client organisations', description: 'External client organisations across healthcare, retail, travel, manufacturing and more', color: 'text-blue-600', bgColor: 'bg-blue-100' },
+        { icon: 'FaProjectDiagram', value: '14', label: 'Projects & products delivered', description: 'Client engagements and owned digital products in our portfolio', color: 'text-green-600', bgColor: 'bg-green-100' },
+        { icon: 'FaTrophy', value: '7', label: 'Industries served', description: 'Travel, Healthcare, E-commerce, AI, Education, Manufacturing and Retail', color: 'text-yellow-600', bgColor: 'bg-yellow-100' },
+        { icon: 'FaGlobe', value: '3', label: 'Markets: Ireland, UK & India', description: 'Ireland-led client engagement with international delivery across three markets', color: 'text-purple-600', bgColor: 'bg-purple-100' },
       ],
     },
   });
@@ -409,7 +402,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     content: {
       title: 'Our Story',
       motto: 'Innovate today for better tomorrow',
-      image: '/images/IT - WALA_logo (1).png',
+      image: '/images/itwala-logo.png',
       paragraphs: [
         'ITwala is a comprehensive technology company offering both world-class IT education and professional consulting services. Our Academy division provides high-quality, industry-relevant training to empower individuals and professionals, while our Consulting division delivers cutting-edge solutions to businesses of all sizes.',
         'Through our Academy, we focus on hands-on experience and real-world applications to bridge the gap between education and employment. Our industry-expert instructors and practical learning approach ensure students gain the skills needed to succeed in today\'s competitive market.',

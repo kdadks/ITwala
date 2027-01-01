@@ -1,16 +1,16 @@
 import { NextPage } from 'next';
-import Head from 'next/head';
+import SEOHead from '@/components/seo/SEOHead';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 
 const TermsOfService: NextPage = () => {
   return (
     <>
-      <Head>
-        <title>Terms of Service - ITwala Academy</title>
-        <meta name="description" content="Terms of Service for ITwala Academy - Understanding our service agreement and user responsibilities." />
-        <link rel="canonical" href="https://it-wala.com/terms-of-service" />
-      </Head>
+      <SEOHead
+        title="Terms of Service | ITWala"
+        description="Terms governing the use of ITWala's website, consulting engagements, software services and academy programmes."
+        canonicalUrl="https://it-wala.com/terms-of-service"
+      />
 
       <main>
         <section className="py-12 md:py-20 bg-gradient-to-br from-primary-50 via-secondary-50 to-accent-50">

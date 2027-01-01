@@ -18,8 +18,8 @@ const DEFAULT_CONSULTING_CMS = {
     primaryCtaLink: '/contact',
   },
   seo: {
-    metaTitle: 'ITWala Consulting - Expert IT Solutions & Digital Transformation',
-    metaDescription: 'ITWala Consulting offers comprehensive IT solutions including AI implementation, digital transformation, technical consulting, and product development.',
+    metaTitle: 'Technology Consulting for Growing SMEs | ITWala',
+    metaDescription: 'Independent technology leadership for SMEs: fractional CTO, programme recovery, architecture reviews and digital transformation.',
     keywords: 'IT consulting, product strategy, digital transformation, AI solutions, technical consulting',
     ogImage: '',
   },

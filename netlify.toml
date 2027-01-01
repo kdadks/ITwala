@@ -52,6 +52,30 @@
 
 # SEO redirects (permanent)
 [[redirects]]
+  from = "/fractional-cto-ireland"
+  to = "/services/fractional-cto"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/technology-health-check"
+  to = "/services/technology-health-check"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/technology-strategy-programme-recovery"
+  to = "/services/programme-recovery"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/digital-transformation-consulting"
+  to = "/services/digital-transformation"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/course/:slug"
   to = "/courses/:slug"
   status = 301

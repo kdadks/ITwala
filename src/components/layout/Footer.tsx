@@ -168,13 +168,13 @@ const Footer = () => {
               Services
             </h3>
             <nav className="space-y-2">
-              <Link href="/fractional-cto-ireland" className="block text-white hover:text-white transition-colors text-sm">
+              <Link href="/services/fractional-cto" className="block text-white hover:text-white transition-colors text-sm">
                 Fractional CTO
               </Link>
-              <Link href="/digital-transformation-consulting" className="block text-white hover:text-white transition-colors text-sm">
+              <Link href="/services/digital-transformation" className="block text-white hover:text-white transition-colors text-sm">
                 Digital Transformation
               </Link>
-              <Link href="/technology-health-check" className="block text-white hover:text-white transition-colors text-sm">
+              <Link href="/services/technology-health-check" className="block text-white hover:text-white transition-colors text-sm">
                 Technology Health Check
               </Link>
               <Link href="/services/custom-software-development" className="block text-white hover:text-white transition-colors text-sm">

@@ -112,16 +112,135 @@ const getLocationData = async (): Promise<{ country: string; city: string; regio
   return { country: 'Unknown', city: 'Unknown', region: 'Unknown' };
 };
 
-// Check if analytics consent is given
-const hasAnalyticsConsent = (): boolean => {
-  const consent = localStorage.getItem('cookieConsent');
-  if (!consent) return false;
+// Allowed GA4 / analytics event names & PII guard
+const BLOCKED_PII_KEYS = new Set([
+  'email',
+  'work_email',
+  'name',
+  'first_name',
+  'firstname',
+  'last_name',
+  'lastname',
+  'full_name',
+  'phone',
+  'tel',
+  'company',
+  'company_name',
+  'companyname',
+  'message',
+  'user_id',
+]);
 
+declare global {
+  interface Window {
+    dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
+    [key: `ga-disable-${string}`]: boolean | undefined;
+  }
+}
+
+export const getGAMeasurementId = (): string =>
+  process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || '';
+
+// Check if analytics consent is given
+export const hasAnalyticsConsent = (): boolean => {
+  if (typeof window === 'undefined') return false;
   try {
+    const consent = localStorage.getItem('cookieConsent');
+    if (!consent) return false;
     const prefs = JSON.parse(consent);
     return prefs.analytics === true;
   } catch {
     return false;
+  }
+};
+
+// Strip any potential personal data keys before sending to analytics
+const stripPII = (params?: Record<string, unknown>): Record<string, unknown> => {
+  if (!params) return {};
+  const cleaned: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(params)) {
+    if (BLOCKED_PII_KEYS.has(key.toLowerCase())) continue;
+    if (typeof value === 'string' && /[^\s@]+@[^\s@]+\.[^\s@]+/.test(value)) continue;
+    cleaned[key] = value;
+  }
+  return cleaned;
+};
+
+let gaScriptLoaded = false;
+
+/**
+ * Load GA4 gtag.js strictly when analytics consent has been granted
+ * and NEXT_PUBLIC_GA_MEASUREMENT_ID is configured.
+ */
+export const loadGA4 = (): boolean => {
+  if (typeof window === 'undefined') return false;
+  const measurementId = getGAMeasurementId();
+  if (!measurementId) return false;
+
+  if (!hasAnalyticsConsent()) {
+    window[`ga-disable-${measurementId}`] = true;
+    return false;
+  }
+
+  window[`ga-disable-${measurementId}`] = false;
+
+  if (gaScriptLoaded || document.getElementById('itwala-ga4-script')) {
+    gaScriptLoaded = true;
+    return true;
+  }
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function gtag(...args: unknown[]) {
+    window.dataLayer?.push(args);
+  };
+  window.gtag('js', new Date());
+  window.gtag('config', measurementId, {
+    send_page_view: false,
+    anonymize_ip: true,
+  });
+
+  const script = document.createElement('script');
+  script.id = 'itwala-ga4-script';
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
+  document.head.appendChild(script);
+  gaScriptLoaded = true;
+  return true;
+};
+
+export const disableGA4 = (): void => {
+  if (typeof window === 'undefined') return;
+  const measurementId = getGAMeasurementId();
+  if (measurementId) {
+    window[`ga-disable-${measurementId}`] = true;
+  }
+};
+
+export const trackGAPageView = (pagePath: string): void => {
+  if (typeof window === 'undefined') return;
+  if (!hasAnalyticsConsent()) return;
+  const measurementId = getGAMeasurementId();
+  if (!measurementId) return;
+  if (!loadGA4() || !window.gtag) return;
+
+  window.gtag('event', 'page_view', {
+    page_path: pagePath,
+    page_title: document.title,
+  });
+};
+
+export const trackGAEvent = (
+  eventName: string,
+  params?: Record<string, unknown>
+): void => {
+  if (typeof window === 'undefined') return;
+  if (!hasAnalyticsConsent()) return;
+
+  const safeParams = stripPII(params);
+  const measurementId = getGAMeasurementId();
+  if (measurementId && loadGA4() && window.gtag) {
+    window.gtag('event', eventName, safeParams);
   }
 };
 
@@ -187,13 +306,22 @@ export const trackPageView = async (supabase: SupabaseClient): Promise<void> => 
   }
 };
 
-// Track custom event
+// Track custom event (consent-gated, PII-free, forwards to GA4 + Supabase)
 export const trackEvent = async (
   supabase: SupabaseClient,
   eventName: string,
   eventData?: Record<string, unknown>
 ): Promise<void> => {
-  // Skip tracking outside production
+  if (!hasAnalyticsConsent()) {
+    return;
+  }
+
+  const safeData = stripPII(eventData);
+
+  // Forward to GA4 when configured
+  trackGAEvent(eventName, safeData);
+
+  // Skip Supabase tracking outside production
   if (process.env.NODE_ENV !== 'production') {
     return;
   }
@@ -205,15 +333,11 @@ export const trackEvent = async (
     return;
   }
 
-  if (!hasAnalyticsConsent()) {
-    return;
-  }
-
   try {
     await insertAnalyticsEvent(
       supabase,
       eventName,
-      eventData ?? {},
+      safeData,
       window.location.pathname,
       getSessionId()
     );

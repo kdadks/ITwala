@@ -1,5 +1,5 @@
 import { NextPage } from 'next';
-import Head from 'next/head';
+import SEOHead from '@/components/seo/SEOHead';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { FaLightbulb, FaArrowLeft, FaCheckCircle } from 'react-icons/fa';
@@ -7,10 +7,12 @@ import { FaLightbulb, FaArrowLeft, FaCheckCircle } from 'react-icons/fa';
 const ProductStrategy: NextPage = () => {
   return (
     <>
-      <Head>
-        <title>Product Strategy - ITWala Consulting</title>
-        <meta name="description" content="Strategic planning and roadmap development to align your product vision with market demands and business objectives." />
-      </Head>
+      <SEOHead
+        title="Product Strategy | ITWala"
+        description="Align your product vision, roadmap and architecture with market demand and measurable commercial objectives."
+        keywords="product strategy, product roadmap, MVP planning, technology product advisory"
+        canonicalUrl="https://it-wala.com/services/product-strategy"
+      />
 
       <main>
         {/* Hero Section */}
@@ -42,12 +44,18 @@ const ProductStrategy: NextPage = () => {
                   <span className="text-gray-400 font-normal"> · align vision with market demands</span>
                 </p>
               </div>
-              <Link href="/consulting">
-                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary-500 hover:text-primary-600 transition-colors">
-                  <FaArrowLeft className="w-3 h-3" />
-                  Back to All Services
-                </span>
-              </Link>
+              <div className="flex flex-wrap items-center gap-3">
+                <Link href="/services/technology-health-check">
+                  <span className="inline-flex items-center gap-2 bg-primary-500 hover:bg-primary-600 text-white h-12 px-7 rounded-lg font-semibold text-sm shadow-md shadow-primary-500/20 transition-all duration-200">
+                    Start with a Technology Health Check
+                  </span>
+                </Link>
+                <Link href="/book-consultation">
+                  <span className="inline-flex items-center gap-1.5 h-12 px-5 rounded-lg border border-gray-300 bg-white text-gray-800 hover:border-primary-400 hover:text-primary-700 text-sm font-semibold transition-all duration-200">
+                    Book a 30-minute scoping call
+                  </span>
+                </Link>
+              </div>
             </motion.div>
           </div>
         </section>
@@ -185,14 +193,14 @@ const ProductStrategy: NextPage = () => {
                 {"Let's work together to create a winning product strategy that drives growth and market success."}
               </p>
               <div className="flex flex-col sm:flex-row justify-center gap-4">
-                <Link href="/contact">
+                <Link href="/services/technology-health-check">
                   <div className="bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 px-8 rounded-full transition-colors">
-                    Schedule Free Consultation
+                    Start with a Technology Health Check
                   </div>
                 </Link>
-                <Link href="/consulting">
+                <Link href="/book-consultation">
                   <div className="border-2 border-primary-600 text-primary-600 hover:bg-primary-600 hover:text-white font-semibold py-3 px-8 rounded-full transition-colors">
-                    View All Services
+                    Book a 30-minute scoping call
                   </div>
                 </Link>
               </div>

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useForm } from 'react-hook-form';
@@ -6,6 +6,7 @@ import { useSupabaseClient } from '@supabase/auth-helpers-react';
 import toast from 'react-hot-toast';
 import { CheckCircle2, Loader2, ShieldCheck } from 'lucide-react';
 import { trackEvent } from '@/utils/analytics';
+import { captureUtmParams, getStoredUtmParams, UtmParams } from '@/utils/utm';
 
 interface BusinessReviewFormData {
   name: string;
@@ -46,6 +47,21 @@ const BusinessReviewForm: React.FC<BusinessReviewFormProps> = ({
   const supabase = useSupabaseClient();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+  const [utmParams, setUtmParams] = useState<UtmParams>({});
+  const bookingStartedRef = useRef(false);
+
+  useEffect(() => {
+    setUtmParams(captureUtmParams());
+  }, [router.asPath]);
+
+  const handleFormFocus = () => {
+    if (bookingStartedRef.current) return;
+    bookingStartedRef.current = true;
+    trackEvent(supabase, 'booking_started', {
+      method: 'custom_form',
+      source_page: sourcePage || router.asPath || '/book-consultation',
+    });
+  };
 
   const {
     register,
@@ -81,8 +97,19 @@ const BusinessReviewForm: React.FC<BusinessReviewFormProps> = ({
     setIsSubmitting(true);
     try {
       const originPage = sourcePage || router.asPath || '/book-consultation';
-      const utmSource = typeof router.query.utm_source === 'string' ? router.query.utm_source : undefined;
-      const utmCampaign = typeof router.query.utm_campaign === 'string' ? router.query.utm_campaign : undefined;
+      const storedUtm = getStoredUtmParams();
+      const utmSource =
+        (typeof router.query.utm_source === 'string' ? router.query.utm_source : undefined) ||
+        storedUtm.utm_source ||
+        utmParams.utm_source;
+      const utmMedium =
+        (typeof router.query.utm_medium === 'string' ? router.query.utm_medium : undefined) ||
+        storedUtm.utm_medium ||
+        utmParams.utm_medium;
+      const utmCampaign =
+        (typeof router.query.utm_campaign === 'string' ? router.query.utm_campaign : undefined) ||
+        storedUtm.utm_campaign ||
+        utmParams.utm_campaign;
 
       const response = await fetch('/api/contact', {
         method: 'POST',
@@ -101,7 +128,9 @@ const BusinessReviewForm: React.FC<BusinessReviewFormProps> = ({
           preferredContact: data.preferredContact,
           sourcePage: originPage,
           utmSource,
+          utmMedium,
           utmCampaign,
+          formType: 'book-consultation',
         }),
       });
 
@@ -115,7 +144,7 @@ const BusinessReviewForm: React.FC<BusinessReviewFormProps> = ({
       setSubmittedRef(refId);
       toast.success('Enquiry received! We will respond within 1 business day.');
 
-      // Consent-gated analytics event (never include PII or sensitive business details)
+      // Consent-gated analytics events (never include PII or sensitive business details)
       const eventName =
         data.serviceInterest === 'Project & Product Development'
           ? 'project_enquiry_submit'
@@ -126,6 +155,19 @@ const BusinessReviewForm: React.FC<BusinessReviewFormProps> = ({
         country: data.country,
         source_page: originPage,
       });
+
+      trackEvent(supabase, 'booking_confirmed', {
+        method: 'custom_form',
+        service_interest: data.serviceInterest,
+        source_page: originPage,
+      });
+
+      if (data.serviceInterest === 'Technology Health Check') {
+        trackEvent(supabase, 'health_check_request', {
+          method: 'custom_form',
+          source_page: originPage,
+        });
+      }
 
       reset();
     } catch (err: any) {
@@ -164,9 +206,15 @@ const BusinessReviewForm: React.FC<BusinessReviewFormProps> = ({
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
+      onFocusCapture={handleFormFocus}
       className="bg-white rounded-2xl border border-gray-200 shadow-xl p-6 sm:p-8 space-y-5"
       noValidate
     >
+      {/* Hidden UTM attribution fields */}
+      <input type="hidden" name="utm_source" value={utmParams.utm_source || ''} />
+      <input type="hidden" name="utm_medium" value={utmParams.utm_medium || ''} />
+      <input type="hidden" name="utm_campaign" value={utmParams.utm_campaign || ''} />
+
       {/* Honeypot spam protection */}
       <input
         type="text"

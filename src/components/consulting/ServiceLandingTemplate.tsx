@@ -37,6 +37,36 @@ const ServiceLandingTemplate: React.FC<ServiceLandingProps> = ({
 }) => {
   const featuredCases = CASE_STUDIES_DATA.slice(0, 3);
 
+  const serviceSchema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Service',
+        name: headline,
+        serviceType: badge,
+        description: seoDescription,
+        provider: { '@id': 'https://it-wala.com/#organization' },
+        areaServed: ['IE', 'GB', 'IN'],
+        url: canonicalUrl,
+      },
+      ...(faqs && faqs.length > 0
+        ? [
+            {
+              '@type': 'FAQPage',
+              mainEntity: faqs.map((faq) => ({
+                '@type': 'Question',
+                name: faq.q,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: faq.a,
+                },
+              })),
+            },
+          ]
+        : []),
+    ],
+  };
+
   return (
     <>
       <SEOHead
@@ -44,6 +74,7 @@ const ServiceLandingTemplate: React.FC<ServiceLandingProps> = ({
         description={seoDescription}
         keywords={seoKeywords}
         canonicalUrl={canonicalUrl}
+        schema={serviceSchema}
       />
 
       <main>
@@ -87,10 +118,10 @@ const ServiceLandingTemplate: React.FC<ServiceLandingProps> = ({
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
-                  href="/case-studies"
+                  href="/book-consultation"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-gray-300 bg-white text-gray-800 font-semibold text-sm hover:border-primary-400 hover:text-primary-700 transition-colors"
                 >
-                  View Case Studies
+                  Book a 30-minute scoping call
                 </Link>
               </div>
             </motion.div>
@@ -200,13 +231,21 @@ const ServiceLandingTemplate: React.FC<ServiceLandingProps> = ({
             <p className="text-white/90 mb-8 max-w-2xl mx-auto">
               Book a no-obligation 30-minute discovery call to explore scope, timelines, and expected outcomes.
             </p>
-            <Link
-              href={primaryCtaHref}
-              className="inline-flex items-center gap-2 px-7 py-3.5 bg-white text-primary-700 font-semibold rounded-xl shadow-lg hover:bg-gray-100 transition-colors"
-            >
-              {primaryCtaText}
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+            <div className="flex flex-wrap justify-center gap-3">
+              <Link
+                href={primaryCtaHref}
+                className="inline-flex items-center gap-2 px-7 py-3.5 bg-white text-primary-700 font-semibold rounded-xl shadow-lg hover:bg-gray-100 transition-colors"
+              >
+                {primaryCtaText}
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/book-consultation"
+                className="inline-flex items-center gap-2 px-7 py-3.5 border border-white/60 text-white font-semibold rounded-xl hover:bg-white/10 transition-colors"
+              >
+                Book a 30-minute scoping call
+              </Link>
+            </div>
           </div>
         </section>
       </main>

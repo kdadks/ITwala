@@ -6,7 +6,6 @@ import { Calendar, ArrowRight } from 'lucide-react';
 
 const stats = [
   { value: '500+', label: 'Students Enrolled' },
-  { value: '98%',  label: 'Satisfaction Rate'  },
   { value: '8+',   label: 'Batches Delivered'  },
 ];
 
@@ -137,7 +136,7 @@ const AcademyHero: React.FC<AcademyHeroProps> = ({ heroData, heroStats }) => {
         const response = await fetch('/api/courses');
         if (response.ok) {
           const { courses } = await response.json();
-          setCourseCount(`${courses.length}+`);
+          setCourseCount(courses.length >= 8 ? '8+' : `${courses.length}`);
         }
       } catch {
         setCourseCount('8+');
@@ -268,7 +267,7 @@ const AcademyHero: React.FC<AcademyHeroProps> = ({ heroData, heroStats }) => {
               {renderStats.map((stat, i) => (
                 <div
                   key={stat.label}
-                  className={`bg-white border border-gray-100 rounded-2xl shadow-sm px-6 py-5 flex flex-col justify-between${i === 3 ? ' col-span-2' : ''}`}
+                  className={`bg-white border border-gray-100 rounded-2xl shadow-sm px-6 py-5 flex flex-col justify-between${(renderStats.length % 2 === 1 && i === renderStats.length - 1) ? ' col-span-2' : ''}`}
                 >
                   <div className="w-6 h-[3px] bg-primary-500 rounded-full mb-3" />
                   <div className="text-[2rem] font-bold text-gray-900 leading-none tracking-tight mb-1">

@@ -64,7 +64,7 @@ export default function BlogForm({ initialData, isEditing = false }: BlogFormPro
   const [authorName, setAuthorName] = useState(initialData?.author?.name || 'ITWala Team');
   const [authorRole, setAuthorRole] = useState(initialData?.author?.role || 'AI Specialist');
   const [authorAvatar, setAuthorAvatar] = useState(
-    initialData?.author?.avatar || '/images/IT - WALA_logo (1).png'
+    initialData?.author?.avatar || '/images/itwala-logo.png'
   );
 
   // Key Takeaways

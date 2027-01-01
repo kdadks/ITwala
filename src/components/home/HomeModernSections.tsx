@@ -167,7 +167,7 @@ export const IndustriesAndDeliverySection = () => {
             Backed by approximately 100+ years of combined leadership experience in large enterprise-scale IT transformation, our Ireland-led engagement model delivers strategy, architecture governance, and accountability supported by an international engineering team serving Ireland, the UK, and India.
           </p>
           <Link
-            href="/digital-transformation-consulting"
+            href="/services/digital-transformation"
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary-600 hover:text-primary-700"
           >
             Explore ITWala Transform360™ <ArrowRight className="w-4 h-4" />

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import SEOHead from '@/components/seo/SEOHead';
 import BacklinkingHub from '@/components/seo/BacklinkingHub';
+import LeadMagnet from '@/components/common/LeadMagnet';
 import { RESOURCES_DATA, ResourceCategory } from '@/data/resourcesData';
 import { useCMSData } from '@/lib/cms';
 
@@ -14,8 +15,8 @@ const DEFAULT_RESOURCES_CMS = {
     subtitle: 'Accelerate your business & career with expert-authored guides and roadmaps.',
   },
   seo: {
-    metaTitle: 'AI & Tech Resources Hub - Guides, AEO Insights & Engineering Roadmaps',
-    metaDescription: 'Explore 20+ free comprehensive AI guides, business automation strategies, architecture deep dives, career roadmaps, and MVP development frameworks.',
+    metaTitle: 'AI & Technology Resources Hub | ITWala',
+    metaDescription: 'Free guides, architecture roadmaps and cost benchmarks for business leaders and AI practitioners.',
     keywords: 'AI resources, agentic AI guide, model context protocol, RAG vs fine-tuning, AI engineer roadmap',
     ogImage: '',
   },
@@ -80,7 +81,7 @@ const ResourcesHubPage: NextPage = () => {
     publisher: {
       '@type': 'EducationalOrganization',
       name: 'ITWala Academy',
-      logo: 'https://it-wala.com/images/IT - WALA_logo (1).png',
+      logo: 'https://it-wala.com/images/itwala-logo.png',
     },
     mainEntity: {
       '@type': 'ItemList',
@@ -320,6 +321,15 @@ const ResourcesHubPage: NextPage = () => {
               ))}
             </div>
           )}
+        </section>
+
+        {/* Lead Magnet Capture */}
+        <section className="pb-16 container mx-auto px-4 max-w-4xl">
+          <LeadMagnet
+            sourcePage="/resources"
+            title="Get New Architecture Guides & Cost Benchmarks"
+            description="Receive practical guides for founders, CTOs, and engineering leaders. Marketing emails require double opt-in confirmation."
+          />
         </section>
 
         {/* Backlinking Section */}

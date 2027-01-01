@@ -100,11 +100,7 @@ const GlossyNavbar = () => {
 
   const isServicesActive =
     router.pathname.startsWith('/services') ||
-    router.pathname === '/consulting' ||
-    router.pathname === '/fractional-cto-ireland' ||
-    router.pathname === '/digital-transformation-consulting' ||
-    router.pathname === '/technology-health-check' ||
-    router.pathname === '/technology-strategy-programme-recovery';
+    router.pathname === '/consulting';
 
   const isIndustriesActive = router.pathname.startsWith('/industries');
   const isAcademyActive =
@@ -128,7 +124,9 @@ const GlossyNavbar = () => {
       ? headerCms.primaryCtaText
       : 'Book a Consultation';
   const ctaLink =
-    headerCms?.primaryCtaLink && headerCms.primaryCtaLink !== '/contact'
+    headerCms?.primaryCtaLink &&
+    headerCms.primaryCtaLink !== '/contact' &&
+    headerCms.primaryCtaLink.startsWith('/')
       ? headerCms.primaryCtaLink
       : '/book-consultation';
 

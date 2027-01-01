@@ -7,15 +7,15 @@ CREATE TABLE IF NOT EXISTS portfolio_settings (
   -- Page Header
   page_title TEXT NOT NULL DEFAULT 'Our Success Stories',
   page_subtitle TEXT NOT NULL DEFAULT 'Transforming ideas into digital excellence',
-  tagline TEXT NOT NULL DEFAULT 'trusted by 50+ businesses worldwide',
-  breadcrumb_label TEXT NOT NULL DEFAULT 'Our Work · {count}+ Projects Delivered',
+  tagline TEXT NOT NULL DEFAULT 'Client work and products we own — clearly labelled.',
+  breadcrumb_label TEXT NOT NULL DEFAULT 'Our Work · 14 Projects & Products',
   
   -- Metrics (stored as JSONB array for flexibility)
   metrics JSONB NOT NULL DEFAULT '[
-    {"value": "10K+", "label": "Active Users"},
-    {"value": "95%", "label": "Client Satisfaction"},
-    {"value": "10+", "label": "Projects Delivered"},
-    {"value": "7", "label": "Industries Served"}
+    {"value": "14", "label": "Projects & products"},
+    {"value": "7", "label": "Named clients"},
+    {"value": "5", "label": "Products we own & operate"},
+    {"value": "7", "label": "Industries served"}
   ]'::jsonb,
   
   -- Section Header

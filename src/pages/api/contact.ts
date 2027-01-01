@@ -36,7 +36,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       preferredContact,
       sourcePage,
       utmSource,
+      utmMedium,
       utmCampaign,
+      formType,
+      marketingConsent,
     } = validated;
 
     const safeName = sanitizeText(name);
@@ -64,7 +67,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       country ? `<tr><td style="padding:4px 8px;"><strong>Country:</strong></td><td style="padding:4px 8px;">${sanitizeText(country)}</td></tr>` : '',
       preferredContact ? `<tr><td style="padding:4px 8px;"><strong>Preferred Contact:</strong></td><td style="padding:4px 8px;">${sanitizeText(preferredContact)}</td></tr>` : '',
       sourcePage ? `<tr><td style="padding:4px 8px;"><strong>Originating Page:</strong></td><td style="padding:4px 8px;">${sanitizeText(sourcePage)}</td></tr>` : '',
+      formType ? `<tr><td style="padding:4px 8px;"><strong>Form Type:</strong></td><td style="padding:4px 8px;">${sanitizeText(formType)}</td></tr>` : '',
+      typeof marketingConsent === 'boolean' ? `<tr><td style="padding:4px 8px;"><strong>Marketing Consent:</strong></td><td style="padding:4px 8px;">${marketingConsent ? 'Yes (double opt-in required before marketing emails)' : 'No'}</td></tr>` : '',
       utmSource ? `<tr><td style="padding:4px 8px;"><strong>UTM Source:</strong></td><td style="padding:4px 8px;">${sanitizeText(utmSource)}</td></tr>` : '',
+      utmMedium ? `<tr><td style="padding:4px 8px;"><strong>UTM Medium:</strong></td><td style="padding:4px 8px;">${sanitizeText(utmMedium)}</td></tr>` : '',
       utmCampaign ? `<tr><td style="padding:4px 8px;"><strong>UTM Campaign:</strong></td><td style="padding:4px 8px;">${sanitizeText(utmCampaign)}</td></tr>` : '',
     ]
       .filter(Boolean)

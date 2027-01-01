@@ -3,30 +3,19 @@ import Head from 'next/head';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
+import SEOHead from '@/components/seo/SEOHead';
 import { FaCode, FaArrowLeft, FaCheckCircle, FaExternalLinkAlt, FaRocket } from 'react-icons/fa';
 
 const ProductDevelopment: NextPage = () => {
   return (
     <>
+      <SEOHead
+        title="MVP & Product Development | ITWala"
+        description="From product discovery to launched MVP: UX, engineering and go-to-market readiness for founders and SMEs."
+        keywords="product development company, custom software development, web application development, mobile app development, MVP development, SaaS development"
+        canonicalUrl="https://it-wala.com/services/product-development"
+      />
       <Head>
-        <title>Custom Product Development Services | Web & Mobile App Development - ITWala</title>
-        <meta name="description" content="Top product development company offering custom software, web & mobile app development, MVP development, SaaS solutions. Expert full-stack developers, agile methodology, 50+ successful products launched globally." />
-        <meta name="keywords" content="product development company, custom software development, web application development, mobile app development, MVP development, SaaS development, full stack development, agile development, React development, Node.js development, API development, microservices, e-commerce development, enterprise software, UI UX design, quality assurance, product strategy, scalable solutions" />
-        <link rel="canonical" href="https://it-wala.com/services/product-development" />
-
-        {/* Open Graph */}
-        <meta property="og:title" content="Custom Product Development Services - Web & Mobile Apps | ITWala" />
-        <meta property="og:description" content="Leading product development services: Custom software, web & mobile apps, MVP development, SaaS solutions. 50+ successful products, 95% client satisfaction, agile methodology." />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://it-wala.com/services/product-development" />
-        <meta property="og:image" content="https://it-wala.com/images/IT - WALA_logo (1).png" />
-
-        {/* Twitter Card */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Product Development Services - Custom Software & Apps" />
-        <meta name="twitter:description" content="Expert product development: Web apps, mobile apps, MVPs, SaaS. Full-stack team, agile process, 50+ successful launches." />
-        <meta name="twitter:image" content="https://it-wala.com/images/IT - WALA_logo (1).png" />
-
         {/* Schema.org for Product Development Service */}
         <script type="application/ld+json">
           {JSON.stringify({
@@ -36,15 +25,7 @@ const ProductDevelopment: NextPage = () => {
             "name": "Custom Product Development",
             "description": "End-to-end product development services including web applications, mobile apps, MVP development, and SaaS solutions",
             "provider": {
-              "@type": "Organization",
-              "name": "ITWala",
-              "url": "https://it-wala.com",
-              "logo": "https://it-wala.com/images/IT - WALA_logo (1).png",
-              "aggregateRating": {
-                "@type": "AggregateRating",
-                "ratingValue": "4.8",
-                "reviewCount": "150"
-              }
+              "@id": "https://it-wala.com/#organization"
             },
             "areaServed": "Global",
             "hasOfferCatalog": {
@@ -92,11 +73,6 @@ const ProductDevelopment: NextPage = () => {
                   }
                 }
               ]
-            },
-            "offers": {
-              "@type": "Offer",
-              "availability": "https://schema.org/InStock",
-              "priceCurrency": "USD"
             }
           })}
         </script>
@@ -162,7 +138,7 @@ const ProductDevelopment: NextPage = () => {
                 </p>
               </div>
               <div className="flex items-stretch divide-x divide-gray-200 mb-8">
-                {[{ value: '50+', label: 'Products Built' }, { value: '95%', label: 'Satisfaction' }, { value: '24/7', label: 'Support' }].map((stat) => (
+                {[{ value: '14', label: 'Projects & Products Delivered' }, { value: '7', label: 'Named Client Organisations' }, { value: '3', label: 'Markets: Ireland, UK & India' }].map((stat) => (
                   <div key={stat.label} className="px-6 first:pl-0">
                     <div className="text-[1.6rem] font-bold text-gray-900 leading-none tracking-tight">{stat.value}</div>
                     <div className="text-[11px] uppercase tracking-[0.13em] text-gray-400 mt-1.5">{stat.label}</div>
@@ -170,16 +146,15 @@ const ProductDevelopment: NextPage = () => {
                 ))}
               </div>
               <div className="flex flex-wrap items-center gap-3">
-                <Link href="/contact">
+                <Link href="/services/technology-health-check">
                   <span className="inline-flex items-center gap-2 bg-primary-500 hover:bg-primary-600 text-white h-12 px-7 rounded-lg font-semibold text-sm shadow-md shadow-primary-500/20 transition-all duration-200">
                     <FaRocket className="w-3.5 h-3.5" />
-                    Start Your Project
+                    Start with a paid discovery
                   </span>
                 </Link>
-                <Link href="/consulting">
-                  <span className="inline-flex items-center gap-1.5 h-12 px-5 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 text-sm font-medium transition-all duration-200">
-                    <FaArrowLeft className="w-3 h-3" />
-                    Back to Services
+                <Link href="/book-consultation">
+                  <span className="inline-flex items-center gap-1.5 h-12 px-5 rounded-lg border border-gray-300 bg-white text-gray-800 hover:border-primary-400 hover:text-primary-700 text-sm font-semibold transition-all duration-200">
+                    Book a 30-minute scoping call
                   </span>
                 </Link>
               </div>
@@ -500,14 +475,14 @@ const ProductDevelopment: NextPage = () => {
                 {"Let's transform your ideas into powerful digital products that drive business success."}
               </p>
               <div className="flex flex-col sm:flex-row justify-center gap-4">
-                <Link href="/contact">
+                <Link href="/services/technology-health-check">
                   <div className="bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 px-8 rounded-full transition-colors">
-                    Start Your Project
+                    Start with a paid discovery
                   </div>
                 </Link>
-                <Link href="/consulting">
+                <Link href="/book-consultation">
                   <div className="border-2 border-primary-600 text-primary-600 hover:bg-primary-600 hover:text-white font-semibold py-3 px-8 rounded-full transition-colors">
-                    View All Services
+                    Book a 30-minute scoping call
                   </div>
                 </Link>
               </div>

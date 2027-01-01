@@ -14,10 +14,6 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     '/book-consultation',
     '/academy',
     '/consulting',
-    '/fractional-cto-ireland',
-    '/digital-transformation-consulting',
-    '/technology-health-check',
-    '/technology-strategy-programme-recovery',
     '/case-studies',
     '/portfolio',
     '/insights',
@@ -73,7 +69,7 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     console.error('Error loading course data for sitemap:', error);
   }
 
-  const allPages = [...staticPages, ...resourcePages, ...coursePages];
+  const allPages = Array.from(new Set([...staticPages, ...resourcePages, ...coursePages]));
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
     <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

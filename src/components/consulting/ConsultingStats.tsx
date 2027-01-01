@@ -20,52 +20,36 @@ interface Stat {
 
 const stats: Stat[] = [
   {
-    icon: <FaProjectDiagram className="w-8 h-8" />,
-    value: '20+',
-    label: 'Projects Delivered',
-    description: 'Successfully completed projects across various industries',
+    icon: <FaHandshake className="w-8 h-8" />,
+    value: '7',
+    label: 'Named client organisations',
+    description: 'External client organisations across healthcare, retail, travel, manufacturing and more',
     color: 'text-blue-600',
     bgColor: 'bg-blue-100'
   },
   {
-    icon: <FaUsers className="w-8 h-8" />,
-    value: '50+',
-    label: 'Expert Consultants',
-    description: 'Certified professionals with deep industry expertise',
+    icon: <FaProjectDiagram className="w-8 h-8" />,
+    value: '14',
+    label: 'Projects & products delivered',
+    description: 'Client engagements and owned digital products in our portfolio',
     color: 'text-green-600',
     bgColor: 'bg-green-100'
   },
   {
-    icon: <FaGlobe className="w-8 h-8" />,
-    value: '25+',
-    label: 'Countries Served',
-    description: 'Global reach with local expertise and understanding',
-    color: 'text-purple-600',
-    bgColor: 'bg-purple-100'
-  },
-  {
     icon: <FaTrophy className="w-8 h-8" />,
-    value: '98%',
-    label: 'Client Satisfaction',
-    description: 'Consistently high satisfaction rates from our clients',
+    value: '7',
+    label: 'Industries served',
+    description: 'Travel, Healthcare, E-commerce, AI, Education, Manufacturing and Retail',
     color: 'text-yellow-600',
     bgColor: 'bg-yellow-100'
   },
   {
-    icon: <FaClock className="w-8 h-8" />,
-    value: '10+',
-    label: 'Years Experience',
-    description: 'Decade of proven track record in IT consulting',
-    color: 'text-red-600',
-    bgColor: 'bg-red-100'
-  },
-  {
-    icon: <FaHandshake className="w-8 h-8" />,
-    value: '95%',
-    label: 'Client Retention',
-    description: 'Long-term partnerships built on trust and results',
-    color: 'text-indigo-600',
-    bgColor: 'bg-indigo-100'
+    icon: <FaGlobe className="w-8 h-8" />,
+    value: '3',
+    label: 'Markets: Ireland, UK & India',
+    description: 'Ireland-led client engagement with international delivery across three markets',
+    color: 'text-purple-600',
+    bgColor: 'bg-purple-100'
   }
 ];
 
@@ -97,52 +81,36 @@ const ICON_MAP: Record<string, React.ReactNode> = {
 
 const defaultStats: StatItem[] = [
   {
-    icon: <FaProjectDiagram className="w-8 h-8" />,
-    value: '20+',
-    label: 'Projects Delivered',
-    description: 'Successfully completed projects across various industries',
+    icon: <FaHandshake className="w-8 h-8" />,
+    value: '7',
+    label: 'Named client organisations',
+    description: 'External client organisations across healthcare, retail, travel, manufacturing and more',
     color: 'text-blue-600',
     bgColor: 'bg-blue-100'
   },
   {
-    icon: <FaUsers className="w-8 h-8" />,
-    value: '50+',
-    label: 'Expert Consultants',
-    description: 'Certified professionals with deep industry expertise',
+    icon: <FaProjectDiagram className="w-8 h-8" />,
+    value: '14',
+    label: 'Projects & products delivered',
+    description: 'Client engagements and owned digital products in our portfolio',
     color: 'text-green-600',
     bgColor: 'bg-green-100'
   },
   {
-    icon: <FaGlobe className="w-8 h-8" />,
-    value: '25+',
-    label: 'Countries Served',
-    description: 'Global reach with local expertise and understanding',
-    color: 'text-purple-600',
-    bgColor: 'bg-purple-100'
-  },
-  {
     icon: <FaTrophy className="w-8 h-8" />,
-    value: '98%',
-    label: 'Client Satisfaction',
-    description: 'Consistently high satisfaction rates from our clients',
+    value: '7',
+    label: 'Industries served',
+    description: 'Travel, Healthcare, E-commerce, AI, Education, Manufacturing and Retail',
     color: 'text-yellow-600',
     bgColor: 'bg-yellow-100'
   },
   {
-    icon: <FaClock className="w-8 h-8" />,
-    value: '10+',
-    label: 'Years Experience',
-    description: 'Decade of proven track record in IT consulting',
-    color: 'text-red-600',
-    bgColor: 'bg-red-100'
-  },
-  {
-    icon: <FaHandshake className="w-8 h-8" />,
-    value: '95%',
-    label: 'Client Retention',
-    description: 'Long-term partnerships built on trust and results',
-    color: 'text-indigo-600',
-    bgColor: 'bg-indigo-100'
+    icon: <FaGlobe className="w-8 h-8" />,
+    value: '3',
+    label: 'Markets: Ireland, UK & India',
+    description: 'Ireland-led client engagement with international delivery across three markets',
+    color: 'text-purple-600',
+    bgColor: 'bg-purple-100'
   }
 ];
 

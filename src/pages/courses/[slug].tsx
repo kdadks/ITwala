@@ -269,7 +269,7 @@ const CoursePage: NextPage<CoursePageProps> = ({ initialCountry, initialCountryD
                 "@type": "EducationalOrganization",
                 "name": "ITwala Academy",
                 "url": "https://it-wala.com",
-                "logo": "https://it-wala.com/images/IT - WALA_logo (1).png"
+                "logo": "https://it-wala.com/images/itwala-logo.png"
               },
               "image": course.image,
               "url": shareUrl,
@@ -295,12 +295,14 @@ const CoursePage: NextPage<CoursePageProps> = ({ initialCountry, initialCountryD
                 "validFrom": course.publishedDate || new Date().toISOString(),
                 "description": `Registration fee for ${course.title} course`
               },
-              "aggregateRating": course.rating && course.ratingCount ? {
-                "@type": "AggregateRating",
-                "ratingValue": course.rating,
-                "ratingCount": course.ratingCount,
-                "bestRating": 5
-              } : undefined,
+              ...(course.rating && course.ratingCount && course.ratingCount >= 5 ? {
+                "aggregateRating": {
+                  "@type": "AggregateRating",
+                  "ratingValue": course.rating,
+                  "ratingCount": course.ratingCount,
+                  "bestRating": 5
+                }
+              } : {}),
               "hasCourseInstance": {
                 "@type": "CourseInstance",
                 "courseMode": "online",

@@ -3,15 +3,15 @@ import ServiceLandingTemplate from '@/components/consulting/ServiceLandingTempla
 
 const CustomSoftwareDevelopmentPage: NextPage = () => (
   <ServiceLandingTemplate
-    seoTitle="Custom Software Development | Ireland, UK & India | ITWala"
-    seoDescription="Tailored enterprise software, cloud platforms, APIs, and business applications engineered for reliability, security, and scale."
+    seoTitle="Custom Software Development | ITWala"
+    seoDescription="Custom web platforms, APIs, integrations and internal tools built around how your business actually operates."
     seoKeywords="Custom Software Development Ireland, enterprise software, API development, full-stack engineering"
     canonicalUrl="https://it-wala.com/services/custom-software-development"
     badge="Custom Software Development"
     headline="Scalable Software Built Around Your Business Operations"
     subheadline="We design, architect, and engineer custom web platforms, APIs, and internal systems that eliminate manual bottlenecks and grow with your organisation."
-    primaryCtaText="Discuss Your Project"
-    primaryCtaHref="/book-consultation?service=Project+%26+Product+Development"
+    primaryCtaText="Start with a Technology Health Check"
+    primaryCtaHref="/services/technology-health-check"
     problems={[
       'Off-the-shelf software forces awkward workarounds and duplicate data entry',
       'Legacy tools are slow, brittle, or expensive to maintain and license',

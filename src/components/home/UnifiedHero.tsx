@@ -32,7 +32,7 @@ const PILLARS = [
     description:
       'Fractional CTO leadership, digital transformation, strategy, and programme recovery governance.',
     cta: 'Explore Consulting',
-    href: '/fractional-cto-ireland',
+    href: '/services/fractional-cto',
     accentText: 'text-primary-600',
     accentBorder: 'hover:border-primary-300',
   },

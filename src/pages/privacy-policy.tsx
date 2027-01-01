@@ -1,16 +1,16 @@
 import { NextPage } from 'next';
-import Head from 'next/head';
+import SEOHead from '@/components/seo/SEOHead';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 
 const PrivacyPolicy: NextPage = () => {
   return (
     <>
-      <Head>
-        <title>Privacy Policy - ITwala Academy</title>
-        <meta name="description" content="Privacy Policy for ITwala Academy - Learn how we protect and handle your personal information." />
-        <link rel="canonical" href="https://it-wala.com/privacy-policy" />
-      </Head>
+      <SEOHead
+        title="Privacy Policy | ITWala"
+        description="How ITWala collects, uses, stores and protects your personal information across our consulting services and academy."
+        canonicalUrl="https://it-wala.com/privacy-policy"
+      />
 
       <main>
         <section className="py-12 md:py-20 bg-gradient-to-br from-primary-50 to-secondary-50">

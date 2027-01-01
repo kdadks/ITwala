@@ -28,7 +28,7 @@ export function normalizeResource(raw: any): ResourceArticle {
     author: typeof raw.author === 'object' && raw.author !== null ? raw.author : {
       name: 'ITWala Team',
       role: 'AI Specialist',
-      avatar: '/images/IT - WALA_logo (1).png',
+      avatar: '/images/itwala-logo.png',
     },
     cta: typeof raw.cta === 'object' && raw.cta !== null ? raw.cta : {
       title: 'Get Started with AI',

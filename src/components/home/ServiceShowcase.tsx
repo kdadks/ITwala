@@ -20,7 +20,7 @@ const THREE_ARMS = [
       'Technology health checks & risk reviews',
     ],
     ctaText: 'Explore Consulting',
-    ctaLink: '/fractional-cto-ireland',
+    ctaLink: '/services/fractional-cto',
     accentBg: 'bg-primary-50',
     accentText: 'text-primary-600',
     accentBorder: 'border-primary-100 hover:border-primary-300',

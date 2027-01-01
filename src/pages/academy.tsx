@@ -28,10 +28,10 @@ const DEFAULT_ACADEMY_CMS = {
     secondaryCtaLink: '/resources',
   },
   seo: {
-    metaTitle: 'ITWala Academy | AI Courses, Workshops & Career Learning',
-    metaDescription: 'Welcome to ITWala Academy: practical AI education, crash courses, Agentic AI programmes, internships, and workshops for beginners and professionals.',
+    metaTitle: 'ITWala Academy | Practical AI & Software Training',
+    metaDescription: 'Hands-on AI, machine learning, agentic AI and software courses, workshops and internships for students and professionals.',
     keywords: 'ITWala Academy, AI academy, AI crash course, AI for Business, AI for Young Champs, Agentic AI learning',
-    ogImage: '',
+    ogImage: 'https://it-wala.com/images/itwala-academy-hero.jpg',
   },
 };
 

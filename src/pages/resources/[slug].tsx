@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import SEOHead from '@/components/seo/SEOHead';
 import BacklinkingHub from '@/components/seo/BacklinkingHub';
+import LeadMagnet from '@/components/common/LeadMagnet';
 import {
   RESOURCES_DATA,
   getResourceBySlug,
@@ -57,7 +58,7 @@ const ResourceArticlePage: NextPage<ResourceArticlePageProps> = ({
       name: 'ITWala Academy',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://it-wala.com/images/IT - WALA_logo (1).png',
+        url: 'https://it-wala.com/images/itwala-logo.png',
       },
     },
     keywords: article.keywords.join(', '),
@@ -80,7 +81,7 @@ const ResourceArticlePage: NextPage<ResourceArticlePageProps> = ({
     <>
       <SEOHead
         title={article.title}
-        description={article.description}
+        description={(article.description || article.quickAnswer || '').slice(0, 155)}
         keywords={article.keywords.join(', ')}
         canonicalUrl={canonicalUrl}
         ogType="article"
@@ -307,6 +308,16 @@ const ResourceArticlePage: NextPage<ResourceArticlePageProps> = ({
               </div>
             </section>
           )}
+
+          {/* Lead Magnet Email Capture */}
+          <div className="mb-16">
+            <LeadMagnet
+              sourcePage={`/resources/${article.slug}`}
+              resourceTitle={article.title}
+              title="Want the Executive Summary & Implementation Checklist?"
+              description="Enter your details and we will share practical notes related to this guide. Marketing updates always require double opt-in confirmation."
+            />
+          </div>
 
           {/* Related Articles Section */}
           {relatedArticles.length > 0 && (

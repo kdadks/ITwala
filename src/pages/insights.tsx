@@ -14,6 +14,7 @@ import {
   Search,
 } from 'lucide-react';
 import SEOHead from '@/components/seo/SEOHead';
+import LeadMagnet from '@/components/common/LeadMagnet';
 import { RESOURCES_DATA } from '@/data/resourcesData';
 
 const ITEMS_PER_PAGE = 6;
@@ -65,8 +66,8 @@ const InsightsPage: NextPage = () => {
   return (
     <>
       <SEOHead
-        title="Insights | Technology Leadership, AI & Product Guides | ITWala"
-        description="Industry-standard guides on Agentic AI, digital transformation, AI strategy, data engineering, and career roadmaps with supporting benchmarks and architecture tables."
+        title="Technology & AI Insights for Business | ITWala"
+        description="Practical guides on AI adoption, software delivery, technology strategy and cost benchmarks for SME leaders."
         keywords="technology consulting insights, AI implementation guides, digital transformation articles, Agentic AI benchmarks"
         canonicalUrl="https://it-wala.com/insights"
       />
@@ -279,6 +280,16 @@ const InsightsPage: NextPage = () => {
                 </nav>
               </div>
             )}
+          </div>
+        </section>
+        {/* Lead Magnet Capture */}
+        <section className="py-12 bg-white border-t border-gray-100">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <LeadMagnet
+              sourcePage="/insights"
+              title="Get Practical Technology & AI Insights"
+              description="Receive executive summaries, roadmaps, and cost benchmarks directly to your inbox. Marketing emails require double opt-in confirmation."
+            />
           </div>
         </section>
       </main>

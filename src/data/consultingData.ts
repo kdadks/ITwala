@@ -62,12 +62,12 @@ export interface ServicePackage {
 export const CONSULTING_MENU_ITEMS: MegaMenuLink[] = [
   {
     label: 'Fractional CTO & Technology Leadership',
-    href: '/fractional-cto-ireland',
+    href: '/services/fractional-cto',
     description: 'Senior executive technology leadership without a full-time CTO hire.',
   },
   {
     label: 'Digital Transformation Consulting',
-    href: '/digital-transformation-consulting',
+    href: '/services/digital-transformation',
     description: 'Modernise legacy systems, integrate apps, and transform operations.',
   },
   {
@@ -82,7 +82,7 @@ export const CONSULTING_MENU_ITEMS: MegaMenuLink[] = [
   },
   {
     label: 'Technology Health Check',
-    href: '/technology-health-check',
+    href: '/services/technology-health-check',
     description: 'Rapid 1–2 week diagnostic review of systems, vendors, and risks.',
   },
 ];
@@ -331,7 +331,7 @@ export const INDUSTRIES_DATA: IndustryItem[] = [
       'Technology health checks and vendor governance',
     ],
     recommendedServices: [
-      { label: 'Digital Transformation Consulting', href: '/digital-transformation-consulting' },
+      { label: 'Digital Transformation Consulting', href: '/services/digital-transformation' },
       { label: 'Web & Mobile Development', href: '/services/web-mobile-development' },
       { label: 'AI Integration & Automation', href: '/services/ai-automation' },
     ],
@@ -357,9 +357,9 @@ export const INDUSTRIES_DATA: IndustryItem[] = [
       'Fractional CTO leadership during digital growth',
     ],
     recommendedServices: [
-      { label: 'Fractional CTO & Leadership', href: '/fractional-cto-ireland' },
+      { label: 'Fractional CTO & Leadership', href: '/services/fractional-cto' },
       { label: 'Custom Software Development', href: '/services/custom-software-development' },
-      { label: 'Technology Health Check', href: '/technology-health-check' },
+      { label: 'Technology Health Check', href: '/services/technology-health-check' },
     ],
     relatedCaseStudySlugs: ['vishal-creations', 'nirchal'],
   },
@@ -383,7 +383,7 @@ export const INDUSTRIES_DATA: IndustryItem[] = [
       'Practical AI training through ITWala Academy',
     ],
     recommendedServices: [
-      { label: 'Fractional CTO & Leadership', href: '/fractional-cto-ireland' },
+      { label: 'Fractional CTO & Leadership', href: '/services/fractional-cto' },
       { label: 'AI Integration & Automation', href: '/services/ai-automation' },
       { label: 'ITWala Academy', href: '/academy' },
     ],
@@ -435,7 +435,7 @@ export const INDUSTRIES_DATA: IndustryItem[] = [
       'Architecture reviews and scaling roadmaps',
     ],
     recommendedServices: [
-      { label: 'Fractional CTO & Leadership', href: '/fractional-cto-ireland' },
+      { label: 'Fractional CTO & Leadership', href: '/services/fractional-cto' },
       { label: 'Product & MVP Development', href: '/services/product-development' },
       { label: 'Technology Strategy', href: '/services/technology-strategy' },
     ],
@@ -461,7 +461,7 @@ export const INDUSTRIES_DATA: IndustryItem[] = [
       'Reliable cloud hosting, maintenance, and practical handover support',
     ],
     recommendedServices: [
-      { label: 'Digital Transformation Consulting', href: '/digital-transformation-consulting' },
+      { label: 'Digital Transformation Consulting', href: '/services/digital-transformation' },
       { label: 'Web & Mobile Development', href: '/services/web-mobile-development' },
       { label: 'Managed Application Support', href: '/services/managed-application-support' },
     ],
@@ -744,14 +744,14 @@ export const BUSINESS_CHALLENGES = [
     title: 'We need technology leadership',
     description: 'Get senior CTO-level strategy, vendor oversight, and board-ready guidance without a full-time hire.',
     cta: 'Explore Fractional CTO',
-    href: '/fractional-cto-ireland',
+    href: '/services/fractional-cto',
     arm: 'Consulting',
   },
   {
     title: 'Our business operations are too manual',
     description: 'Replace spreadsheets and disconnected tools with automated workflows, integrations, and practical AI.',
     cta: 'Explore Transformation',
-    href: '/digital-transformation-consulting',
+    href: '/services/digital-transformation',
     arm: 'Consulting',
   },
   {
@@ -779,7 +779,7 @@ export const BUSINESS_CHALLENGES = [
     title: 'We need clarity on systems, risk & IT spend',
     description: 'Get an independent 1 to 2 week assessment of applications, vendors, security posture, and quick wins.',
     cta: 'Request a Health Check',
-    href: '/technology-health-check',
+    href: '/services/technology-health-check',
     arm: 'Consulting',
   },
 ];
@@ -789,7 +789,7 @@ export const DEFAULT_MANAGED_SERVICES: ManagedServiceItem[] = [
     id: 'fractional-cto',
     title: 'Fractional CTO & Technology Leadership',
     category: 'consulting',
-    href: '/fractional-cto-ireland',
+    href: '/services/fractional-cto',
     description: 'Senior executive technology leadership, governance, vendor oversight, and board reporting without a full-time CTO hire.',
     highlights: ['Technology strategy & roadmap', 'Vendor & engineering oversight', 'Risk & budget governance'],
     pricingHint: '€1,500 to €6,000 / mo',
@@ -800,7 +800,7 @@ export const DEFAULT_MANAGED_SERVICES: ManagedServiceItem[] = [
     id: 'digital-transformation',
     title: 'Digital Transformation Consulting',
     category: 'consulting',
-    href: '/digital-transformation-consulting',
+    href: '/services/digital-transformation',
     description: 'Modernise legacy systems, integrate business applications, and transform operations with ITWala Transform360™.',
     highlights: ['Process & operating model change', 'Legacy modernisation', 'AI & workflow automation'],
     pricingHint: '€15,000 to €40,000+',
@@ -833,7 +833,7 @@ export const DEFAULT_MANAGED_SERVICES: ManagedServiceItem[] = [
     id: 'technology-health-check',
     title: 'Technology Health Check',
     category: 'consulting',
-    href: '/technology-health-check',
+    href: '/services/technology-health-check',
     description: 'Focused 1 to 2 week independent diagnostic review of systems, vendors, processes, risks, and quick-win opportunities.',
     highlights: ['Stakeholder & vendor reviews', 'Risk & opportunity register', 'Prioritised 90-day actions'],
     pricingHint: '€2,000 to €4,000',

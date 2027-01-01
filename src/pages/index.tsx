@@ -25,10 +25,10 @@ interface HomeProps {
 const DEFAULT_SEO = {
   hero: { title: '', subtitle: '' },
   seo: {
-    metaTitle: 'ITWala | Technology Consulting, Product Development & AI Academy',
-    metaDescription: 'Technology leadership, Fractional CTO advisory, digital transformation, custom software development, and practical AI education across Ireland, UK, and India.',
+    metaTitle: 'ITWala | Fractional CTO & Software Delivery for SMEs',
+    metaDescription: 'Senior technology leadership and delivery for Irish, UK and europe SMEs: fractional CTO, technology health checks, custom software and AI automation.',
     keywords: 'Fractional CTO Ireland, digital transformation consulting, custom software development, AI academy, AI courses',
-    ogImage: 'https://it-wala.com/images/IT - WALA_logo (1).png',
+    ogImage: 'https://it-wala.com/images/itwala-logo.png',
   },
 };
 
@@ -43,7 +43,7 @@ const Home: NextPage<HomeProps> = ({ initialCountry }) => {
         description={seo.metaDescription}
         keywords={seo.keywords}
         canonicalUrl="https://it-wala.com"
-        ogImage={seo.ogImage || "https://it-wala.com/images/IT - WALA_logo (1).png"}
+        ogImage={seo.ogImage || "https://it-wala.com/images/itwala-logo.png"}
       />
       <Head>
         
@@ -64,7 +64,7 @@ const Home: NextPage<HomeProps> = ({ initialCountry }) => {
             "publisher": {
               "@type": "Organization",
               "name": "ITWala",
-              "logo": "https://it-wala.com/images/IT - WALA_logo (1).png"
+              "logo": "https://it-wala.com/images/itwala-logo.png"
             },
             "about": [
               {

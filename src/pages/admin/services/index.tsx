@@ -481,7 +481,7 @@ const AdminServicesPage: NextPage = () => {
                         value={formData.href}
                         onChange={(e) => setFormData({ ...formData, href: e.target.value })}
                         className="w-full px-3 py-2 border border-gray-300 rounded-lg"
-                        placeholder="/fractional-cto-ireland"
+                        placeholder="/services/fractional-cto"
                       />
                     </div>
 

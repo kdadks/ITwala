@@ -12,15 +12,15 @@ import { useCMSData } from '@/lib/cms';
 
 const DEFAULT_PORTFOLIO_CMS = {
   hero: {
-    badge: 'Our Work · Projects Delivered',
+    badge: 'Our Work · 14 Projects & Products',
     title: 'Our Success Stories',
     subtitle: 'Transforming ideas into digital excellence',
     primaryCtaText: 'Featured Projects',
   },
   seo: {
-    metaTitle: 'Our Portfolio - Successful Projects & Client Success Stories | ITWala',
-    metaDescription: 'Explore ITWala portfolio of 50+ successful projects across travel, healthcare, e-commerce, AI, and education.',
-    keywords: 'web development portfolio, successful projects, client case studies',
+    metaTitle: 'Portfolio: Client Work & Our Products | ITWala',
+    metaDescription: '14 projects and products across 7 industries — client work clearly separated from the products ITWala builds and operates.',
+    keywords: 'web development portfolio, client case studies, owned digital products',
     ogImage: '',
   },
 };
@@ -28,13 +28,13 @@ const DEFAULT_PORTFOLIO_CMS = {
 const defaultSettings = {
   page_title: 'Our Success Stories',
   page_subtitle: 'Transforming ideas into digital excellence',
-  tagline: 'trusted by 50+ businesses worldwide',
-  breadcrumb_label: 'Our Work · {count}+ Projects Delivered',
+  tagline: 'Client work and products we own — clearly labelled.',
+  breadcrumb_label: 'Our Work · 14 Projects & Products',
   metrics: [
-    { value: '10K+', label: 'Active Users' },
-    { value: '95%', label: 'Client Satisfaction' },
-    { value: '10+', label: 'Projects Delivered' },
-    { value: '7', label: 'Industries Served' }
+    { value: '14', label: 'Projects & products' },
+    { value: '7', label: 'Named clients' },
+    { value: '5', label: 'Products we own & operate' },
+    { value: '7', label: 'Industries served' }
   ],
   featured_section_title: 'Featured Projects',
   featured_section_subtitle: 'Real solutions, real impact. Filter by category to explore our work.'
@@ -266,35 +266,9 @@ const Portfolio: NextPage<PortfolioProps> = ({ initialProjects, initialSettings 
         ogImage={seo.ogImage}
       />
       <Head>
-        <title>Our Portfolio - Successful Projects & Client Success Stories | ITWala</title>
-        <meta name="description" content="Explore ITWala's portfolio of 50+ successful projects across travel, healthcare, e-commerce, AI, and education. Real results: 10,000+ active users, 95% client satisfaction, innovative digital solutions." />
-        <meta name="keywords" content="web development portfolio, successful projects, client case studies, travel app development, healthcare solutions, e-commerce platforms, AI tools, education platforms, digital transformation success stories, custom software examples" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-        <link rel="canonical" href="https://it-wala.com/portfolio" />
-
         {/* Performance & Core Web Vitals Optimization */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-
-        {/* Additional SEO Meta Tags */}
-        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-        <meta name="author" content="ITWala" />
-        <meta httpEquiv="content-language" content="en-US" />
-
-        {/* Open Graph */}
-        <meta property="og:title" content="Our Portfolio - 50+ Successful Projects | ITWala" />
-        <meta property="og:description" content="Showcasing innovative digital solutions: Travel apps with 10,000+ users, healthcare platforms, AI tools, e-commerce sites. 95% client satisfaction, proven results." />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://it-wala.com/portfolio" />
-        <meta property="og:image" content="https://it-wala.com/images/IT - WALA_logo (1).png" />
-
-        {/* Twitter Card */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="ITWala Portfolio - Successful Digital Solutions" />
-        <meta name="twitter:description" content="50+ successful projects: Travel, Healthcare, AI, E-commerce. 10,000+ users, 95% satisfaction. Real innovation, real results." />
-        <meta name="twitter:image" content="https://it-wala.com/images/IT - WALA_logo (1).png" />
 
         {/* Enhanced Schema.org for 2026 SEO & AI Citations */}
         <script type="application/ld+json">
@@ -304,8 +278,8 @@ const Portfolio: NextPage<PortfolioProps> = ({ initialProjects, initialSettings 
               {
                 "@type": "CollectionPage",
                 "@id": "https://it-wala.com/portfolio#webpage",
-                "name": "ITWala Portfolio - 50+ Successful Digital Projects",
-                "description": "Portfolio of successful digital solutions across Travel, Healthcare, E-commerce, AI, and Education. 100,000+ active users, 95% client satisfaction.",
+                "name": "ITWala Portfolio - 14 Projects & Products",
+                "description": "14 projects and products in our portfolio across 7 industries, including 7 named client organisations across Ireland, the UK and India, and 5 products we build and operate.",
                 "url": "https://it-wala.com/portfolio",
                 "isPartOf": {
                   "@id": "https://it-wala.com/#website"
@@ -315,14 +289,14 @@ const Portfolio: NextPage<PortfolioProps> = ({ initialProjects, initialSettings 
                 },
                 "primaryImageOfPage": {
                   "@type": "ImageObject",
-                  "url": "https://it-wala.com/images/IT - WALA_logo (1).png"
+                  "url": "https://it-wala.com/images/itwala-logo.png"
                 }
               },
               {
                 "@type": "ItemList",
                 "@id": "https://it-wala.com/portfolio#projectlist",
                 "name": "Featured Projects",
-                "description": "Collection of 50+ successful digital transformation projects",
+                "description": "Client work and products we own across 7 industries",
                 "numberOfItems": 10,
                 "itemListElement": [
                   {
@@ -459,7 +433,7 @@ const Portfolio: NextPage<PortfolioProps> = ({ initialProjects, initialSettings 
                     "name": "Adamstown.info",
                     "description": "Built-and-owned digital property by ITWala covering the Adamstown area. Full-stack product owned and operated in-house.",
                     "url": "https://www.adamstown.info",
-                    "image": "https://it-wala.com/images/IT - WALA_logo (1).png",
+                    "image": "https://it-wala.com/images/itwala-logo.png",
                     "creator": {
                       "@id": "https://it-wala.com/#organization"
                     },
@@ -475,7 +449,7 @@ const Portfolio: NextPage<PortfolioProps> = ({ initialProjects, initialSettings 
                     "name": "UK Knee & Sports Injury Clinic",
                     "description": "SEO Improvement Program for a leading UK Knee Surgeon and sports injury clinic. Boosted organic rankings and patient enquiry volume.",
                     "url": "https://www.ukkneeandsportsinjuryclinic.co.uk/",
-                    "image": "https://it-wala.com/images/IT - WALA_logo (1).png",
+                    "image": "https://it-wala.com/images/itwala-logo.png",
                     "creator": {
                       "@id": "https://it-wala.com/#organization"
                     },
@@ -488,35 +462,6 @@ const Portfolio: NextPage<PortfolioProps> = ({ initialProjects, initialSettings 
                 ]
               },
               {
-                "@type": "Organization",
-                "@id": "https://it-wala.com/#organization",
-                "name": "ITWala",
-                "legalName": "ITWala Academy",
-                "url": "https://it-wala.com",
-                "logo": {
-                  "@type": "ImageObject",
-                  "url": "https://it-wala.com/images/IT - WALA_logo (1).png",
-                  "width": 250,
-                  "height": 60
-                },
-                "description": "Leading digital transformation agency delivering innovative web and mobile solutions across multiple industries",
-                "aggregateRating": {
-                  "@type": "AggregateRating",
-                  "ratingValue": "4.95",
-                  "reviewCount": "50",
-                  "bestRating": "5",
-                  "worstRating": "1"
-                },
-                "address": {
-                  "@type": "PostalAddress",
-                  "addressCountry": "IN"
-                },
-                "numberOfEmployees": {
-                  "@type": "QuantitativeValue",
-                  "value": "20"
-                }
-              },
-              {
                 "@type": "FAQPage",
                 "@id": "https://it-wala.com/portfolio#faq",
                 "mainEntity": [
@@ -525,7 +470,7 @@ const Portfolio: NextPage<PortfolioProps> = ({ initialProjects, initialSettings 
                     "name": "What industries does ITWala serve?",
                     "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "ITWala serves 7+ industries including Travel, Healthcare, E-commerce, Artificial Intelligence, Education & Wellness, Manufacturing, and Retail. We have successfully delivered 50+ projects with 100,000+ active users across all platforms and maintain a 95% client satisfaction rate."
+                      "text": "ITWala serves 7 industries including Travel, Healthcare, E-commerce, Artificial Intelligence, Education & Wellness, Manufacturing, and Retail, with 14 projects and products across Ireland, the UK and India."
                     }
                   },
                   {
@@ -538,18 +483,26 @@ const Portfolio: NextPage<PortfolioProps> = ({ initialProjects, initialSettings 
                   },
                   {
                     "@type": "Question",
-                    "name": "How many successful projects has ITWala completed?",
+                    "name": "How many projects has ITWala delivered?",
                     "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "ITWala has successfully completed 50+ projects serving over 100,000 active users. Our portfolio includes travel apps with 10,000+ users, healthcare platforms serving 2,000+ patients, AI tools with 50,000+ monthly visitors, and e-commerce sites processing 200+ daily orders."
+                      "text": "Our public portfolio includes 14 projects and products across 7 industries: 7 named client organisations in Ireland, the UK and India, and 5 products that ITWala builds and operates."
                     }
                   },
                   {
                     "@type": "Question",
-                    "name": "What is ITWala's client satisfaction rate?",
+                    "name": "Who are ITWala's clients?",
                     "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "ITWala maintains a 95% client satisfaction rate with a 4.95/5 average rating. Our projects consistently deliver measurable results including increased user engagement, higher conversion rates, and improved business outcomes."
+                      "text": "Named client organisations include KH Therapy and Seamus Foy & Sons (Ireland), UK Knee & Sports Injury Clinic (United Kingdom), eYogi Gurukul and Hindu Association of Ireland (Irish registered charities), Vishal Creations and Pandit Rajesh Joshi. We also build and operate our own products, including RaahiRides, Ayuh Clinic, Nirchal, How2doAI and Adamstown.info."
+                    }
+                  },
+                  {
+                    "@type": "Question",
+                    "name": "Does ITWala build its own products as well as client work?",
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": "Yes. Alongside client engagements for 7 named client organisations across Ireland, the UK and India, ITWala builds and operates 5 products of its own. Both client work and owned products are clearly labelled in our portfolio."
                     }
                   }
                 ]
@@ -909,19 +862,13 @@ const Portfolio: NextPage<PortfolioProps> = ({ initialProjects, initialSettings 
                     <div className="flex items-start gap-3">
                       <div className="w-2 h-2 rounded-full bg-primary-600 mt-2 flex-shrink-0"></div>
                       <p className="text-gray-700 leading-relaxed">
-                        <strong className="text-gray-900">50+ projects delivered</strong> across 7 industries including Travel, Healthcare, E-commerce, AI, Education, Manufacturing, and Retail
+                        <strong className="text-gray-900">14 projects and products</strong> in our portfolio across <strong className="text-gray-900">7 industries</strong> served
                       </p>
                     </div>
                     <div className="flex items-start gap-3">
                       <div className="w-2 h-2 rounded-full bg-primary-600 mt-2 flex-shrink-0"></div>
                       <p className="text-gray-700 leading-relaxed">
-                        <strong className="text-gray-900">10,000+ active users</strong> across all platforms with proven engagement and satisfaction metrics
-                      </p>
-                    </div>
-                    <div className="flex items-start gap-3">
-                      <div className="w-2 h-2 rounded-full bg-primary-600 mt-2 flex-shrink-0"></div>
-                      <p className="text-gray-700 leading-relaxed">
-                        <strong className="text-gray-900">95% client satisfaction rate</strong> with 4.95/5 average rating from successful project deliveries
+                        <strong className="text-gray-900">5 products we build and operate</strong> alongside <strong className="text-gray-900">7 named client organisations</strong> across Ireland, the UK and India
                       </p>
                     </div>
                   </div>

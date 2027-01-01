@@ -1,16 +1,27 @@
 import { NextPage } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useSupabaseClient } from '@supabase/auth-helpers-react';
 import { ArrowRight, ExternalLink, Quote } from 'lucide-react';
 import SEOHead from '@/components/seo/SEOHead';
 import { CASE_STUDIES_DATA, CaseStudyItem } from '@/data/consultingData';
+import { trackEvent } from '@/utils/analytics';
 
 const CaseStudiesPage: NextPage = () => {
   const supabase = useSupabaseClient();
   const [caseStudies, setCaseStudies] = useState<CaseStudyItem[]>(CASE_STUDIES_DATA);
   const [category, setCategory] = useState('All');
+  const viewedRef = useRef(false);
+
+  useEffect(() => {
+    if (viewedRef.current) return;
+    viewedRef.current = true;
+    trackEvent(supabase, 'case_study_view', {
+      page_path: '/case-studies',
+      category: 'All',
+    });
+  }, [supabase]);
 
   useEffect(() => {
     let active = true;
@@ -64,13 +75,34 @@ const CaseStudiesPage: NextPage = () => {
       ? caseStudies
       : caseStudies.filter((cs) => cs.category === category);
 
+  const caseStudiesSchema = {
+    '@context': 'https://schema.org',
+    '@graph': caseStudies.map((cs) => ({
+      '@type': 'CreativeWork',
+      '@id': `https://it-wala.com/case-studies#${cs.slug}`,
+      name: cs.title,
+      headline: cs.title,
+      description: cs.solution,
+      about: {
+        '@type': 'Thing',
+        name: `${cs.client} — ${cs.industry}`,
+      },
+      creator: {
+        '@id': 'https://it-wala.com/#organization',
+      },
+      url: `https://it-wala.com/case-studies#${cs.slug}`,
+      ...(cs.technologies?.length ? { keywords: cs.technologies.join(', ') } : {}),
+    })),
+  };
+
   return (
     <>
       <SEOHead
-        title="Case Studies | Client Outcomes & Delivery Proof | ITWala"
-        description="Verified client case studies across healthcare, manufacturing, AI, e-commerce, and mobility, showing challenge, solution, approach, and measurable outcomes."
+        title="Client Case Studies | ITWala"
+        description="Real technology outcomes for clients in Ireland, the UK and India, plus the products we build and operate ourselves."
         keywords="ITWala case studies, client outcomes, software delivery examples, digital transformation case studies"
         canonicalUrl="https://it-wala.com/case-studies"
+        schema={caseStudiesSchema}
       />
       <main>
         <section className="relative overflow-hidden bg-white border-b border-gray-100">
@@ -106,7 +138,13 @@ const CaseStudiesPage: NextPage = () => {
                 <button
                   key={cat}
                   type="button"
-                  onClick={() => setCategory(cat)}
+                  onClick={() => {
+                    setCategory(cat);
+                    trackEvent(supabase, 'case_study_view', {
+                      page_path: '/case-studies',
+                      category: cat,
+                    });
+                  }}
                   className={`px-4 py-2 rounded-full text-sm font-semibold transition-all ${
                     category === cat
                       ? 'bg-gradient-to-r from-primary-600 to-secondary-600 text-white shadow-sm'

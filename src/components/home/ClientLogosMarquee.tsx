@@ -74,7 +74,7 @@ const ClientLogosMarquee = () => {
         <div className="flex items-center justify-center gap-3">
           <div className="h-px w-8 bg-primary-500/40" />
           <p className="text-[11px] font-semibold tracking-[0.2em] uppercase text-primary-600/80 text-center">
-            Trusted by Businesses Worldwide
+            Selected client work and products we operate
           </p>
           <div className="h-px w-8 bg-primary-500/40" />
         </div>

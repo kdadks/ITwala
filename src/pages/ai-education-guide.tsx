@@ -2,25 +2,20 @@ import { NextPage } from 'next';
 import Head from 'next/head';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
+import SEOHead from '@/components/seo/SEOHead';
 import AIEducationFAQ from '@/components/seo/AIEducationFAQ';
 
 const AIEducationGuide: NextPage = () => {
   return (
     <>
+      <SEOHead
+        title="Where to Learn AI: Complete Guide | ITWala"
+        description="Complete guide to free AI education, crash courses, and AI courses for beginners and professionals, plus practical career paths."
+        keywords="where to learn AI, free AI education, AI crash course, AI courses for beginners, AI courses for professionals"
+        canonicalUrl="https://it-wala.com/ai-education-guide"
+        ogType="article"
+      />
       <Head>
-        <title>Where to Learn AI: Complete Education Guide 2025 - ITwala</title>
-        <meta name="description" content="Where to learn AI in 2025: a complete guide to free AI education, an AI crash course, and AI courses for beginners and professionals, plus career paths." />
-        <meta name="keywords" content="where to learn AI, where to learn AI courses, free AI education, AI crash course, AI courses for beginners, AI courses for professionals, AI education guide, artificial intelligence learning path, machine learning courses 2025, AI career guide, best AI education platform, artificial intelligence training, AI skills development, machine learning bootcamp, data science education, AI certification guide" />
-        <meta property="og:title" content="Where to Learn AI: Complete Education Guide 2025 | ITWala Academy" />
-        <meta property="og:description" content="A complete guide to where to learn AI in 2025 — free AI education resources, an AI crash course, and AI courses for beginners and professionals." />
-        <meta property="og:type" content="article" />
-        <meta property="og:url" content="https://it-wala.com/ai-education-guide" />
-        <meta property="og:image" content="https://it-wala.com/images/IT - WALA_logo (1).png" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Where to Learn AI: Complete Guide 2025" />
-        <meta name="twitter:description" content="Free AI education, an AI crash course, and AI courses for beginners and professionals, plus career paths for 2025." />
-        <link rel="canonical" href="https://it-wala.com/ai-education-guide" />
-        
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
@@ -34,12 +29,12 @@ const AIEducationGuide: NextPage = () => {
             "publisher": {
               "@type": "EducationalOrganization",
               "name": "ITWala Academy",
-              "logo": "https://it-wala.com/images/IT - WALA_logo (1).png"
+              "logo": "https://it-wala.com/images/itwala-logo.png"
             },
             "datePublished": "2025-01-01",
             "dateModified": new Date().toISOString(),
             "mainEntityOfPage": "https://it-wala.com/ai-education-guide",
-            "image": "https://it-wala.com/images/IT - WALA_logo (1).png",
+            "image": "https://it-wala.com/images/itwala-logo.png",
             "about": [
               "AI Education",
               "Artificial Intelligence Learning",

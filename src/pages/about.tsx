@@ -26,9 +26,9 @@ const DEFAULT_ABOUT_CMS = {
     primaryCtaLink: '#our-story',
   },
   seo: {
-    metaTitle: 'About ITWala | 100+ Years Enterprise IT Transformation Leadership',
+    metaTitle: 'About ITWala | Leadership, Delivery Model & Story',
     metaDescription:
-      'ITWala combines approximately 100+ years of collective leadership experience in large enterprise-scale IT transformation across Technology Consulting, Product Development, and AI Academy.',
+      'Who we are, how we work and where our teams are based: Ireland and UK client leadership with delivery in India',
     keywords:
       'About ITWala, enterprise IT transformation leadership, Fractional CTO Ireland, product development, AI academy',
     ogImage: '',
@@ -41,7 +41,7 @@ const BUSINESS_ARMS = [
     title: 'Technology Consulting',
     description:
       'Fractional CTO leadership, digital transformation, technology strategy, health checks, and programme recovery backed by the ITWala Transform360™ framework.',
-    href: '/fractional-cto-ireland',
+    href: '/services/fractional-cto',
     cta: 'Explore Consulting',
     accentBg: 'bg-primary-50',
     accentText: 'text-primary-600',
@@ -267,7 +267,7 @@ const About: NextPage = () => {
               >
                 <div className="relative h-[280px] sm:h-[340px] rounded-2xl overflow-hidden bg-gray-50 border border-gray-200 shadow-sm p-6">
                   <Image
-                    src={cmsData.our_story?.image || '/images/IT - WALA_logo (1).png'}
+                    src={cmsData.our_story?.image || '/images/itwala-logo.png'}
                     alt="ITWala"
                     fill
                     className="object-contain p-6"

@@ -1,4 +1,3 @@
-import { NextPage } from 'next';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, ShieldAlert, Compass } from 'lucide-react';
 import SEOHead from '@/components/seo/SEOHead';
@@ -20,13 +19,26 @@ const RECOVERY_ITEMS = [
   'Executive reporting & delivery assurance',
 ];
 
-const TechnologyStrategyRecoveryPage: NextPage = () => (
+interface StrategyRecoveryContentProps {
+  seoTitle: string;
+  seoDescription: string;
+  canonicalUrl: string;
+  schema?: object;
+}
+
+const StrategyRecoveryContent: React.FC<StrategyRecoveryContentProps> = ({
+  seoTitle,
+  seoDescription,
+  canonicalUrl,
+  schema,
+}) => (
   <>
     <SEOHead
-      title="Technology Strategy & Programme Recovery | ITWala"
-      description="Architecture assessments, technology roadmaps, programme recovery, and delivery assurance to get critical initiatives back on track."
+      title={seoTitle}
+      description={seoDescription}
       keywords="IT Programme Recovery, Technology Strategy Consulting, Delivery Assurance, Architecture Assessment Ireland"
-      canonicalUrl="https://it-wala.com/technology-strategy-programme-recovery"
+      canonicalUrl={canonicalUrl}
+      schema={schema}
     />
     <main>
       <section className="relative overflow-hidden bg-white border-b border-gray-100">
@@ -47,17 +59,17 @@ const TechnologyStrategyRecoveryPage: NextPage = () => (
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
-                href="/book-consultation?service=Programme+Recovery"
+                href="/services/technology-health-check"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-primary-600 to-secondary-600 text-white font-semibold text-sm shadow-md hover:shadow-lg transition-all"
               >
-                Discuss Your Technology Challenge
+                Start with a Technology Health Check
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
-                href="/technology-health-check"
+                href="/book-consultation"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border border-gray-300 bg-white text-gray-800 font-semibold text-sm hover:border-primary-400 transition-colors"
               >
-                Technology Health Check
+                Book a 30-minute scoping call
               </Link>
             </div>
           </div>
@@ -121,4 +133,4 @@ const TechnologyStrategyRecoveryPage: NextPage = () => (
   </>
 );
 
-export default TechnologyStrategyRecoveryPage;
+export default StrategyRecoveryContent;

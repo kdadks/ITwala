@@ -9,6 +9,7 @@ import ContactInfo from '@/components/contact/ContactInfo';
 import Faqs from '@/components/contact/Faqs';
 import SEOHead from '@/components/seo/SEOHead';
 import { useCMSData } from '@/lib/cms';
+import { captureUtmParams, getStoredUtmParams, UtmParams } from '@/utils/utm';
 
 const consultingServices = [
   "AI Powered Solutions",
@@ -37,8 +38,8 @@ const DEFAULT_CONTACT_CMS = {
     subtitle: 'Have questions about our courses or software consulting? Our experts are ready to help.',
   },
   seo: {
-    metaTitle: 'Contact ITwala - AI Academy & Web Development Consulting',
-    metaDescription: 'Get in touch with ITwala for AI education support, AI course guidance, web development, and IT consulting services.',
+    metaTitle: 'Contact ITWala | Dublin, London, Bengaluru & Lucknow',
+    metaDescription: 'Talk to ITWala about fractional CTO advisory, a technology health check or a software project. Email or book a 30-minute call.',
     keywords: 'contact ITwala, AI academy support, AI course guidance, web development consulting, IT consulting contact',
     ogImage: '',
   },
@@ -53,8 +54,13 @@ const Contact: NextPage = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [selectedService, setSelectedService] = useState('');
   const [courseOptions, setCourseOptions] = useState<string[]>([]);
+  const [utmParams, setUtmParams] = useState<UtmParams>({});
   const { register, handleSubmit, reset, setValue, formState: { errors }, watch } = useForm<ContactFormData>();
   const watchService = watch('service', selectedService);
+
+  useEffect(() => {
+    setUtmParams(captureUtmParams());
+  }, [router.asPath]);
 
   useEffect(() => {
     if (!router.isReady) return;
@@ -103,10 +109,18 @@ const Contact: NextPage = () => {
     setIsSubmitting(true);
     
     try {
+      const storedUtm = getStoredUtmParams();
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        body: JSON.stringify({
+          ...data,
+          sourcePage: '/contact',
+          formType: 'contact',
+          utmSource: storedUtm.utm_source || utmParams.utm_source,
+          utmMedium: storedUtm.utm_medium || utmParams.utm_medium,
+          utmCampaign: storedUtm.utm_campaign || utmParams.utm_campaign,
+        }),
       });
 
       if (response.ok) {
@@ -173,6 +187,11 @@ const Contact: NextPage = () => {
                   <h2 className="text-2xl font-bold text-gray-900 mb-6">Send us a message</h2>
                   
                   <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+                    {/* Hidden UTM attribution fields */}
+                    <input type="hidden" name="utm_source" value={utmParams.utm_source || ''} />
+                    <input type="hidden" name="utm_medium" value={utmParams.utm_medium || ''} />
+                    <input type="hidden" name="utm_campaign" value={utmParams.utm_campaign || ''} />
+
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div>
                         <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">Full Name *</label>

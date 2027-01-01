@@ -9,16 +9,55 @@ interface IndustryDetailProps {
   industry: IndustryItem;
 }
 
+const INDUSTRY_SEO: Record<string, { title: string; description: string }> = {
+  healthcare: {
+    title: 'Technology for Healthcare & Clinics | ITWala',
+    description:
+      'Booking, patient management, payments, invoicing, SEO and AI automation for clinics and healthcare providers in Ireland and the UK.',
+  },
+  construction: {
+    title: 'Technology for Construction & Field Services | ITWala',
+    description:
+      'Websites, mobile coordination, quoting, dispatch visibility and programme assurance for construction and field-service firms.',
+  },
+  'professional-services': {
+    title: 'Technology for Professional Services | ITWala',
+    description:
+      'Workflow automation, client portals and AI assistants for advisory, legal, accounting and other professional-service firms.',
+  },
+  'manufacturing-distribution': {
+    title: 'Technology for Manufacturing & Distribution | ITWala',
+    description:
+      'B2B ordering portals, catalogue platforms, integrations and workflow automation for manufacturers and distributors.',
+  },
+  charity: {
+    title: 'Digital Platforms for Charities | ITWala',
+    description:
+      'Accessible, low-maintenance websites, booking, payments and member platforms for registered charities in Ireland.',
+  },
+  education: {
+    title: 'Technology for Education & EdTech | ITWala',
+    description:
+      'Custom LMS platforms, live classrooms, assessments, payments and student portals for education providers.',
+  },
+  startups: {
+    title: 'Technology for Startups & Scale-ups | ITWala',
+    description:
+      'Product strategy, MVP delivery, fractional CTO guidance and AI integration for founders and growing tech businesses.',
+  },
+};
+
 const IndustryDetailPage: NextPage<IndustryDetailProps> = ({ industry }) => {
   const relatedCases = CASE_STUDIES_DATA.filter((cs) =>
     industry.relatedCaseStudySlugs.includes(cs.slug)
   );
+  const seo = INDUSTRY_SEO[industry.slug];
 
   return (
     <>
       <SEOHead
-        title={`${industry.name} Technology Solutions | ITWala`}
-        description={industry.description}
+        title={seo?.title || `${industry.name} | ITWala`}
+        description={seo?.description || industry.description.slice(0, 155)}
         keywords={`${industry.name}, digital transformation, custom software, Fractional CTO Ireland`}
         canonicalUrl={`https://it-wala.com/industries/${industry.slug}`}
       />

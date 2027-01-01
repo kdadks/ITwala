@@ -37,7 +37,7 @@ const ICON_MAP: Record<string, React.ReactNode> = {
 const defaultAdvantages: AdvantageItem[] = [
   {
     title: "Proven Expertise",
-    description: "Over 10 years of experience delivering successful IT solutions across diverse industries with a track record of 20+ completed projects.",
+    description: "14 projects and products delivered across 7 industries for 7 named client organisations across Ireland, the UK and India.",
     icon: <FaAward className="w-6 h-6" />,
     color: "text-yellow-600",
     bgColor: "bg-yellow-100"
@@ -157,69 +157,39 @@ const WhyChooseUs: React.FC<WhyChooseUsProps> = ({ whyChooseData }) => {
           transition={{ duration: 0.5, delay: 0.8 }}
           className="mt-20 bg-gradient-to-br from-primary-50 to-secondary-50 rounded-3xl p-8 md:p-12"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h3 className="text-3xl font-bold text-gray-900 mb-6">
-                Your Success is Our Priority
-              </h3>
-              <p className="text-lg text-gray-700 mb-6">
-                      At ITWala, we don&apos;t just deliver projects – we deliver outcomes. Our client-centric approach ensures that every solution we build directly contributes to your business objectives and long-term success.
-              </p>
-              <div className="space-y-4">
-                <div className="flex items-start">
-                  <svg className="w-6 h-6 text-primary-500 mr-3 mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                  </svg>
-                  <div>
-                    <h4 className="font-semibold text-gray-900">Dedicated Project Management</h4>
-                    <p className="text-gray-600">Assigned project managers ensure seamless communication and timely delivery</p>
-                  </div>
-                </div>
-                <div className="flex items-start">
-                  <svg className="w-6 h-6 text-primary-500 mr-3 mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                  </svg>
-                  <div>
-                    <h4 className="font-semibold text-gray-900">Transparent Communication</h4>
-                    <p className="text-gray-600">Regular updates and clear reporting keep you informed at every step</p>
-                  </div>
-                </div>
-                <div className="flex items-start">
-                  <svg className="w-6 h-6 text-primary-500 mr-3 mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                  </svg>
-                  <div>
-                    <h4 className="font-semibold text-gray-900">Post-Launch Support</h4>
-                    <p className="text-gray-600">Comprehensive maintenance and support services beyond project completion</p>
-                  </div>
+          <div className="max-w-3xl">
+            <h3 className="text-3xl font-bold text-gray-900 mb-6">
+              Your Success is Our Priority
+            </h3>
+            <p className="text-lg text-gray-700 mb-6">
+              At ITWala, we don&apos;t just deliver projects – we deliver outcomes. Our client-centric approach ensures that every solution we build directly contributes to your business objectives and long-term success.
+            </p>
+            <div className="space-y-4">
+              <div className="flex items-start">
+                <svg className="w-6 h-6 text-primary-500 mr-3 mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                </svg>
+                <div>
+                  <h4 className="font-semibold text-gray-900">Dedicated Project Management</h4>
+                  <p className="text-gray-600">Assigned project managers ensure seamless communication and timely delivery</p>
                 </div>
               </div>
-            </div>
-            
-            <div className="relative">
-              <div className="bg-white rounded-2xl p-8 shadow-xl">
-                <div className="text-center">
-                  <div className="text-4xl font-bold text-primary-600 mb-2">98%</div>
-                  <div className="text-gray-600 mb-6">Client Satisfaction Rate</div>
-                  
-                  <div className="grid grid-cols-2 gap-4 text-center">
-                    <div>
-                      <div className="text-2xl font-bold text-secondary-600">20+</div>
-                      <div className="text-sm text-gray-600">Projects Delivered</div>
-                    </div>
-                    <div>
-                      <div className="text-2xl font-bold text-accent-600">24/7</div>
-                      <div className="text-sm text-gray-600">Support Available</div>
-                    </div>
-                    <div>
-                      <div className="text-2xl font-bold text-primary-600">50+</div>
-                      <div className="text-sm text-gray-600">Expert Consultants</div>
-                    </div>
-                    <div>
-                      <div className="text-2xl font-bold text-secondary-600">10+</div>
-                      <div className="text-sm text-gray-600">Years Experience</div>
-                    </div>
-                  </div>
+              <div className="flex items-start">
+                <svg className="w-6 h-6 text-primary-500 mr-3 mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                </svg>
+                <div>
+                  <h4 className="font-semibold text-gray-900">Transparent Communication</h4>
+                  <p className="text-gray-600">Regular updates and clear reporting keep you informed at every step</p>
+                </div>
+              </div>
+              <div className="flex items-start">
+                <svg className="w-6 h-6 text-primary-500 mr-3 mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                </svg>
+                <div>
+                  <h4 className="font-semibold text-gray-900">Post-Launch Support</h4>
+                  <p className="text-gray-600">Comprehensive maintenance and support services beyond project completion</p>
                 </div>
               </div>
             </div>

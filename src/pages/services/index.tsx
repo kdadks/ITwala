@@ -58,8 +58,8 @@ const ServicesIndex: NextPage = () => {
   return (
     <>
       <SEOHead
-        title="Services | Technology Consulting & Product Development | ITWala"
-        description="Explore ITWala Technology Consulting (Fractional CTO, Digital Transformation, Health Checks, Programme Recovery) and Project & Product Development services."
+        title="Technology Consulting & Product Development | ITWala"
+        description="Fractional CTO, technology health checks, digital transformation and product engineering for SMEs in Ireland, the UK and India."
         keywords="Technology Consulting Ireland, Fractional CTO, Digital Transformation, Custom Software Development, Product Development, AI Automation"
         canonicalUrl="https://it-wala.com/services"
       />
@@ -90,18 +90,17 @@ const ServicesIndex: NextPage = () => {
               </p>
               <div className="flex flex-wrap gap-3">
                 <Link
-                  href="/book-consultation"
+                  href="/services/technology-health-check"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-sm font-semibold shadow-sm transition-colors"
                 >
-                  Book a Business Technology Review
+                  Start with a Technology Health Check
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
-                  href="/academy"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-accent-300 bg-accent-50 text-accent-700 hover:bg-accent-100 text-sm font-semibold transition-colors"
+                  href="/book-consultation"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-gray-300 bg-white text-gray-800 hover:border-primary-400 hover:text-primary-700 text-sm font-semibold transition-colors"
                 >
-                  <GraduationCap className="w-4 h-4" />
-                  Explore ITWala Academy
+                  Book a 30-minute scoping call
                 </Link>
               </div>
             </motion.div>

@@ -17,7 +17,10 @@ export const contactSchema = z.object({
   preferredContact: z.string().max(100).optional(),
   sourcePage: z.string().max(300).optional(),
   utmSource: z.string().max(150).optional(),
+  utmMedium: z.string().max(150).optional(),
   utmCampaign: z.string().max(150).optional(),
+  formType: z.string().max(100).optional(),
+  marketingConsent: z.boolean().optional(),
 });
 
 export const enrollmentSchema = z.object({

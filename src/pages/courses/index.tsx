@@ -34,8 +34,8 @@ const DEFAULT_COURSES_CMS = {
     subtitle: 'Master artificial intelligence and machine learning with expert-led courses, hands-on projects, and industry certifications.',
   },
   seo: {
-    metaTitle: 'AI Courses for Beginners & Professionals - ITwala Academy',
-    metaDescription: 'Browse AI courses for beginners and professionals at ITwala Academy. Artificial intelligence, machine learning, and data science training with hands-on projects.',
+    metaTitle: 'Courses | ITWala Academy',
+    metaDescription: 'Explore ITWala Academy courses in AI, machine learning, prompt engineering, agentic AI and software development.',
     keywords: 'AI courses for beginners, AI courses for professionals, machine learning training',
     ogImage: '',
   },
@@ -210,14 +210,6 @@ const CoursesPage: NextPage<CoursesPageProps> = ({ initialCountry, initialCountr
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedCategory, selectedLevel, priceRange, sortBy, debouncedSearchQuery, userCountry]);
 
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary-500"></div>
-      </div>
-    );
-  }
-
   return (
     <>
       <SEOHead
@@ -383,7 +375,11 @@ const CoursesPage: NextPage<CoursesPageProps> = ({ initialCountry, initialCountr
                     </div>
                   </div>
 
-                  {courses.length === 0 ? (
+                  {loading ? (
+                    <div className="flex items-center justify-center py-16">
+                      <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-primary-500"></div>
+                    </div>
+                  ) : courses.length === 0 ? (
                     <div className="text-center py-12">
                       <p className="text-gray-500 text-lg">No courses found matching your criteria.</p>
                       <p className="text-gray-400 mt-2">Try adjusting your filters or search terms.</p>

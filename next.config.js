@@ -74,6 +74,26 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: '/fractional-cto-ireland',
+        destination: '/services/fractional-cto',
+        permanent: true,
+      },
+      {
+        source: '/technology-health-check',
+        destination: '/services/technology-health-check',
+        permanent: true,
+      },
+      {
+        source: '/technology-strategy-programme-recovery',
+        destination: '/services/programme-recovery',
+        permanent: true,
+      },
+      {
+        source: '/digital-transformation-consulting',
+        destination: '/services/digital-transformation',
+        permanent: true,
+      },
+      {
         source: '/course/:slug',
         destination: '/courses/:slug',
         permanent: true,

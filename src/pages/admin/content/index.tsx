@@ -83,7 +83,6 @@ const DEFAULT_PAGES_DATA: Record<string, PageContentData> = {
     },
     stats: [
       { value: '500+', label: 'Students Enrolled' },
-      { value: '98%', label: 'Satisfaction Rate' },
       { value: '8+', label: 'Batches Delivered' },
     ],
     features: [
@@ -151,9 +150,9 @@ const DEFAULT_PAGES_DATA: Record<string, PageContentData> = {
   },
   portfolio: {
     hero: {
-      badge: 'Our Work · 50+ Projects Delivered',
+      badge: 'Our Work · 14 Projects & Products',
       title: 'Our Success Stories',
-      subtitle: 'Transforming ideas into digital excellence. Real solutions, real impact across travel, healthcare, e-commerce, and AI.',
+      subtitle: 'Transforming ideas into digital excellence. Client work and products we own — clearly labelled.',
       primaryCtaText: 'Featured Projects',
       primaryCtaLink: '#projects',
       secondaryCtaText: 'Hire Our Team',
@@ -161,15 +160,15 @@ const DEFAULT_PAGES_DATA: Record<string, PageContentData> = {
       accentColor: 'rose',
     },
     stats: [
-      { value: '10K+', label: 'Active Users' },
-      { value: '95%', label: 'Client Satisfaction' },
-      { value: '50+', label: 'Projects Delivered' },
-      { value: '7', label: 'Industries Served' },
+      { value: '14', label: 'Projects & products' },
+      { value: '7', label: 'Named clients' },
+      { value: '5', label: 'Products we own & operate' },
+      { value: '7', label: 'Industries served' },
     ],
     seo: {
-      metaTitle: 'Our Portfolio - Successful Projects & Client Success Stories | ITWala',
-      metaDescription: 'Explore ITWala portfolio of 50+ successful projects across travel, healthcare, e-commerce, AI, and education.',
-      keywords: 'web development portfolio, successful projects, client case studies',
+      metaTitle: 'Our Portfolio - 14 Projects & Products | ITWala',
+      metaDescription: 'Explore ITWala portfolio of 14 projects and products across 7 industries, 7 named client organisations across Ireland, the UK and India, and 5 products we build and operate.',
+      keywords: 'web development portfolio, client case studies, owned digital products',
     },
   },
   about: {
@@ -760,10 +759,10 @@ const ContentManagementPage: NextPage = () => {
                           <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">Tags (comma-separated)</label>
                           <input
                             type="text"
-                            value={Array.isArray((currentPageData.hero as any)?.academyTags) ? (currentPageData.hero as any).academyTags.join(', ') : '500+ Students, 8+ Courses, 80% Job Placement, 20+ Tracks'}
+                            value={Array.isArray((currentPageData.hero as any)?.academyTags) ? (currentPageData.hero as any).academyTags.join(', ') : 'Practical AI Education, Workshops, Internships'}
                             onChange={(e) => updatePageHero({ ...currentPageData.hero, academyTags: e.target.value.split(',').map((t: string) => t.trim()).filter(Boolean) } as any)}
                             className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-                            placeholder="500+ Students, 8+ Courses"
+                            placeholder="Practical AI Education, Workshops, Internships"
                           />
                         </div>
                         <div className="md:col-span-2">
@@ -814,10 +813,10 @@ const ContentManagementPage: NextPage = () => {
                           <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">Tags (comma-separated)</label>
                           <input
                             type="text"
-                            value={Array.isArray((currentPageData.hero as any)?.consultingTags) ? (currentPageData.hero as any).consultingTags.join(', ') : '20+ Projects, 50+ Consultants, 24/7 Support, 98% Satisfaction'}
+                            value={Array.isArray((currentPageData.hero as any)?.consultingTags) ? (currentPageData.hero as any).consultingTags.join(', ') : '7 Named client organisations, 14 Projects & products delivered, 7 Industries served, 3 Markets: Ireland, UK & India'}
                             onChange={(e) => updatePageHero({ ...currentPageData.hero, consultingTags: e.target.value.split(',').map((t: string) => t.trim()).filter(Boolean) } as any)}
                             className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-                            placeholder="20+ Projects, 50+ Consultants"
+                            placeholder="7 Named client organisations, 14 Projects & products delivered"
                           />
                         </div>
                         <div className="md:col-span-2">

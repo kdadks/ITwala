@@ -7,8 +7,8 @@ import { INDUSTRIES_DATA } from '@/data/consultingData';
 const IndustriesIndexPage: NextPage = () => (
   <>
     <SEOHead
-      title="Industries We Serve | ITWala Consulting & Development"
-      description="Explore how ITWala delivers technology leadership, digital transformation, and custom software for healthcare, manufacturing, professional services, construction, and startups."
+      title="Industries We Serve | ITWala"
+      description="Technology solutions for healthcare, manufacturing, professional services, construction, charities, education and startups."
       keywords="IT consulting industries Ireland, healthcare software, manufacturing digital transformation, startup CTO"
       canonicalUrl="https://it-wala.com/industries"
     />

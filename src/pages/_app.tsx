@@ -32,9 +32,14 @@ export default function App({ Component, pageProps, router }: AppProps) {
   const [supabaseClient] = useState(() => createPagesBrowserClient());
   const [sessionConflictResolved, setSessionConflictResolved] = useState(false);
 
-  // Check if current route is an admin route
+  // Check route types
   const isAdminRoute = router.pathname.startsWith('/admin');
   const isAdminLoginRoute = router.pathname === '/admin/login';
+  const requiresSessionGate =
+    router.pathname.startsWith('/admin') ||
+    router.pathname.startsWith('/dashboard') ||
+    router.pathname.startsWith('/profile') ||
+    router.pathname.startsWith('/auth');
 
   useEffect(() => {
     // Check for and clear session conflicts on app start
@@ -72,8 +77,9 @@ export default function App({ Component, pageProps, router }: AppProps) {
     };
   }, [supabaseClient]);
 
-  // Don't render the app until session conflicts are resolved
-  if (!sessionConflictResolved) {
+  // Only block authenticated routes while session conflicts are resolved.
+  // Public marketing pages must render their full content and <Head> on the server.
+  if (requiresSessionGate && !sessionConflictResolved) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <div className="text-center">

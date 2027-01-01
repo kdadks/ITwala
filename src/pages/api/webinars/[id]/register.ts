@@ -308,7 +308,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
       // Logo (always embedded)
       const logoBuffer = readFileSync(
-        join(process.cwd(), 'public', 'images', 'IT - WALA_logo (1).png')
+        join(process.cwd(), 'public', 'images', 'itwala-logo.png')
       );
 
       // Banner — embed local paths, skip HTTP URLs (blocked by most email clients anyway)

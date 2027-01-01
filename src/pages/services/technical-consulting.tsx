@@ -1,5 +1,5 @@
 import { NextPage } from 'next';
-import Head from 'next/head';
+import SEOHead from '@/components/seo/SEOHead';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { FaCogs, FaArrowLeft, FaCheckCircle, FaRocket } from 'react-icons/fa';
@@ -7,10 +7,12 @@ import { FaCogs, FaArrowLeft, FaCheckCircle, FaRocket } from 'react-icons/fa';
 const TechnicalConsulting: NextPage = () => {
   return (
     <>
-      <Head>
-        <title>Technical Consulting - ITWala Consulting</title>
-        <meta name="description" content="Expert technical guidance and architecture consulting to optimize your technology stack and development processes." />
-      </Head>
+      <SEOHead
+        title="Technical Consulting | ITWala"
+        description="De-risk architecture decisions and optimise your technology stack with senior, independent engineering guidance."
+        keywords="technical consulting, architecture review, technology stack optimization, engineering advisory"
+        canonicalUrl="https://it-wala.com/services/technical-consulting"
+      />
 
       <main>
         {/* Hero Section */}
@@ -43,16 +45,15 @@ const TechnicalConsulting: NextPage = () => {
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-3">
-                <Link href="/contact">
+                <Link href="/services/technology-health-check">
                   <span className="inline-flex items-center gap-2 bg-primary-500 hover:bg-primary-600 text-white h-12 px-7 rounded-lg font-semibold text-sm shadow-md shadow-primary-500/20 transition-all duration-200">
                     <FaRocket className="w-3.5 h-3.5" />
-                    Start Your Project
+                    Start with a Technology Health Check
                   </span>
                 </Link>
-                <Link href="/consulting">
-                  <span className="inline-flex items-center gap-1.5 h-12 px-5 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 text-sm font-medium transition-all duration-200">
-                    <FaArrowLeft className="w-3 h-3" />
-                    Back to Services
+                <Link href="/book-consultation">
+                  <span className="inline-flex items-center gap-1.5 h-12 px-5 rounded-lg border border-gray-300 bg-white text-gray-800 hover:border-primary-400 hover:text-primary-700 text-sm font-semibold transition-all duration-200">
+                    Book a 30-minute scoping call
                   </span>
                 </Link>
               </div>

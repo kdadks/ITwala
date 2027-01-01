@@ -30,13 +30,13 @@ const PortfolioCMS: NextPage = () => {
   const [settings, setSettings] = useState({
     page_title: 'Our Success Stories',
     page_subtitle: 'Transforming ideas into digital excellence',
-    tagline: 'trusted by 50+ businesses worldwide',
-    breadcrumb_label: 'Our Work · {count}+ Projects Delivered',
+    tagline: 'Client work and products we own — clearly labelled.',
+    breadcrumb_label: 'Our Work · 14 Projects & Products',
     metrics: [
-      { value: '10K+', label: 'Active Users' },
-      { value: '95%', label: 'Client Satisfaction' },
-      { value: '10+', label: 'Projects Delivered' },
-      { value: '7', label: 'Industries Served' }
+      { value: '14', label: 'Projects & products' },
+      { value: '7', label: 'Named clients' },
+      { value: '5', label: 'Products we own & operate' },
+      { value: '7', label: 'Industries served' }
     ],
     featured_section_title: 'Featured Projects',
     featured_section_subtitle: 'Real solutions, real impact. Filter by category to explore our work.'
@@ -606,7 +606,7 @@ const PortfolioCMS: NextPage = () => {
                       value={settings.tagline}
                       onChange={(e) => setSettings({ ...settings, tagline: e.target.value })}
                       className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-                      placeholder="trusted by 50+ businesses worldwide"
+                      placeholder="Client work and products we own — clearly labelled."
                     />
                   </div>
 

@@ -157,7 +157,7 @@ const ConsultingCTA: React.FC<ConsultingCTAProps> = ({ ctaData }) => {
                       <div>
                         <h4 className="text-white font-semibold mb-1">Schedule Meeting</h4>
                         <p className="text-gray-200 text-sm mb-2">Book a convenient time slot</p>
-                        <Link href="/contact" className="text-white hover:text-gray-200 transition-colors">
+                        <Link href="/book-consultation" className="text-white hover:text-gray-200 transition-colors">
                           Book Consultation
                         </Link>
                       </div>

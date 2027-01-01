@@ -2,6 +2,14 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import { useUser } from '@supabase/auth-helpers-react';
 import { supabase } from '@/lib/supabaseClient';
+import { captureUtmParams } from '@/utils/utm';
+import {
+  hasAnalyticsConsent,
+  loadGA4,
+  disableGA4,
+  trackGAPageView,
+  trackGAEvent,
+} from '@/utils/analytics';
 
 // Simple function to generate session ID
 const generateSessionId = (): string => {
@@ -383,23 +391,131 @@ const AnalyticsTracker: React.FC = () => {
   const [userCountry, setUserCountry] = useState<string>('Unknown');
   const [countryResolved, setCountryResolved] = useState<boolean>(false);
   const [lastTrackedPage, setLastTrackedPage] = useState<string>('');
+  const [analyticsConsent, setAnalyticsConsent] = useState<boolean>(false);
 
-  // Fetch country on component mount
+  // Sync analytics consent state on mount & listen for CookieConsent updates
   useEffect(() => {
+    const granted = hasAnalyticsConsent();
+    setAnalyticsConsent(granted);
+    if (granted) {
+      loadGA4();
+    } else {
+      disableGA4();
+    }
+
+    const handleConsentChange = (event: Event) => {
+      const customEvent = event as CustomEvent<{ analytics?: boolean }>;
+      const isGranted = Boolean(customEvent.detail?.analytics);
+      setAnalyticsConsent(isGranted);
+      if (isGranted) {
+        loadGA4();
+        trackGAPageView(window.location.pathname);
+      } else {
+        disableGA4();
+      }
+    };
+
+    window.addEventListener('cookieConsentUpdated', handleConsentChange);
+    return () => {
+      window.removeEventListener('cookieConsentUpdated', handleConsentChange);
+    };
+  }, []);
+
+  // Capture UTM attribution params on initial load and route changes
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    captureUtmParams(window.location.search);
+  }, [router.asPath]);
+
+  // Global delegated click tracking (consent-gated, strictly PII-free)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const handleDocumentClick = (event: MouseEvent) => {
+      if (!hasAnalyticsConsent()) return;
+
+      const target = event.target as HTMLElement | null;
+      if (!target) return;
+
+      const anchorOrButton = target.closest('a, button') as HTMLElement | null;
+      if (!anchorOrButton) return;
+
+      const pagePath = window.location.pathname;
+      const href =
+        anchorOrButton.tagName === 'A'
+          ? (anchorOrButton as HTMLAnchorElement).getAttribute('href') || ''
+          : '';
+
+      if (href.startsWith('tel:')) {
+        trackGAEvent('phone_click', { page_path: pagePath });
+        return;
+      }
+
+      if (href.startsWith('mailto:')) {
+        trackGAEvent('email_click', { page_path: pagePath });
+        return;
+      }
+
+      const rawLabel =
+        anchorOrButton.getAttribute('data-cta') ||
+        anchorOrButton.textContent?.replace(/\s+/g, ' ').trim().slice(0, 80) ||
+        '';
+
+      const isHealthCheckLink =
+        /technology-health-check/i.test(href) ||
+        /service=Technology\+Health\+Check/i.test(href) ||
+        /service=Technology%20Health%20Check/i.test(href);
+
+      if (isHealthCheckLink) {
+        trackGAEvent('health_check_request', {
+          label: rawLabel ? `${rawLabel} | ${pagePath}` : pagePath,
+          page_path: pagePath,
+        });
+      }
+
+      const isTrackedCta =
+        anchorOrButton.hasAttribute('data-cta') ||
+        href.startsWith('/book-consultation');
+
+      if (isTrackedCta) {
+        trackGAEvent('cta_click', {
+          label: `${rawLabel || 'CTA'} | ${pagePath}`,
+          page_path: pagePath,
+        });
+      }
+    };
+
+    document.addEventListener('click', handleDocumentClick, { capture: true });
+    return () => {
+      document.removeEventListener('click', handleDocumentClick, { capture: true });
+    };
+  }, []);
+
+  // Fetch country only after analytics consent is granted (prevents non-essential requests before consent)
+  useEffect(() => {
+    if (!analyticsConsent || countryResolved) return;
     getCountryFromIP().then(country => {
       setUserCountry(country);
       setCountryResolved(true);
     });
-  }, []);
+  }, [analyticsConsent, countryResolved]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    if (!analyticsConsent) return;
+
+    const pageUrl = window.location.pathname;
+    if (pageUrl !== lastTrackedPage) {
+      trackGAPageView(pageUrl);
+    }
 
     const trackPageView = async () => {
       try {
-        // Skip tracking on localhost
+        // Double-check consent immediately before non-essential tracking
+        if (!hasAnalyticsConsent()) return;
+
+        // Skip Supabase tracking on localhost
         if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
-          console.log('📊 Analytics tracking skipped - localhost');
           return;
         }
 
@@ -407,8 +523,6 @@ const AnalyticsTracker: React.FC = () => {
         if (!countryResolved) {
           return;
         }
-
-        const pageUrl = window.location.pathname;
         
         // Prevent duplicate tracking of the same page
         if (pageUrl === lastTrackedPage) {
@@ -590,9 +704,11 @@ const AnalyticsTracker: React.FC = () => {
 
     return () => {
       window.removeEventListener('beforeunload', handleBeforeUnload);
-      handleBeforeUnload();
+      if (hasAnalyticsConsent()) {
+        handleBeforeUnload();
+      }
     };
-  }, [router.asPath, supabase, user?.id, userCountry, countryResolved]);
+  }, [router.asPath, supabase, user?.id, userCountry, countryResolved, analyticsConsent, lastTrackedPage]);
 
   return null;
 };

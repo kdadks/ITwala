@@ -3,15 +3,15 @@ import ServiceLandingTemplate from '@/components/consulting/ServiceLandingTempla
 
 const ManagedApplicationSupportPage: NextPage = () => (
   <ServiceLandingTemplate
-    seoTitle="Managed Application Support & Maintenance | ITWala"
-    seoDescription="Proactive application maintenance, monitoring, bug fixes, security updates, and continuous enhancements for business-critical software."
+    seoTitle="Managed Application Support | ITWala"
+    seoDescription="Proactive maintenance, monitoring, security updates and enhancements for business-critical software."
     seoKeywords="Managed Application Support, software maintenance Ireland, web app support, SLA engineering"
     canonicalUrl="https://it-wala.com/services/managed-application-support"
     badge="Managed Application Support"
     headline="Keep Your Critical Applications Secure, Fast & Dependable"
     subheadline="Ongoing technical stewardship, monitoring, dependency updates, and incremental enhancements so your business never gets stalled by downtime or tech debt."
-    primaryCtaText="Discuss Support Coverage"
-    primaryCtaHref="/book-consultation?service=Project+%26+Product+Development"
+    primaryCtaText="Start with a Technology Health Check"
+    primaryCtaHref="/services/technology-health-check"
     problems={[
       'No dedicated engineer to fix urgent bugs or production issues quickly',
       'Outdated dependencies and unpatched platforms increasing security risk',

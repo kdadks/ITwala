@@ -1,16 +1,16 @@
 import { NextPage } from 'next';
-import Head from 'next/head';
+import SEOHead from '@/components/seo/SEOHead';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 
 const CookiePolicy: NextPage = () => {
   return (
     <>
-      <Head>
-        <title>Cookie Policy - ITwala Academy</title>
-        <meta name="description" content="Cookie Policy for ITwala Academy - Learn how we use cookies and similar tracking technologies on our platform." />
-        <link rel="canonical" href="https://it-wala.com/cookie-policy" />
-      </Head>
+      <SEOHead
+        title="Cookie Policy | ITWala"
+        description="How ITWala uses cookies and similar technologies, and how you can manage your privacy preferences."
+        canonicalUrl="https://it-wala.com/cookie-policy"
+      />
 
       <main>
         <section className="py-12 md:py-20 bg-gradient-to-br from-primary-50 to-secondary-50">

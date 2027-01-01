@@ -26,7 +26,7 @@ const AIEducationSEO: React.FC<AIEducationSEOProps> = ({
   description = "Master artificial intelligence and machine learning with ITWala Academy. Comprehensive AI courses, expert instructors, hands-on projects, and industry certifications.",
   keywords = [],
   url = "https://it-wala.com",
-  image = "https://it-wala.com/images/IT - WALA_logo (1).png",
+  image = "https://it-wala.com/images/itwala-logo.png",
   type = 'website',
   courseData
 }) => {
@@ -54,7 +54,7 @@ const AIEducationSEO: React.FC<AIEducationSEOProps> = ({
       "@type": "EducationalOrganization",
       "name": "ITWala Academy",
       "url": "https://it-wala.com",
-      "logo": "https://it-wala.com/images/IT - WALA_logo (1).png",
+      "logo": "https://it-wala.com/images/itwala-logo.png",
       "description": "Premier AI education platform offering comprehensive artificial intelligence and machine learning courses"
     },
     "image": image,
@@ -79,12 +79,14 @@ const AIEducationSEO: React.FC<AIEducationSEOProps> = ({
       "availability": "InStock",
       "description": `Professional AI and machine learning training course`
     },
-    "aggregateRating": courseData.rating && courseData.ratingCount ? {
-      "@type": "AggregateRating",
-      "ratingValue": courseData.rating,
-      "ratingCount": courseData.ratingCount,
-      "bestRating": 5
-    } : undefined,
+    ...(courseData.rating && courseData.ratingCount && courseData.ratingCount >= 5 ? {
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": courseData.rating,
+        "ratingCount": courseData.ratingCount,
+        "bestRating": 5
+      }
+    } : {}),
     "hasCourseInstance": {
       "@type": "CourseInstance",
       "courseMode": "online",
@@ -109,12 +111,6 @@ const AIEducationSEO: React.FC<AIEducationSEOProps> = ({
       "@type": "EducationalOccupationalCredential",
       "name": "AI and Machine Learning Professional Certificate",
       "description": "Industry-recognized certification in artificial intelligence and machine learning"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.8",
-      "ratingCount": "500",
-      "bestRating": "5"
     },
     "contactPoint": {
       "@type": "ContactPoint",

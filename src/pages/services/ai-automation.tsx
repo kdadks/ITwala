@@ -4,14 +4,14 @@ import ServiceLandingTemplate from '@/components/consulting/ServiceLandingTempla
 const AIAutomationPage: NextPage = () => (
   <ServiceLandingTemplate
     seoTitle="AI Integration & Business Automation | ITWala"
-    seoDescription="Practical AI workflows, intelligent agents, document processing, and business process automation tailored for real ROI."
+    seoDescription="Practical AI copilots, RAG assistants, document processing and workflow automation with human oversight and clear ROI."
     seoKeywords="AI Integration Ireland, Business Automation, AI workflow automation, agentic AI consulting"
     canonicalUrl="https://it-wala.com/services/ai-automation"
     badge="AI Integration & Automation"
     headline="Practical AI & Automation That Saves Real Hours"
     subheadline="We move beyond hype to embed reliable AI assistants, automated workflows, and system integrations directly into your everyday business operations."
-    primaryCtaText="Explore AI Opportunities"
-    primaryCtaHref="/book-consultation?service=Technology+Transformation"
+    primaryCtaText="Start with a Technology Health Check"
+    primaryCtaHref="/services/technology-health-check"
     problems={[
       'Teams spend hours each week on repetitive triage, reporting, and data entry',
       'Uncertainty over which AI tools are safe, accurate, and worth paying for',

@@ -3,15 +3,15 @@ import ServiceLandingTemplate from '@/components/consulting/ServiceLandingTempla
 
 const WebMobileDevelopmentPage: NextPage = () => (
   <ServiceLandingTemplate
-    seoTitle="Web & Mobile Application Development | ITWala"
-    seoDescription="Fast, responsive web applications and cross-platform mobile apps using React, Next.js, and React Native."
+    seoTitle="Web & Mobile App Development | ITWala"
+    seoDescription="High-performance Next.js websites and React Native iOS/Android apps with booking, payments and integrations."
     seoKeywords="Web Development Ireland, Mobile App Development, React Native, Next.js development"
     canonicalUrl="https://it-wala.com/services/web-mobile-development"
     badge="Web & Mobile Development"
     headline="High-Performance Web & Mobile Applications"
     subheadline="From customer-facing booking portals to iOS and Android apps with real-time tracking, payments, and cloud sync, built for reliability and growth."
-    primaryCtaText="Discuss Your App Idea"
-    primaryCtaHref="/book-consultation?service=Project+%26+Product+Development"
+    primaryCtaText="Start with a Technology Health Check"
+    primaryCtaHref="/services/technology-health-check"
     problems={[
       'Slow or outdated websites losing mobile customers and search rankings',
       'Field teams or customers needing intuitive iOS and Android mobile experiences',
